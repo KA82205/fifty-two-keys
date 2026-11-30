@@ -44,11 +44,15 @@
   "HOUST: the Census Bureau gives the same 11 figures",
   "INDPRO: the Federal Reserve Board gives the same 11 figures"
  ],
- "made": "2026-11-29T05:23:38Z",
- "economy_read": "2026-11-29T05:23:38Z",
+ "nominations": {
+  "state": "same",
+  "said": "the nomination keys: E04 not yet, E05 not yet, E07 not yet, E06 not yet"
+ },
+ "made": "2026-11-30T05:23:36Z",
+ "economy_read": "2026-11-30T05:23:36Z",
  "read_on": {
-  "economy": "2026-11-29",
-  "polls": "2026-11-29"
+  "economy": "2026-11-30",
+  "polls": "2026-11-30"
  },
  "held_names": [],
  "keys_held": []
