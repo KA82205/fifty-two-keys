@@ -22,7 +22,21 @@
   "state indexes",
   "approval polls"
  ],
- "new": [],
+ "new": [
+  {
+   "series": "SP500",
+   "through": "2026-11",
+   "was": "2026-10"
+  },
+  {
+   "series": "ICSA",
+   "through": "2026-11",
+   "was": "2026-10"
+  },
+  {
+   "series": "polls naming a third candidate"
+  }
+ ],
  "held": [],
  "failed": [],
  "confirmed": [],
@@ -31,11 +45,20 @@
   "state": "same",
   "said": "the survey of 2026 Q4 is the one the outlook already holds; read by rule it would give jobs_a_month [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51] (entered: [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 50, 50, 50, 50, 50, 50])"
  },
- "made": "2026-11-30T16:23:49Z",
- "economy_read": "2026-11-30T16:23:49Z",
+ "second_source": [
+  "UNRATE: the Bureau of Labor Statistics gives the same 11 figures",
+  "UMCSENT: the University of Michigan gives the same 12 figures",
+  "MCOILWTICO: the Energy Information Administration gives the same 11 figures",
+  "ICSA: the Department of Labor has no figure for 2026-11 to compare",
+  "SP500: Yahoo Finance (a second copy of the closes) gives the same 12 figures",
+  "HOUST: the Census Bureau gives the same 11 figures",
+  "INDPRO: the Federal Reserve Board gives the same 11 figures"
+ ],
+ "made": "2026-12-01T05:23:51Z",
+ "economy_read": "2026-12-01T05:23:51Z",
  "read_on": {
-  "economy": "2026-11-30",
-  "polls": "2026-11-30"
+  "economy": "2026-12-01",
+  "polls": "2026-12-01"
  },
  "held_names": [],
  "keys_held": []

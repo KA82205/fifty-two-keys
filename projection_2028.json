@@ -1,6 +1,6 @@
 {
- "as_of": "November 30, 2026",
- "date": "2026-11-30",
+ "as_of": "December 1, 2026",
+ "date": "2026-12-01",
  "runs": 200000,
  "stretches": {
   "n": 117,
@@ -10,17 +10,17 @@
  },
  "recession_share": 0.333,
  "index": {
-  "mean": 0.375,
-  "median": 0.383,
+  "mean": 0.376,
+  "median": 0.385,
   "p5": 0.177,
-  "p25": 0.285,
-  "p75": 0.465,
+  "p25": 0.283,
+  "p75": 0.467,
   "p95": 0.556,
   "above_half": 0.158,
   "p10": 0.21,
   "p90": 0.525,
   "sd": 0.119,
-  "expected_in_favor": 22.99
+  "expected_in_favor": 23.03
  },
  "index_dist": [
   [
@@ -65,227 +65,227 @@
   ],
   [
    0.13,
-   0.00367
+   0.00373
   ],
   [
    0.14,
-   0.00617
+   0.00622
   ],
   [
    0.15,
-   0.0089
+   0.00885
   ],
   [
    0.16,
-   0.00568
+   0.00621
   ],
   [
    0.17,
-   0.01035
+   0.01021
   ],
   [
    0.18,
-   0.01303
+   0.01314
   ],
   [
    0.19,
-   0.01515
+   0.01594
   ],
   [
    0.2,
-   0.01259
+   0.01167
   ],
   [
    0.21,
-   0.01818
+   0.01949
   ],
   [
    0.22,
-   0.01723
+   0.01793
   ],
   [
    0.23,
-   0.02065
+   0.01813
   ],
   [
    0.24,
-   0.02157
+   0.02357
   ],
   [
    0.25,
-   0.01805
+   0.01938
   ],
   [
    0.26,
-   0.0244
+   0.02043
   ],
   [
    0.27,
-   0.02319
+   0.02488
   ],
   [
    0.28,
-   0.01868
+   0.02005
   ],
   [
    0.29,
-   0.02969
+   0.0249
   ],
   [
    0.3,
-   0.01918
+   0.01914
   ],
   [
    0.31,
-   0.02695
+   0.02717
   ],
   [
    0.32,
-   0.02354
+   0.02073
   ],
   [
    0.33,
-   0.02296
+   0.02129
   ],
   [
    0.34,
-   0.02151
+   0.02666
   ],
   [
    0.35,
-   0.03094
+   0.02752
   ],
   [
    0.36,
-   0.02528
+   0.02174
   ],
   [
    0.37,
-   0.02684
+   0.03211
   ],
   [
    0.38,
-   0.02751
+   0.02696
   ],
   [
    0.39,
-   0.03247
+   0.03172
   ],
   [
    0.4,
-   0.02568
+   0.02668
   ],
   [
    0.41,
-   0.03155
+   0.03195
   ],
   [
    0.42,
-   0.02993
+   0.02906
   ],
   [
    0.43,
-   0.03111
+   0.0335
   ],
   [
    0.44,
-   0.02882
+   0.02919
   ],
   [
    0.45,
-   0.03594
+   0.03534
   ],
   [
    0.46,
-   0.02729
+   0.02731
   ],
   [
    0.47,
-   0.02878
+   0.02916
   ],
   [
    0.48,
-   0.02815
+   0.02846
   ],
   [
    0.49,
-   0.02875
+   0.03022
   ],
   [
    0.5,
-   0.01981
+   0.01954
   ],
   [
    0.51,
-   0.02225
+   0.02161
   ],
   [
    0.52,
-   0.02338
+   0.02423
   ],
   [
    0.53,
-   0.01775
+   0.01738
   ],
   [
    0.54,
-   0.01502
+   0.01431
   ],
   [
    0.55,
-   0.01779
+   0.01848
   ],
   [
    0.56,
-   0.00892
+   0.00902
   ],
   [
    0.57,
-   0.00886
+   0.00847
   ],
   [
    0.58,
-   0.00925
+   0.00968
   ],
   [
    0.59,
-   0.00596
+   0.00604
   ],
   [
    0.6,
-   0.00398
+   0.00394
   ],
   [
    0.61,
-   0.00349
+   0.00347
   ],
   [
    0.62,
-   0.00359
+   0.00363
   ],
   [
    0.63,
-   0.00244
+   0.00247
   ],
   [
    0.64,
-   0.00136
+   0.00132
   ],
   [
    0.65,
-   0.00119
+   0.0012
   ],
   [
    0.66,
-   0.00056
-  ],
-  [
-   0.67,
    0.00055
   ],
   [
+   0.67,
+   0.00049
+  ],
+  [
    0.68,
-   0.0006
+   0.00066
   ],
   [
    0.69,
@@ -313,7 +313,7 @@
   ]
  ],
  "calm": {
-  "mean": 0.434,
+  "mean": 0.435,
   "above_half": 0.235
  },
  "hist": [
@@ -327,43 +327,43 @@
   },
   {
    "lo": 10,
-   "share": 0.0203
+   "share": 0.0204
   },
   {
    "lo": 15,
-   "share": 0.0564
+   "share": 0.0566
   },
   {
    "lo": 20,
-   "share": 0.0906
+   "share": 0.0944
   },
   {
    "lo": 25,
-   "share": 0.1179
+   "share": 0.1105
   },
   {
    "lo": 30,
-   "share": 0.1177
+   "share": 0.1188
   },
   {
    "lo": 35,
-   "share": 0.1414
+   "share": 0.1392
   },
   {
    "lo": 40,
-   "share": 0.153
+   "share": 0.1554
   },
   {
    "lo": 45,
-   "share": 0.1396
+   "share": 0.1414
   },
   {
    "lo": 50,
-   "share": 0.0993
+   "share": 0.0984
   },
   {
    "lo": 55,
-   "share": 0.0417
+   "share": 0.0427
   },
   {
    "lo": 60,
@@ -407,7 +407,7 @@
    "n": 18
   },
   "B": {
-   "mean": 0.428,
+   "mean": 0.431,
    "p10": 0.133,
    "p90": 0.733,
    "likely": 7,
@@ -500,7 +500,7 @@
    "p": 0.395,
    "p_calm": 0.527,
    "p_recession": 0.129,
-   "note": "Claims are about 201,000 a week, below the 230,000 of a year earlier.",
+   "note": "Claims are about 198,000 a week, below the 228,000 of a year earlier.",
    "landed": false,
    "status": "unresolved"
   },
@@ -633,10 +633,10 @@
    "status": "unresolved"
   },
   "B07": {
-   "p": 0.513,
-   "p_calm": 0.743,
-   "p_recession": 0.05,
-   "note": "About 201,000 a week now against 221,000 at the start of the term.",
+   "p": 0.581,
+   "p_calm": 0.832,
+   "p_recession": 0.077,
+   "note": "About 198,000 a week now against 221,000 at the start of the term.",
    "landed": false,
    "status": "unresolved"
   },
@@ -665,18 +665,18 @@
    "status": "unresolved"
   },
   "B11": {
-   "p": 0.564,
-   "p_calm": 0.577,
-   "p_recession": 0.54,
+   "p": 0.53,
+   "p_calm": 0.564,
+   "p_recession": 0.461,
    "note": "Oil is about $82 now. January 2025's price is $80 in today's dollars, and forecasts have oil below that by 2028.",
    "landed": false,
    "status": "unresolved"
   },
   "B12": {
-   "p": 0.763,
+   "p": 0.771,
    "p_calm": 0.936,
-   "p_recession": 0.413,
-   "note": "The S&P 500 is 15% above its start-of-term level, after inflation.",
+   "p_recession": 0.439,
+   "note": "The S&P 500 is 16% above its start-of-term level, after inflation.",
    "landed": false,
    "status": "unresolved"
   },
@@ -705,7 +705,7 @@
    "status": "unresolved"
   },
   "C01": {
-   "p": 0.02,
+   "p": 0.019,
    "p_calm": 0.024,
    "p_recession": 0.011,
    "note": "31% approve now, in polls of all adults from the past month (4 pollsters).",
@@ -724,7 +724,7 @@
    "p": 0.419,
    "p_calm": 0.503,
    "p_recession": 0.249,
-   "note": "31% approve now against 39% a year ago. Neither June reading the key compares exists yet, so it is close to a coin toss.",
+   "note": "31% approve now against 40% a year ago. Neither June reading the key compares exists yet, so it is close to a coin toss.",
    "landed": false,
    "status": "unresolved"
   },
@@ -1183,7 +1183,7 @@
   "target": "June 2028",
   "months_left": 20,
   "quarters_left": 7,
-  "days_to_close": 610
+  "days_to_close": 609
  },
  "through": {
   "UNRATE": "October 2026",
@@ -1194,13 +1194,13 @@
   "DPCERA3M086SBEA": "October 2026",
   "CES0600000008": "October 2026",
   "MCOILWTICO": "October 2026",
-  "SP500": "October 2026",
+  "SP500": "November 2026",
   "UMCSENT": "November 2026",
   "HOUST": "October 2026",
-  "ICSA": "October 2026",
+  "ICSA": "November 2026",
   "quarterly": "2026 Q3",
   "states": "2026-09",
-  "approval_polls": "2026-11-30"
+  "approval_polls": "2026-12-01"
  },
  "odds_entered": "not entered: counted from the record",
  "outlook_from": {
@@ -1357,12 +1357,12 @@
  },
  "range": {
   "above_half": [
-   0.117,
+   0.118,
    0.196
   ],
   "mean": [
-   0.358,
-   0.391
+   0.359,
+   0.392
   ],
   "blocks": 15,
   "block_years": 4
@@ -1370,20 +1370,20 @@
  "decisive": [
   {
    "id": "C01",
-   "p": 0.02,
-   "if_yes": 0.696,
+   "p": 0.019,
+   "if_yes": 0.7,
    "if_no": 0.147
   },
   {
    "id": "C02",
    "p": 0.029,
-   "if_yes": 0.664,
+   "if_yes": 0.669,
    "if_no": 0.143
   },
   {
    "id": "C06",
    "p": 0.041,
-   "if_yes": 0.596,
+   "if_yes": 0.601,
    "if_no": 0.139
   },
   {
@@ -1401,8 +1401,8 @@
   {
    "id": "B08",
    "p": 0.18,
-   "if_yes": 0.418,
-   "if_no": 0.101
+   "if_yes": 0.423,
+   "if_no": 0.1
   },
   {
    "id": "B04",
@@ -1413,32 +1413,32 @@
   {
    "id": "B01",
    "p": 0.377,
-   "if_yes": 0.344,
+   "if_yes": 0.346,
    "if_no": 0.045
-  },
-  {
-   "id": "B07",
-   "p": 0.513,
-   "if_yes": 0.3,
-   "if_no": 0.009
   },
   {
    "id": "A07",
    "p": 0.377,
-   "if_yes": 0.331,
-   "if_no": 0.054
+   "if_yes": 0.328,
+   "if_no": 0.056
+  },
+  {
+   "id": "B07",
+   "p": 0.581,
+   "if_yes": 0.267,
+   "if_no": 0.007
   },
   {
    "id": "B15",
    "p": 0.539,
-   "if_yes": 0.279,
-   "if_no": 0.017
+   "if_yes": 0.278,
+   "if_no": 0.018
   },
   {
    "id": "B02",
    "p": 0.582,
    "if_yes": 0.267,
-   "if_no": 0.007
+   "if_no": 0.008
   },
   {
    "id": "C03",
@@ -1447,16 +1447,10 @@
    "if_no": 0.05
   },
   {
-   "id": "B06",
-   "p": 0.36,
-   "if_yes": 0.319,
-   "if_no": 0.068
-  },
-  {
    "id": "A06",
    "p": 0.565,
-   "if_yes": 0.267,
-   "if_no": 0.017
+   "if_yes": 0.268,
+   "if_no": 0.016
   },
   {
    "id": "A03",
@@ -1471,6 +1465,12 @@
    "if_no": 0.052
   },
   {
+   "id": "B06",
+   "p": 0.36,
+   "if_yes": 0.316,
+   "if_no": 0.07
+  },
+  {
    "id": "A02",
    "p": 0.633,
    "if_yes": 0.248,
@@ -1483,34 +1483,34 @@
    "if_no": 0.061
   },
   {
+   "id": "A08",
+   "p": 0.395,
+   "if_yes": 0.293,
+   "if_no": 0.07
+  },
+  {
    "id": "A10",
    "p": 0.608,
    "if_yes": 0.245,
    "if_no": 0.023
   },
   {
-   "id": "A08",
-   "p": 0.395,
-   "if_yes": 0.292,
-   "if_no": 0.071
-  },
-  {
    "id": "A09",
    "p": 0.668,
-   "if_yes": 0.231,
-   "if_no": 0.011
-  },
-  {
-   "id": "A01",
-   "p": 0.657,
-   "if_yes": 0.226,
-   "if_no": 0.029
+   "if_yes": 0.23,
+   "if_no": 0.013
   },
   {
    "id": "A04",
    "p": 0.787,
    "if_yes": 0.2,
    "if_no": 0.003
+  },
+  {
+   "id": "A01",
+   "p": 0.657,
+   "if_yes": 0.225,
+   "if_no": 0.03
   },
   {
    "id": "A18",
@@ -1531,22 +1531,16 @@
    "if_no": 0.003
   },
   {
-   "id": "B12",
-   "p": 0.763,
-   "if_yes": 0.198,
-   "if_no": 0.03
-  },
-  {
    "id": "B10",
    "p": 0.95,
-   "if_yes": 0.166,
+   "if_yes": 0.167,
    "if_no": 0.0
   },
   {
-   "id": "A16",
-   "p": 0.489,
-   "if_yes": 0.242,
-   "if_no": 0.078
+   "id": "B12",
+   "p": 0.771,
+   "if_yes": 0.196,
+   "if_no": 0.031
   },
   {
    "id": "B14",
@@ -1559,6 +1553,18 @@
    "p": 0.881,
    "if_yes": 0.177,
    "if_no": 0.015
+  },
+  {
+   "id": "A16",
+   "p": 0.489,
+   "if_yes": 0.241,
+   "if_no": 0.079
+  },
+  {
+   "id": "B11",
+   "p": 0.53,
+   "if_yes": 0.221,
+   "if_no": 0.087
   },
   {
    "id": "E05",
@@ -1587,20 +1593,14 @@
   {
    "id": "E04",
    "p": 0.613,
-   "if_yes": 0.201,
+   "if_yes": 0.202,
    "if_no": 0.09
-  },
-  {
-   "id": "B11",
-   "p": 0.564,
-   "if_yes": 0.206,
-   "if_no": 0.096
   },
   {
    "id": "A13",
    "p": 0.615,
-   "if_yes": 0.197,
-   "if_no": 0.097
+   "if_yes": 0.196,
+   "if_no": 0.098
   },
   {
    "id": "A12",
@@ -1611,14 +1611,14 @@
   {
    "id": "E07",
    "p": 0.475,
-   "if_yes": 0.203,
-   "if_no": 0.118
+   "if_yes": 0.204,
+   "if_no": 0.117
   },
   {
    "id": "E03",
    "p": 0.776,
-   "if_yes": 0.173,
-   "if_no": 0.106
+   "if_yes": 0.174,
+   "if_no": 0.105
   },
   {
    "id": "B13",
@@ -1737,15 +1737,15 @@
   "disapprove": 65.5,
   "pollsters": 4,
   "polls": 8,
-  "from": "2026-11-01",
-  "to": "2026-11-30",
+  "from": "2026-11-02",
+  "to": "2026-12-01",
   "year_ago": {
-   "approve": 39.3,
-   "disapprove": 56.4,
-   "pollsters": 14,
-   "polls": 20,
-   "from": "2025-11-01",
-   "to": "2025-11-30"
+   "approve": 39.5,
+   "disapprove": 57.0,
+   "pollsters": 10,
+   "polls": 15,
+   "from": "2025-12-01",
+   "to": "2025-12-31"
   },
   "midterm": {
    "approve": 31.1,
@@ -1765,7 +1765,7 @@
  "data_through": {
   "monthly": "October 2026",
   "quarterly": "2026 Q3",
-  "prices": "2026-11-27"
+  "prices": "2026-11-30"
  },
  "if": [
   {
@@ -1775,7 +1775,7 @@
   },
   {
    "what": "recession in 40% of runs",
-   "mean": 0.363,
+   "mean": 0.364,
    "above_half": 0.141
   },
   {
@@ -1785,23 +1785,23 @@
   },
   {
    "what": "a smoother nomination season",
-   "mean": 0.387,
+   "mean": 0.388,
    "above_half": 0.187
   },
   {
    "what": "the nomination odds as typed in November 2026",
-   "mean": 0.382,
+   "mean": 0.383,
    "above_half": 0.174
   },
   {
    "what": "approval moving half as much each month",
-   "mean": 0.372,
-   "above_half": 0.146
+   "mean": 0.373,
+   "above_half": 0.147
   },
   {
    "what": "approval moving twice as much each month",
    "mean": 0.387,
-   "above_half": 0.201
+   "above_half": 0.202
   }
  ]
 }
