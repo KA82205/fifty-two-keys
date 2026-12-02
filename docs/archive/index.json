@@ -197,5 +197,22 @@
   "changes": [
    "B07 (Jobless claims are lower than when the term began): 51% to 58%."
   ]
+ },
+ {
+  "as_of": "December 2, 2026",
+  "mean": 0.376,
+  "median": 0.385,
+  "p25": 0.283,
+  "p75": 0.467,
+  "above_half": 0.161,
+  "in_favor": 25,
+  "likely": 0.381,
+  "vote": 47.4,
+  "landed": [],
+  "open": 44,
+  "file": "2026-12-02T152416Z.json",
+  "made": "2026-12-02T15:24:16Z",
+  "engine": "2026.11e",
+  "changes": []
  }
 ]
