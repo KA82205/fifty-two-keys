@@ -214,5 +214,25 @@
   "made": "2026-12-02T15:24:16Z",
   "engine": "2026.11e",
   "changes": []
+ },
+ {
+  "as_of": "December 2, 2026",
+  "mean": 0.373,
+  "median": 0.381,
+  "p25": 0.281,
+  "p75": 0.463,
+  "above_half": 0.152,
+  "in_favor": 24,
+  "likely": 0.367,
+  "vote": 47.0,
+  "landed": [],
+  "open": 44,
+  "file": "2026-12-02T192326Z.json",
+  "made": "2026-12-02T19:23:26Z",
+  "engine": "2026.11e",
+  "changes": [
+   "The outlook was revised: oil.",
+   "B11 (Oil is cheaper than when the term began, after inflation) now leans no: 32%, from 53%."
+  ]
  }
 ]
