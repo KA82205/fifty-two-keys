@@ -28,6 +28,7 @@ on:
 
 permissions:
   contents: write
+  pages: write          # to ask GitHub Pages to build again when the site is behind the repository (below)
 
 concurrency:
   group: update
@@ -97,6 +98,26 @@ jobs:
             fi
           fi
 
+      # The site is built by GitHub Pages from each push. A build that did not go through leaves the site behind the repository
+      # until the next push, which can be a day away: every run compares keys.json as the site serves it with the
+      # repository's, and if the site is behind and nothing was pushed in the last quarter of an hour, asks for a build.
+      - name: Is the site behind the repository?
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stamp='import json,sys; k=json.load(sys.stdin); print(k.get("date"), k.get("as_of"), k.get("engine"), (k.get("likely") or {}).get("index"))'
+          git fetch -q origin main 2>/dev/null || true
+          here=$(git show origin/main:docs/keys.json 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
+          there=$(curl -fsS --max-time 30 "https://ka82205.github.io/fifty-two-keys/keys.json?check=$(date +%s)" 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
+          if [ -z "$here" ] || [ -z "$there" ]; then echo "The site or the repository's keys.json could not be read; nothing to compare this time."; exit 0; fi
+          if [ "$here" = "$there" ]; then echo "The site shows what the repository holds."; exit 0; fi
+          age=$(( $(date +%s) - $(git log -1 --format=%ct origin/main -- docs/keys.json 2>/dev/null || date +%s) ))
+          if [ "$age" -lt 900 ]; then echo "keys.json was saved $age seconds ago; its build may still be running."; exit 0; fi
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null \
+            && echo "The site shows keys.json of ($there), the repository ($here): asked GitHub Pages to build again." \
+            || echo "::warning::The site is behind the repository and a new build could not be asked for; the next push builds it."
+
       # The Margin reads this site's count. With a DISPATCH_TOKEN secret it is told at once; without one it finds the
       # change at its own next hourly check.
       - name: Tell The Margin
@@ -108,11 +129,16 @@ jobs:
             echo "No DISPATCH_TOKEN secret: The Margin will see the new count at its next hourly check."
             exit 0
           fi
-          curl -fsS -X POST \
-            -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" \
-            https://api.github.com/repos/KA82205/the-margin/dispatches \
-            -d '{"event_type":"upstream-updated","client_payload":{"from":"fifty-two-keys"}}' \
-            || echo "::warning::The Margin could not be told; its hourly check will pick the change up."
+          # a second try ten seconds later; the answer's code is kept so that a refused token shows as such (the monitor reads it)
+          for i in 1 2; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" \
+              https://api.github.com/repos/KA82205/the-margin/dispatches \
+              -d '{"event_type":"upstream-updated","client_payload":{"from":"fifty-two-keys"}}' 2>/dev/null) || code=000
+            case "$code" in 2*) echo "The Margin was told."; exit 0 ;; esac
+            [ "$i" = 2 ] || sleep 10
+          done
+          echo "::warning::The Margin could not be told (HTTP $code); its hourly check will pick the change up."
 
       # The Margin also runs on its own schedule, but GitHub starts scheduled runs when it pleases. Every run here that finds
       # The Margin has not checked for most of an hour wakes it. The Margin never wakes this site back, so there is no loop.
@@ -128,9 +154,13 @@ jobs:
             | python3 -c "import sys,json,datetime as d; r=json.load(sys.stdin)['workflow_runs']; print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(r[0]['created_at'].replace('Z','+00:00'))).total_seconds()//60) if r else 9999)" || echo 0)
           echo "The Margin last started a run $mins minutes ago."
           if [ "$mins" -ge 50 ]; then
-            curl -fsS -X POST -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" \
-              https://api.github.com/repos/KA82205/the-margin/dispatches -d '{"event_type":"heartbeat","client_payload":{"from":"fifty-two-keys"}}' \
-              && echo "Woke The Margin." || echo "::warning::The Margin could not be woken."
+            # a second try ten seconds later; the answer's code is kept so that a refused token shows as such (the monitor reads it)
+            for i in 1 2; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" \
+                https://api.github.com/repos/KA82205/the-margin/dispatches -d '{"event_type":"heartbeat","client_payload":{"from":"fifty-two-keys"}}' 2>/dev/null) || code=000
+              case "$code" in 2*) echo "Woke The Margin."; break ;; esac
+              [ "$i" = 2 ] && echo "::warning::The Margin could not be woken (HTTP $code)." || sleep 10
+            done
           fi
 
       # A figure held back, or a source out of reach for days, is always flagged (update.py reports each at once and
