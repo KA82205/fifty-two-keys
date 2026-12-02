@@ -24,16 +24,6 @@
  ],
  "new": [
   {
-   "series": "SP500",
-   "through": "2026-11",
-   "was": "2026-10"
-  },
-  {
-   "series": "ICSA",
-   "through": "2026-11",
-   "was": "2026-10"
-  },
-  {
    "series": "polls naming a third candidate"
   }
  ],
@@ -54,11 +44,11 @@
   "HOUST: the Census Bureau gives the same 11 figures",
   "INDPRO: the Federal Reserve Board gives the same 11 figures"
  ],
- "made": "2026-12-01T05:23:51Z",
- "economy_read": "2026-12-01T05:23:51Z",
+ "made": "2026-12-02T05:23:53Z",
+ "economy_read": "2026-12-02T05:23:53Z",
  "read_on": {
-  "economy": "2026-12-01",
-  "polls": "2026-12-01"
+  "economy": "2026-12-02",
+  "polls": "2026-12-02"
  },
  "held_names": [],
  "keys_held": []
