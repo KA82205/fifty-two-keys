@@ -251,5 +251,22 @@
   "made": "2026-12-03T05:23:49Z",
   "engine": "2026.11e",
   "changes": []
+ },
+ {
+  "as_of": "December 3, 2026",
+  "mean": 0.373,
+  "median": 0.381,
+  "p25": 0.281,
+  "p75": 0.463,
+  "above_half": 0.153,
+  "in_favor": 24,
+  "likely": 0.367,
+  "vote": 47.0,
+  "landed": [],
+  "open": 44,
+  "file": "2026-12-03T152402Z.json",
+  "made": "2026-12-03T15:24:02Z",
+  "engine": "2026.11e",
+  "changes": []
  }
 ]
