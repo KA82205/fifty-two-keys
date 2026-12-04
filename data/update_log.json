@@ -24,24 +24,9 @@
  ],
  "new": [
   {
-   "series": "UNRATE",
-   "through": "2026-11",
-   "was": "2026-10"
-  },
-  {
-   "series": "PAYEMS",
-   "through": "2026-11",
-   "was": "2026-10"
-  },
-  {
-   "series": "MANEMP",
-   "through": "2026-11",
-   "was": "2026-10"
-  },
-  {
-   "series": "CES0600000008",
-   "through": "2026-11",
-   "was": "2026-10"
+   "series": "state indexes",
+   "through": "2026-10",
+   "was": "2026-09"
   }
  ],
  "held": [],
@@ -52,8 +37,8 @@
   "state": "same",
   "said": "the survey of 2026 Q4 is the one the outlook already holds; read by rule it would give jobs_a_month [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51] (entered: [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 50, 50, 50, 50, 50, 50])"
  },
- "made": "2026-12-04T14:23:50Z",
- "economy_read": "2026-12-04T14:23:50Z",
+ "made": "2026-12-04T15:23:21Z",
+ "economy_read": "2026-12-04T15:23:21Z",
  "read_on": {
   "economy": "2026-12-04",
   "polls": "2026-12-04"

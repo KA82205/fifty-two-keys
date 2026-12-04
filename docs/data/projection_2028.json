@@ -696,7 +696,7 @@
    "p": 0.539,
    "p_calm": 0.794,
    "p_recession": 0.025,
-   "note": "So far this term, growth is above its 2024 pace in states holding 414 electoral votes.",
+   "note": "So far this term, growth is above its 2024 pace in states holding 393 electoral votes.",
    "landed": false,
    "status": "unresolved"
   },
@@ -1195,7 +1195,7 @@
   "HOUST": "October 2026",
   "ICSA": "November 2026",
   "quarterly": "2026 Q3",
-  "states": "2026-09",
+  "states": "2026-10",
   "approval_polls": "2026-12-04"
  },
  "odds_entered": "not entered: counted from the record",
@@ -1753,10 +1753,10 @@
   }
  },
  "states": {
-  "through": "2026-09",
+  "through": "2026-10",
   "growing": 49,
   "growing_ev": 525.0,
-  "faster_ev": 414.0
+  "faster_ev": 393.0
  },
  "data_through": {
   "monthly": "November 2026",
