@@ -285,5 +285,26 @@
   "made": "2026-12-04T00:23:20Z",
   "engine": "2026.11e",
   "changes": []
+ },
+ {
+  "as_of": "December 4, 2026",
+  "mean": 0.376,
+  "median": 0.383,
+  "p25": 0.283,
+  "p75": 0.468,
+  "above_half": 0.163,
+  "in_favor": 24,
+  "likely": 0.367,
+  "vote": 47.0,
+  "landed": [],
+  "open": 44,
+  "file": "2026-12-04T142350Z.json",
+  "made": "2026-12-04T14:23:50Z",
+  "engine": "2026.11e",
+  "changes": [
+   "Monthly figures now run through November 2026 (were October 2026).",
+   "The outlook was revised: hourly pay.",
+   "B04 (Unemployment is lower than when the term began): 35% to 43%."
+  ]
  }
 ]
