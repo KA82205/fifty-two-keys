@@ -39,16 +39,16 @@
   "UNRATE: the Bureau of Labor Statistics gives the same 12 figures",
   "UMCSENT: the University of Michigan gives the same 12 figures",
   "MCOILWTICO: the Energy Information Administration gives the same 12 figures",
-  "ICSA: the Department of Labor gives 202000 for 2026-11, not 194000",
+  "ICSA: the Department of Labor has no figure for 2026-11 to compare",
   "SP500: Yahoo Finance (a second copy of the closes) gives the same 12 figures",
   "HOUST: the Census Bureau gives the same 11 figures",
   "INDPRO: the Federal Reserve Board gives the same 11 figures"
  ],
- "made": "2026-12-05T05:23:41Z",
- "economy_read": "2026-12-05T05:23:41Z",
+ "made": "2026-12-06T05:23:58Z",
+ "economy_read": "2026-12-06T05:23:58Z",
  "read_on": {
-  "economy": "2026-12-05",
-  "polls": "2026-12-05"
+  "economy": "2026-12-06",
+  "polls": "2026-12-06"
  },
  "held_names": [],
  "keys_held": []
