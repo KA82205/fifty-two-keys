@@ -3,8 +3,8 @@
  "rule": "facts.py",
  "enough_pollsters": 3,
  "now": {
-  "from": "2026-09-09",
-  "to": "2026-12-07",
+  "from": "2026-09-10",
+  "to": "2026-12-08",
   "published_by": null,
   "pollsters": 1,
   "polls": [
@@ -22,5 +22,5 @@
   "reading": null
  },
  "june": null,
- "fetched": "2026-12-07"
+ "fetched": "2026-12-08"
 }
