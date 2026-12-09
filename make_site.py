@@ -5,6 +5,7 @@ history of the call. What the page says in so many words is checked against the 
     python make_site.py
 """
 import base64, json, os, shutil, sys
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -31,7 +32,7 @@ def history(index):
     return out
 
 
-def main(root=HERE, docs=None):
+def main(root=HERE, docs=None, built=None):
     docs = docs or os.path.join(root, 'docs')
     fc = json.load(open(os.path.join(root, 'forecast_2028.json')))
     res = json.load(open(os.path.join(root, 'results.json')))
@@ -51,12 +52,13 @@ def main(root=HERE, docs=None):
     assert fc['lesson']['from'] == 1960 and fc['lesson']['to'] == 2016 and fc['lesson']['n'] == 15
     assert fc['since'] == SINCE
 
-    payload = {'fc': fc, 'history': history(index),
+    payload = {'fc': fc, 'history': history(index), 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),     # the page's "updated" time
                'lich': {'office': res['lichtman']['office'], 'office_since_1984': res['lichtman']['office_since_1984']}, 'pm': res['primary_model']}
     b64 = lambda name: base64.b64encode(open(os.path.join(root, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(root, 'site.html')).read()
-    for token, text in (('{{TITLE}}', SITE_NAME), ('{{DATE}}', fc.get('as_of') or ''),
-                        ('{{FONT_DISPLAY}}', b64('besley-latin-wght-normal.woff2')), ('{{FONT_TEXT}}', b64('libre-franklin-latin-wght-normal.woff2'))):
+    for token, text in (('{{TITLE}}', SITE_NAME), ('{{FONT_TEXT}}', b64('libre-franklin-latin-wght-normal.woff2')),            # Libre Franklin: heads, tables, labels
+                        ('{{FONT_SERIF}}', b64('tinos-latin-400-normal.woff2')), ('{{FONT_SERIF_I}}', b64('tinos-latin-400-italic.woff2')),   # Tinos: the reading text
+                        ('{{FONT_SERIF_B}}', b64('tinos-latin-700-normal.woff2'))):
         assert token in html, token
         html = html.replace(token, text)
     assert '{{' not in html and '/*DATA*/null' in html

@@ -807,7 +807,7 @@ def main(argv):
     run = lambda script: subprocess.run([sys.executable, os.path.join(HERE, script)], cwd=HERE, check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, KEYS_HELD=' '.join(held)))
     run('run_2028.py')
     pr = json.load(open(os.path.join(HERE, 'projection_2028.json')))
-    run('forecast.py')                                 # the call and how far the keys agree with it (it reads the run ahead)
+    run('forecast.py')                                 # the call of the Primary Model and the two rules (it reads the run ahead's date)
     fc = json.load(open(os.path.join(HERE, 'forecast_2028.json'))) if os.path.exists(os.path.join(HERE, 'forecast_2028.json')) else None
     name = archive(pr, report, made, os.environ.get('GITHUB_SHA', ''), fc)
     print('archived as ' + name if name else 'the projection says nothing new: not added to the archive')

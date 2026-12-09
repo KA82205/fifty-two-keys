@@ -603,19 +603,19 @@ python test.py         # the record and the checks: results.json (needs numpy)
 
 python run_2028.py     # the run ahead for 2028, projection_2028.json (about fifteen seconds)
 python economy_rules.py  # the two rules' figures: read FRED and the forecasters' survey, then data/economy_rules.json (--offline to skip the reading)
-python forecast.py     # the call and how far the keys agree with it: forecast_2028.json (after run_2028.py)
+python forecast.py     # the call: forecast_2028.json (after run_2028.py)
 python research.py     # the audit's numbers: research.json
 python update.py       # the update: read, check, and if anything is new run, archive, build (--offline to skip the reading)
 python make_page.py    # the keys' feed, docs/keys.json, and the archive's public copy
 python make_site.py    # the site: docs/index.html, from site.html and forecast_2028.json
 ```
 
-The logo is `docs/logo.svg` (`logo.png`, `logo-lockup.png`, `favicon.svg`, `apple-touch-icon.png` and `og.png` are made from it). The ring has fifty-two marks, one for each key.
+The logo is `docs/logo.svg` (`logo.png`, `logo-lockup.png`, `favicon.svg`, `apple-touch-icon.png` and `og.png` are made from it): a ring of three arcs, one for each test, the primaries, the misery index and growth. On the page the ring shows where each test stands: solid when it favors the party in power, open when it is against, dashed while it is not in.
 
 `keys_table.csv` has one column for each key, then two columns that are not keys: two primary keys as they
 would be under a change that was tried and left out, which `test.py` uses to report it.
 
-The page is one self-contained file: data, script and both typefaces are inside it, so it makes no outside
+The page is one self-contained file: data, script and its typefaces are inside it, so it makes no outside
 requests and can be put on any static host as it is.
 
 ## Limits
@@ -670,7 +670,7 @@ requests and can be put on any static host as it is.
   tables for 2020 and 2024.
 - `data/state_results_2024.json`: certified 2024 results by state.
 - Midterm results for 2026: Associated Press counts as reported on November 18, 2026.
-- `fonts/`: Besley and Libre Franklin, both under the SIL Open Font License 1.1 (licenses alongside), from
+- `fonts/`: Libre Franklin and Tinos, both under the SIL Open Font License 1.1 (licenses alongside), from
   the Fontsource packages. They are embedded in the page.
 - State weighting: Enns, Colner, Kumar and Lagodny, "Understanding Biden's Exit and the 2024 Election: The
   State Presidential Approval/State Economy Model", PS: Political Science & Politics (2024).
