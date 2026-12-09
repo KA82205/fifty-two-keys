@@ -20,13 +20,10 @@
   "SP500",
   "DCOILWTICO",
   "state indexes",
+  "the two rules",
   "approval polls"
  ],
- "new": [
-  {
-   "series": "polls naming a third candidate"
-  }
- ],
+ "new": [],
  "held": [],
  "failed": [],
  "confirmed": [],
@@ -44,8 +41,12 @@
   "HOUST: the Census Bureau gives the same 11 figures",
   "INDPRO: the Federal Reserve Board gives the same 11 figures"
  ],
- "made": "2026-12-08T05:23:38Z",
- "economy_read": "2026-12-08T05:23:38Z",
+ "nominations": {
+  "state": "same",
+  "said": "the nomination keys: E04 not yet, E05 not yet, E07 not yet, E06 not yet"
+ },
+ "made": "2026-12-09T03:40:46Z",
+ "economy_read": "2026-12-09T03:40:46Z",
  "read_on": {
   "economy": "2026-12-08",
   "polls": "2026-12-08"

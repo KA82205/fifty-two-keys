@@ -14,5 +14,13 @@
  "calls.py": "4b3973130fea3069",
  "data/congress_seats.csv": "1adbaa892c7657a9",
  "data/nh_primaries.csv": "5c125165db053c70",
- "data/primaries.json": "3135f202a4a2a9a6"
+ "data/primaries.json": "3135f202a4a2a9a6",
+ "data/economy/CPIAUCNS.csv": "2756a79a592fd118",
+ "data/economy/UNRATE.csv": "14f2283b146d9410",
+ "data/economy/A939RX0Q048SBEA.csv": "b7acd084fa8b9539",
+ "data/economy/CPIAUCSL.csv": "f45afba34a784236",
+ "data/economy/B230RC0Q173SBEA.csv": "6d92396659fbc422",
+ "data/economy/spf.csv": "74877988faa2854a",
+ "economy_rules.py": "6426ae5ccce594d7",
+ "forecast.py": "e3026fffc57b606a"
 }
