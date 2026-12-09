@@ -672,7 +672,7 @@
    "p": 0.771,
    "p_calm": 0.936,
    "p_recession": 0.439,
-   "note": "The S&P 500 is 14% above its start-of-term level, after inflation.",
+   "note": "The S&P 500 is 15% above its start-of-term level, after inflation.",
    "landed": false,
    "status": "unresolved"
   },
@@ -1761,7 +1761,7 @@
  "data_through": {
   "monthly": "November 2026",
   "quarterly": "2026 Q3",
-  "prices": "2026-12-07"
+  "prices": "2026-12-08"
  },
  "if": [
   {
