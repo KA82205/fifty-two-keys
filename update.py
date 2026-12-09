@@ -15,6 +15,9 @@ What it reads, and when
     VoteHub (api.votehub.com)    polls of presidential approval: on every run
     Philadelphia Fed             the Survey of Professional Forecasters' table of median forecasts, for the outlook
                                  (outlook.py): with the economic series. Only a later survey replaces the outlook
+    FRED and the Philadelphia    the figures for the forecast's two rules about the economy (economy_rules.py): consumer
+    Fed, for the forecast        prices, unemployment, real GDP per person and the population, and every survey of
+                                 forecasters since 1968, with the economic series
     FRED (fred.stlouisfed.org)   twelve monthly series, five quarterly series, the latest S&P 500 and oil price, and the
                                  Philadelphia Fed's coincident index for each of the 50 states: when a release could have
                                  come out (economy_due below), and on the first run of every day
@@ -39,6 +42,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import outlook as OUT                                  # noqa: E402
 import facts as FACTS                                  # noqa: E402
 import primaries as PRIMARIES                          # noqa: E402
+import economy_rules as ER                             # noqa: E402
+import forecast as FC                                  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
@@ -511,7 +516,9 @@ def sha(path):
 
 
 INPUTS = ['data/latest_monthly.csv', 'data/quarterly.csv', 'data/latest.json', 'data/approval_polls.json', 'data/state_index_this_term.csv', 'data/outlook.json', 'data/third_candidates.json', 'locked_keys.csv',
-          'run_2028.py', 'build.py', 'calls.py', 'data/congress_seats.csv', 'data/nh_primaries.csv', 'data/primaries.json']
+          'run_2028.py', 'build.py', 'calls.py', 'data/congress_seats.csv', 'data/nh_primaries.csv', 'data/primaries.json',
+          # the forecast: the two rules' figures, the forecasters' surveys, and the method
+          *[f'data/economy/{sid}.csv' for sid in ER.SERIES], 'data/economy/spf.csv', 'economy_rules.py', 'forecast.py']
 
 
 def vote(index):
@@ -593,7 +600,40 @@ def differs(old, new):
     return any(bool(a[k].get('landed')) != bool(b[k].get('landed')) or (a[k]['p'] >= 0.5) != (b[k]['p'] >= 0.5) or abs(a[k]['p'] - b[k]['p']) >= 0.01 for k in b)
 
 
-def archive(pr, report, made, commit=''):
+def call_summary(fc):
+    """The forecast's headline, for the archive index and the comparison of two runs: the call, its status, the Primary
+    Model's call, the chance that both rules favor the party in power, and how far the keys agree with the call."""
+    h = FC.summary(fc)
+    return {'call': h.get('call'), 'call_status': h.get('status'), 'pm': h.get('pm'), 'both': h.get('both'), 'agree': h.get('agree'), 'band': h.get('band')}
+
+
+def call_differs(old, new):
+    """Does forecast `new` say something `old` did not? The call, its status, the Primary Model's call, how far the keys
+    agree with it (the band), or the chance that both rules favor the party in power by a point or more."""
+    a, b = call_summary(old), call_summary(new)
+    if any(a[k] != b[k] for k in ('call', 'call_status', 'pm', 'band')): return True
+    return (a['both'] is None) != (b['both'] is None) or (a['both'] is not None and abs(a['both'] - b['both']) >= 0.01)
+
+
+def call_changes(old, new):
+    """What changed in the forecast between two runs, in sentences."""
+    if not new: return []
+    P = FC.PARTY; a, b = call_summary(old), call_summary(new); out = []
+    if not old: return ['The forecast is now the call of the Primary Model and the two rules about the economy; the keys say how sure to be of it.']
+    if a['pm'] != b['pm'] and b['pm'] is not None:
+        out.append(f"The Primary Model's call is in: it favors the {P[new['party_in_power']] if b['pm'] else P[FC.OTHER[new['party_in_power']]]}.")
+    if a['call'] != b['call'] and b['call']:
+        out.append(f"The call changed: the {P[b['call']]}" + (f", from the {P[a['call']]}." if a['call'] else '.'))
+    elif a['call_status'] != b['call_status']:
+        out.append(f"The call is now {b['call_status']}.")
+    if a['both'] is not None and b['both'] is not None and abs(a['both'] - b['both']) >= 0.01:
+        out.append(f"The chance that both rules favor the {P[new['party_in_power']]}: {100 * b['both']:.0f}%, from {100 * a['both']:.0f}%.")
+    if a['band'] != b['band'] and b['band']:
+        out.append(f"How far the keys agree with the call: {dict((k, l) for k, l, *_ in FC.BANDS)[b['band']].lower()}, from {dict((k, l) for k, l, *_ in FC.BANDS).get(a['band'], 'none').lower()}.")
+    return out
+
+
+def archive(pr, report, made, commit='', fc=None):
     """Write this run to the archive under its own time stamp, unless it says nothing the last one kept did not."""
     os.makedirs(ARCHIVE, exist_ok=True)
     index_path = os.path.join(ARCHIVE, 'index.json')
@@ -601,12 +641,13 @@ def archive(pr, report, made, commit=''):
     inputs = {p: sha(os.path.join(HERE, p)) for p in INPUTS}
     if index:
         last = json.load(open(os.path.join(ARCHIVE, index[-1]['file'])))
-        if not differs(last['projection'], pr):
+        if not differs(last['projection'], pr) and not call_differs(last.get('forecast'), fc):
             return None
     sys.path.insert(0, HERE)
     from make_page import TEXT
     text = {k: v[0] for k, v in TEXT.items()}
-    why = changes(json.load(open(os.path.join(ARCHIVE, index[-1]['file'])))['projection'], pr, text) if index else ['The first archived run.']
+    last = json.load(open(os.path.join(ARCHIVE, index[-1]['file']))) if index else None
+    why = (call_changes(last.get('forecast'), fc) + changes(last['projection'], pr, text)) if last else ['The first archived run.']
     name = made.strftime('%Y-%m-%dT%H%M%SZ') + '.json'
     # the figures themselves, as used: the two tables of national series and the prices. (The 50 state indexes and the list of
     # polls are too long to repeat here; their fingerprints are in `inputs` and the files are in the commit that follows this run.)
@@ -615,9 +656,11 @@ def archive(pr, report, made, commit=''):
                'approval': pr.get('approval'), 'states': pr.get('states')}
     entry = {'made': made.strftime('%Y-%m-%dT%H:%M:%SZ'), 'model': {'keys': inputs['locked_keys.csv'], 'engine': pr.get('engine')}, 'commit': commit, 'inputs': inputs,
              'figures': figures, 'assumptions': json.load(open(os.path.join(D, 'outlook.json'))), 'checks': report, 'changes': why, 'projection': pr}
+    if fc:                                             # the forecast as it stood: everything but the past elections, which do not change from run to run
+        entry['forecast'] = {k: v for k, v in fc.items() if k not in ('rows', 'bands', 'record', 'keys_alone', 'lesson', 'never_published')}
     with open(os.path.join(ARCHIVE, name), 'x') as f:                        # 'x': an archive file is written once and never again
         json.dump(entry, f, indent=1)
-    index.append(dict(summary(pr), file=name, made=entry['made'], engine=pr.get('engine'), changes=why))
+    index.append(dict(summary(pr), **(call_summary(fc) if fc else {}), file=name, made=entry['made'], engine=pr.get('engine'), changes=why))
     json.dump(index, open(index_path, 'w'), indent=1)
     return name
 
@@ -708,6 +751,15 @@ def main(argv):
             print('The outlook: ' + words, flush=True); report['outlook'] = {'state': state, 'said': words}
             if state == 'new': report['new'].append({'series': "the forecasters' outlook", 'through': json.load(open(os.path.join(D, 'outlook.json')))['outlook_survey']})
             if state != 'new' and state != 'same': print('::warning::' + words)
+            try:                                       # the figures for the forecast's two rules about the economy
+                got = ER.refresh(today=today, trust=trust)
+            except ER.Held as e:
+                got = e.changed
+                for name, kind, words in e.items:
+                    report['held' if kind == 'held' else 'failed'].append(f"{name} (for the two rules): {words}")
+            report['read'].append('the two rules')
+            print('The two rules about the economy: ' + (', '.join(got) if got else 'nothing new'), flush=True)
+            if got: report['new'].append({'series': 'the figures for the two rules about the economy', 'what': got})
             state, words = SEATS(today); print('Seats in Congress: ' + words, flush=True)            # counted once, in the January a new Congress meets
             if state == 'new': report['new'].append({'series': 'seats in the new Congress'})
             if state == 'unreachable': print('::warning::' + words)
@@ -754,7 +806,9 @@ def main(argv):
     run = lambda script: subprocess.run([sys.executable, os.path.join(HERE, script)], cwd=HERE, check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, KEYS_HELD=' '.join(held)))
     run('run_2028.py')
     pr = json.load(open(os.path.join(HERE, 'projection_2028.json')))
-    name = archive(pr, report, made, os.environ.get('GITHUB_SHA', ''))
+    run('forecast.py')                                 # the call and how far the keys agree with it (it reads the run ahead)
+    fc = json.load(open(os.path.join(HERE, 'forecast_2028.json'))) if os.path.exists(os.path.join(HERE, 'forecast_2028.json')) else None
+    name = archive(pr, report, made, os.environ.get('GITHUB_SHA', ''), fc)
     print('archived as ' + name if name else 'the projection says nothing new: not added to the archive')
     run('make_page.py')
     first_held = sorted(set(held) - set(log.get('held_names') or []))

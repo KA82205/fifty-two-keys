@@ -134,7 +134,8 @@ section{padding:72px 0 0;scroll-margin-top:56px}
 .readout .est b{color:var(--board-ink)}
 
 /* how it works */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;counter-reset:s;margin:0;padding:0;list-style:none}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:14px}
 .steps li::before{content:counter(s);font:800 2.3rem/1 var(--display);color:var(--brass-ink);display:block;margin-bottom:10px}
 .steps h3{margin-bottom:6px}
@@ -377,6 +378,18 @@ h2{font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-.01em}
 .gz-cap span{display:inline-flex;align-items:center;gap:8px}
 .gz-cap .gz-d{position:static;margin:0}
 .gz-bar{width:22px;height:12px;box-sizing:border-box;background:#587c6c;border:2px solid var(--brass);border-radius:3px}
+.gz-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.gz-parts > div{padding:14px 20px 0 0;min-width:0}
+.gz-parts > div + div{padding-left:20px;border-left:1px solid rgba(255,255,255,.14)}
+.gz-parts dt{font-size:.84rem;color:var(--board-muted)}
+.gz-parts dd{margin:6px 0 0;font-size:1rem;line-height:1.4}
+.gz-parts dd b{color:var(--brass);font-weight:700}
+.gz-parts small{display:block;font-size:.84rem;color:var(--board-muted);margin-top:4px}
+.gz-sure{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center}
+.gz-sure .gz-kick{grid-column:1 / -1;margin-bottom:2px}
+.gz-sure strong{font:800 clamp(1.6rem,3vw,2.1rem)/1.1 var(--display);color:var(--brass);white-space:nowrap}
+.gz-sure p{margin:0;max-width:64ch;font-size:1rem}
+.gz-sure p b{color:var(--brass);font-weight:700}
 
 #now{padding-top:60px}
 .board{border-radius:18px;box-shadow:var(--shadow);background:radial-gradient(700px 360px at 12% 0,#28503f 0,transparent 70%),var(--board)}
@@ -422,6 +435,8 @@ footer a{color:var(--board-ink)}
   .gz-head{grid-template-columns:1fr}
   .gz-odds{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
   .gz-labs{display:none}.gz-list{display:block}
+  .gz-parts{grid-template-columns:1fr}.gz-parts > div + div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.14);margin-top:12px}
+  .gz-sure{grid-template-columns:1fr}
   .run,.sub{padding:20px 16px}
   .glist{padding:18px 16px 4px}
   .panel,.cols3 > div,.steps li{padding:18px 16px}
@@ -587,7 +602,7 @@ footer a{color:var(--board-ink)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f3d31"/><path d="M32.00 8.80L32.00 4.40M34.80 8.97L35.33 4.60M37.55 9.47L38.61 5.20M40.23 10.31L41.79 6.19M42.78 11.46L44.83 7.56M45.18 12.91L47.68 9.29M47.38 14.63L50.30 11.34M49.37 16.62L52.66 13.70M51.09 18.82L54.71 16.32M52.54 21.22L56.44 19.17M53.69 23.77L57.81 22.21M54.53 26.45L58.80 25.39M55.03 29.20L59.40 28.67M55.20 32.00L59.60 32.00M55.03 34.80L59.40 35.33M54.53 37.55L58.80 38.61M53.69 40.23L57.81 41.79M52.54 42.78L56.44 44.83M51.09 45.18L54.71 47.68M49.37 47.38L52.66 50.30M47.38 49.37L50.30 52.66M45.18 51.09L47.68 54.71M42.78 52.54L44.83 56.44M40.23 53.69L41.79 57.81M37.55 54.53L38.61 58.80M34.80 55.03L35.33 59.40M32.00 55.20L32.00 59.60M29.20 55.03L28.67 59.40M26.45 54.53L25.39 58.80M23.77 53.69L22.21 57.81M21.22 52.54L19.17 56.44M18.82 51.09L16.32 54.71M16.62 49.37L13.70 52.66M14.63 47.38L11.34 50.30M12.91 45.18L9.29 47.68M11.46 42.78L7.56 44.83M10.31 40.23L6.19 41.79M9.47 37.55L5.20 38.61M8.97 34.80L4.60 35.33M8.80 32.00L4.40 32.00M8.97 29.20L4.60 28.67M9.47 26.45L5.20 25.39M10.31 23.77L6.19 22.21M11.46 21.22L7.56 19.17M12.91 18.82L9.29 16.32M14.63 16.62L11.34 13.70M16.62 14.63L13.70 11.34M18.82 12.91L16.32 9.29M21.22 11.46L19.17 7.56M23.77 10.31L22.21 6.19M26.45 9.47L25.39 5.20M29.20 8.97L28.67 4.60" stroke="#d2aa45" stroke-width="1.5" stroke-linecap="round" fill="none"/><path transform="translate(24 14) scale(.8)" fill="#d2aa45" fill-rule="evenodd" d="M8 19.26A8.5 8.5 0 1 1 12 19.26V30H16.5V33.5H12V36H15V39H12V41A2 2 0 0 1 8 41ZM10 5.2A2.8 2.8 0 1 0 10 10.8A2.8 2.8 0 1 0 10 5.2Z"/></symbol><symbol id="key" viewBox="0 0 20 44"><path fill-rule="evenodd" d="M8 19.26A8.5 8.5 0 1 1 12 19.26V30H16.5V33.5H12V36H15V39H12V41A2 2 0 0 1 8 41ZM10 5.2A2.8 2.8 0 1 0 10 10.8A2.8 2.8 0 1 0 10 5.2Z"/></symbol></svg>
 
 <nav class="top" aria-label="Sections"><div class="wrap top-in">
-  <a class="skip" href="#now">Skip to the 2028 count</a><a class="mark" href="#top" aria-label="{{TITLE}}, top of the page"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>{{TITLE}}</span></a>
+  <a class="skip" href="#top">Skip to the 2028 forecast</a><a class="mark" href="#top" aria-label="{{TITLE}}, top of the page"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>{{TITLE}}</span></a>
   <div class="links"><a href="#now">2028</a><a href="#lab">Scenario lab</a><a href="#archive">Forecast history</a><a href="#record">Track record</a><a href="#history">Every election</a><a href="#keys">The keys</a><a href="#research">Research</a><a href="#notes">Fine print</a></div>
 </div></nav>
 
@@ -596,9 +611,9 @@ footer a{color:var(--board-ink)}
   <div class="hero-top">
   <div class="hero-text">
   <h1>{{TITLE}}</h1>
-  <p class="lede">{{Count}} yes-or-no questions about the party that holds the White House. A fixed rule answers each one from public data. When more than half of them go that party's way, the keys say it wins the election.</p>
-  <p class="credit">Inspired by <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House">Allan Lichtman's 13 Keys to the White House</a>.</p>
-  <p class="note">Updated {{DATE}}. The figures are checked every hour, and the run ahead is redone whenever one of them changes. The key list is not frozen yet.</p>
+  <p class="lede">Who wins the White House, called from two things known before the election: how the primaries went and how the economy is doing. {{Count}} yes-or-no questions about the party in power, the keys, say how sure to be of the call.</p>
+  <p class="credit">The call joins Helmut Norpoth's <a href="https://primarymodel.com/">Primary Model</a> to two rules from William Bosshardt's lesson <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a>. The keys are inspired by <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House">Allan Lichtman's 13 Keys to the White House</a>.</p>
+  <p class="note">Updated {{DATE}}. The figures are checked every hour, and the call and the run ahead are redone whenever one of them changes. The key list is not frozen yet.</p>
   </div>
   <div class="emblem" id="emblem" aria-hidden="true"></div>
   </div>
@@ -607,8 +622,8 @@ footer a{color:var(--board-ink)}
 
 <section id="now">
   <div class="sec-head">
-    <h2>Where 2028 stands</h2>
-    <p>Republicans hold the White House, so every key asks whether things are going their way. A key hangs straight when the answer is yes and is knocked aside when the answer is no.</p>
+    <h2>The keys for 2028</h2>
+    <p>The keys do not make the call. They say how sure to be of it: the more of them on the called side, the surer the call. Republicans hold the White House, so every key asks whether things are going their way. A key hangs straight when the answer is yes and is knocked aside when the answer is no.</p>
   </div>
   <div class="board">
     <p class="board-sum" id="sum"></p>
@@ -700,19 +715,42 @@ footer a{color:var(--board-ink)}
 <section id="how" class="band">
   <div class="sec-head"><h2>How it works</h2></div>
   <ol class="steps">
-    <li><h3>Ask {{count}} questions</h3><p>Each key is a yes-or-no question about the party in the White House, such as whether unemployment is lower than a year ago. A fixed rule answers it from public figures. Yes means it favors that party.</p></li>
-    <li><h3>Score five groups</h3><p>The keys fall into five groups: the economy now, the economy this term, approval, party strength, and incumbency and nominations. A group's score is the share of its keys that say yes. The five scores are averaged, so every group counts the same.</p></li>
-    <li><h3>Read the result</h3><p>If the average is above 50%, the keys say the party in office wins the election. At 50% or below, they say it loses. That is the whole model: the count decides, and nothing is fitted to past results. How far the average sits from 50% says how sure the call is: under 50% or above 70% has been a clear call, and between them the party in office has won about half the time.</p></li>
+    <li><h3>Read the primaries</h3><p>Helmut Norpoth's Primary Model looks at how each party's nominee did in the early primaries. It has published a forecast before every election since 1996; before that its calls are its fit to the elections it was built on. Its 2028 call comes after the primaries.</p></li>
+    <li><h3>Check two rules about the economy</h3><p>From a lesson by William Bosshardt: the misery index, inflation plus unemployment, must not rise in the election year, and real GDP per person must grow faster than the year before. Until the year's figures are in, they are estimated from the official figures so far and the Survey of Professional Forecasters.</p></li>
+    <li><h3>Make the call</h3><p>The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Until the Primary Model is in, the call is provisional and goes the way the economy points.</p></li>
+    <li><h3>Ask {{count}} questions</h3><p>The keys are yes-or-no questions about the party in power, each answered by a fixed rule from public figures and scored in five equal groups. They do not make the call. The share of them on the called side says how sure to be: 70% or more, high; 60% to 70%, moderate; 50% to 60%, low; under 50%, the keys disagree.</p></li>
   </ol>
-  <p class="define"><b>Winning the election</b> means winning the Electoral College, and with it the presidency. The keys make one call each time: the party in office wins, or it loses.</p>
+  <p class="define"><b>Winning the election</b> means winning the Electoral College, and with it the presidency. The call names one party each time.</p>
 </section>
 
 <section id="record">
   <div class="sec-head">
     <h2>How it would have done</h2>
-    <p>The keys make one call per election: the party in office wins, or it loses. This is how that call would have done in the <span id="n-el"></span> elections from 1952 to 2024.</p>
+    <p>The call names one party per election. This is how it would have done in the <span id="n-el"></span> elections from 1952 to 2024, and how far the keys agreed with it each time.</p>
   </div>
   <div class="figs" id="headline"></div>
+
+  <div class="sub">
+    <h3>The call, election by election</h3>
+    <p>The Primary Model's pick, the side the two rules favored, the call that joins them, and who won.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp fc-t" id="fc-t"></table></div>
+    <p class="note" style="margin-top:12px;max-width:74ch" id="fc-note"></p>
+  </div>
+
+  <div class="sub">
+    <h3>How sure: the call's record by how far the keys agreed</h3>
+    <p>The share of keys on the called side, group by group, read in ten-point bands. The bands are round numbers and were not tuned.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp" id="fc-bands"></table></div>
+    <p class="body-p" style="margin-top:12px" id="fc-bands-p"></p>
+  </div>
+
+  <p style="margin-top:36px;max-width:74ch" id="fc-hind"></p>
+
+  <div class="sec-head" style="margin-top:56px">
+    <h2>The keys on their own</h2>
+    <p>Until December 8, 2026 the keys' own count was the forecast: more than half of them in favor of the party in office, and the keys said it wins. This is how that would have done, and the checks on it. The keys and their rules are unchanged; only their job is new.</p>
+  </div>
+  <div class="figs" id="keys-headline"></div>
 
   <div class="sub" id="bear">
     <h3>How much weight the record can bear</h3>
@@ -756,14 +794,14 @@ footer a{color:var(--board-ink)}
   <div class="sub">
     <h3>Next to Lichtman's 13 Keys and the Primary Model</h3>
     <p>The same elections, scored the same way: did the call match who won?</p>
-    <table class="cmp">
-      <thead><tr><th scope="col"></th><th scope="col" class="v">Lichtman's 13</th><th scope="col" class="v">Primary Model</th><th scope="col" class="v">{{TITLE}}</th></tr></thead>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp">
+      <thead><tr><th scope="col"></th><th scope="col" class="v">Lichtman's 13</th><th scope="col" class="v">Primary Model</th><th scope="col" class="v">The keys</th><th scope="col" class="v">The call</th></tr></thead>
       <tbody id="cmp"></tbody>
-    </table>
+    </table></div>
     <p class="note" style="margin-top:12px;max-width:900px" id="cmp-note"></p>
   </div>
 
-  <p style="margin-top:36px;max-width:74ch"><b>How much of this is hindsight?</b> Nothing in the model was tuned to these results. The keys and the five groups were written down before they were scored, no key carries a fitted weight, and the line is fixed at one half. Three changes that would have raised the record, to between {{TRIED_LOW}} and {{TRIED_HIGH}} of 19, were tried and taken out, because each was chosen after seeing which elections the keys had missed. It is still a back-test, written in 2026 by someone who knew how these elections went. The first election the model has not seen is 2028.</p>
+  <p style="margin-top:36px;max-width:74ch"><b>How much of the keys' record is hindsight?</b> Nothing in the keys was tuned to these results. The keys and the five groups were written down before they were scored, no key carries a fitted weight, and the line is fixed at one half. Three changes that would have raised the record, to between {{TRIED_LOW}} and {{TRIED_HIGH}} of 19, were tried and taken out, because each was chosen after seeing which elections the keys had missed. It is still a back-test, written in 2026 by someone who knew how these elections went. The first election the model has not seen is 2028.</p>
 </section>
 
 <section id="history" class="band">
@@ -839,7 +877,7 @@ footer a{color:var(--board-ink)}
     <div>
       <h3>The details</h3>
       <ul class="plain">
-        <li><b>One call.</b> More than half of the keys in favor, group by group, and the keys say the party in office wins the election. There is no share of the vote and no map.</li>
+        <li><b>One reading.</b> More than half of the keys in favor, group by group, and the keys point toward the party in office; the share on the called side says how sure the call is. Until December 8, 2026 that reading was the forecast. There is no share of the vote and no map.</li>
         <li><b>Five groups, equal weight.</b> A group does not count more for having more keys.</li>
         <li><b>State economies count through two keys.</b> Each state's index is weighted toward the election, the way Enns and colleagues weight it.</li>
         <li><b>No weights, no dropped keys.</b> No key counts more because it did well in the past, and none was removed for doing badly.</li>
@@ -849,6 +887,9 @@ footer a{color:var(--board-ink)}
     <div>
       <h3>What to keep in mind</h3>
       <ul class="plain">
+        <li><b>The call is a back-test put together in 2026.</b> Its 18 of 19 is a fit to the past: the rules and the way they join the Primary Model were chosen knowing how these elections went. On the economic figures out by each Election Day it is 17 of 19.</li>
+        <li><b>The call needs the Primary Model for the party in power.</b> Until Norpoth publishes his 2028 call, a call for the Republicans is provisional; a call for the Democrats that comes from the economy stands whatever the Primary Model says.</li>
+        <li><b>The economy is estimated until 2029.</b> The rules compare all of 2028 with all of 2027, and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters' survey.</li>
         <li><b>Nineteen elections is a small record.</b> One election more or less changes the picture.</li>
         <li><b>Four calls were close.</b> <span id="close-text"></span></li>
         <li><b>The record moves with the keys.</b> A random half of the keys typically calls {{HALF}} of 19, and leaving out any one key gives {{KEY_LOW}} to {{KEY_HIGH}}.</li>
@@ -953,10 +994,11 @@ const DATA = /*DATA*/null;
   const RUN = DATA.run;
   if (RUN) {
     const pc = x => Math.round(100 * x) + '%';
+    const FCALL = DATA.fc && DATA.fc.call, way = up => FCALL ? ((up === (FCALL === 'R')) ? ', the same way as the call' : ', the other way from the call') : '';
     $('run-head').innerHTML = RUN.observed ? '<strong>' + (100 * RUN.observed.index).toFixed(1) + '%</strong><p>of the keys in the Republicans\' favor, group by group, with every key called. That is ' + (RUN.observed.index > 0.5 ? 'above' : 'not above') +
-      ' one half, so the keys say the Republicans <b>' + (RUN.observed.index > 0.5 ? 'win' : 'lose') + '</b>. This is the model\'s call, not the election result.</p>' :
+      ' one half, so the keys point <b>' + (RUN.observed.index > 0.5 ? 'toward' : 'against') + '</b> the Republicans' + way(RUN.observed.index > 0.5) + '. This is how sure to be of the call, not the election result.</p>' :
       '<strong>' + pc(RUN.mean) + '</strong><p>of the keys in the Republicans\' favor, group by group, on average across ' + RUN.runs + ' runs. That is ' + (RUN.mean > 0.5 ? 'above' : 'below') +
-      ' one half, so on today\'s outlook the keys would say the Republicans <b>' + (RUN.mean > 0.5 ? 'win' : 'lose') + '</b>. They finish above one half in about <b>' + esc(RUN.odds) + '</b> runs.</p>';
+      ' one half, so on today\'s outlook the keys point <b>' + (RUN.mean > 0.5 ? 'toward' : 'against') + '</b> the Republicans' + way(RUN.mean > 0.5) + '. They finish above one half in about <b>' + esc(RUN.odds) + '</b> runs.</p>';
     $('rh').innerHTML = RUN.hist.map(b => '<i' + (b.lo >= 50 ? ' class="win"' : '') + ' style="height:' + (100 * b.share / RUN.hmax).toFixed(1) + '%" title="' + b.lo + '% to ' + (b.lo + 5) + '% in favor: ' + (100 * b.share).toFixed(1) + '% of runs"></i>').join('');
     $('rh').setAttribute('aria-label', 'Where the count ends up across ' + RUN.runs + ' runs. Half of the runs fall between ' + pc(RUN.p25) + ' and ' + pc(RUN.p75) + ' of keys in favor; ' + pc(RUN.above) + ' of runs end above one half.');
     $('run-groups').innerHTML = G.map(x => { const r = RUN.groups[x.id]; return '<div class="gb"><span>' + esc(x.name === 'Incumbency and nominations' ? 'Incumbency' : x.name) + '</span><span class="track"><i style="width:' + (100 * r.mean).toFixed(1) + '%"></i></span><span>' + pc(r.mean) + ', ' + r.likely + ' of ' + r.n + '</span></div>'; }).join('') +
@@ -969,7 +1011,38 @@ const DATA = /*DATA*/null;
 
   // ---- record: one call per election, scored on who won
   $('n-el').textContent = R.n;
-  $('headline').innerHTML = [
+  // the call's record: the Primary Model and the two rules, and how far the keys agreed each time (forecast.py)
+  (function () {
+    const F = DATA.fc; if (!F) { ['headline', 'fc-t', 'fc-note', 'fc-bands', 'fc-bands-p', 'fc-hind'].forEach(id => { const el = $(id); if (el) el.closest('.sub') ? el.closest('.sub').remove() : el.remove(); }); return; }
+    const FR = F.record, rows = F.rows, by = {}; rows.forEach(r => { by[r.year] = r; });
+    const miss = FR.missed.call, preMiss = FR.missed.pre_call.filter(y => !miss.includes(y));
+    $('headline').innerHTML = [
+      [FR.call + ' of ' + FR.n, 'Called the winner', 'elections since ' + FR.first, ' lead'],
+      [FR.published.call + ' of ' + FR.published.n, 'Since ' + FR.published.first, 'when Norpoth began publishing his forecasts', ''],
+      [FR.pre_call + ' of ' + FR.n, 'On Election Day figures', 'only the economic figures out by the vote' + (preMiss.length ? '; ' + preMiss.join(' and ') + ' becomes a miss' : ''), ''],
+      [miss.length === 1 ? String(miss[0]) : miss.length + ' misses', miss.length === 1 ? 'The one miss' : 'The misses', miss.length === 1 ? 'the keys disagreed with the call that year' : miss.join(', '), '']
+    ].map(f => '<div class="fig' + f[3] + '"><strong>' + f[0] + '</strong><b>' + f[1] + '</b><span>' + f[2] + '</span></div>').join('');
+    const nm = (r, keeps) => esc((keeps ? r.nominee : r.other) || (keeps ? 'the party in power' : 'the challenger'));
+    const BL = {disagree: 'The keys disagree', low: 'Low', moderate: 'Moderate', high: 'High'};
+    $('fc-t').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Primary Model</th><th scope="col">The two rules</th><th scope="col">The call</th><th scope="col">Winner</th><th scope="col" class="v">Keys on the called side</th></tr></thead><tbody>' +
+      rows.map(r => '<tr' + (r.right ? '' : ' class="miss"') + '><td>' + r.year + '</td><td>' + nm(r, r.pm) + '</td><td>' + nm(r, r.rules) + '</td><td>' + (r.right ? '' : '<b>') + nm(r, r.call) + (r.right ? '' : '</b>') + '</td><td>' + nm(r, r.won) +
+        (r.won !== r.most_votes ? '*' : '') + '</td><td class="v">' + Math.round(100 * r.agree) + '%<small>' + BL[r.band] + '</small></td></tr>').join('') + '</tbody>';
+    $('fc-note').innerHTML = 'A call that missed is in bold. * Won the Electoral College and lost the national vote. Before ' + FR.published.first + ' the Primary Model\'s picks are its fit to the elections it was built on, as Norpoth reports it; from ' + FR.published.first +
+      ' they are the forecasts he published. The rules read each year\'s figures as they stand today: inflation and unemployment from the Bureau of Labor Statistics, real GDP per person from the Bureau of Economic Analysis, through FRED. The study that first joined the two is on <a href="https://ka82205.github.io/the-margin/#research">The Margin\'s Research tab</a>.';
+    $('fc-bands').innerHTML = '<thead><tr><th scope="col">How sure</th><th scope="col" class="v">Keys on the called side</th><th scope="col" class="v">Call right</th><th scope="col">Elections</th></tr></thead><tbody>' +
+      F.bands.map(b => '<tr><td>' + esc(b.label) + '</td><td class="v">' + (b.lo === 0 ? 'under ' + Math.round(100 * b.hi) + '%' : b.hi >= 1 ? Math.round(100 * b.lo) + '% and up' : Math.round(100 * b.lo) + '% to ' + Math.round(100 * b.hi) + '%') + '</td><td class="v">' +
+        b.right + ' of ' + b.n + '</td><td class="yrs">' + b.years.map(y => b.missed.includes(y) ? '<b>' + y + '</b>' : y).join(', ') + '</td></tr>').join('') + '</tbody>';
+    const dis = F.bands[0], agreeN = F.bands.slice(1).reduce((n, b) => n + b.n, 0), agreeR = F.bands.slice(1).reduce((n, b) => n + b.right, 0);
+    $('fc-bands-p').innerHTML = 'When the keys agreed with the call, it was right ' + (agreeR === agreeN ? 'all ' + word(agreeN) + ' times' : word(agreeR) + ' times of ' + word(agreeN)) + '. When they disagreed it was right ' + word(dis.right) + ' times of ' + word(dis.n) +
+      (dis.missed.length ? ', and its one miss, ' + dis.missed.join(', ') + ', came then' : '') + '. ' +
+      (km => { const dd = km.filter(y => by[y] && by[y].band === 'disagree'), rr = km.filter(y => by[y] && by[y].right); return 'In the ' + word(km.length) + ' elections the keys missed on their own (' + km.join(', ') + '), they disagreed with the call ' +
+        (dd.length === km.length ? 'every time' : word(dd.length) + ' times') + ', and the call was right ' + (rr.length === km.length ? 'in all ' + word(km.length) : word(rr.length) + ' times') + '. '; })(F.keys_alone.missed) +
+      word(FR.n).charAt(0).toUpperCase() + word(FR.n).slice(1) + ' elections is a small record, so read the bands as rough.';
+    $('fc-hind').innerHTML = '<b>How much of the call\'s record is hindsight?</b> More than the keys\'. The two rules come from a lesson that checks them on the elections from ' + F.lesson.from + ' to ' + F.lesson.to + ', the Primary Model\'s picks before ' + FR.published.first +
+      ' are its fit to the elections it was built on, and the way the two are put together was chosen in 2026, after all of these elections. The rules also use each year\'s full figures, which are complete only after the vote and are revised for years. With only the figures published by Election Day the record is ' +
+      FR.pre_call + ' of ' + FR.n + (preMiss.includes(2024) ? ': in 2024 growth over the first three quarters was 2.1%, against 1.9% a year before, so both rules favored Harris' : '') + '. So expect more misses from here. The first election the call has not seen is 2028.';
+  })();
+  $('keys-headline').innerHTML = [
     [R.right + ' of ' + R.n, 'Called the winner', 'elections since ' + E[0].y, ' lead'],
     [R.said_lose.right + ' of ' + R.said_lose.n, 'When the keys said lose', R.said_lose.right === R.said_lose.n ? 'the party in office lost every time' : 'the party in office lost', ''],
     [R.said_win.right + ' of ' + R.said_win.n, 'When the keys said win', 'the party in office won', ''],
@@ -1017,9 +1090,9 @@ const DATA = /*DATA*/null;
       ': they had 2000 and 2016 right on the vote and wrong on the Electoral College. Estimating each election\'s vote from the other ' + (R.n - 1) + ', the typical miss is ' + SURE.miss.toFixed(1) + ' points; the largest are 1972 and 1952.';
     if (SURE.run && RUN) {
       const pc = x => Math.round(100 * x) + '%', sh = SURE.run.shares;
-      $('run-sure').innerHTML = '<b>How sure is that?</b> ' + (l => l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1])(SURE.bands.map((b, i) => [b, sh[i]]).filter(p => p[1] >= 0.005).map((p, i) => pc(p[1]) + (i ? ' in ' : ' of runs end in the ') + p[0].label + (i ? '' : ' range'))) +
-        '. ' +
-        'The share of runs above one half is how often the keys would call the party in office the winner on today\'s outlook. It is not a measured chance of winning the election. These rest on ' + R.n + ' elections, so read them as rough.';
+      const FC_ = DATA.fc, CC = FC_ && FC_.confidence;
+      $('run-sure').innerHTML = CC ? '<b>How sure the call is, run by run.</b> On today\'s outlook ' + pc(CC.runs.high) + ' of runs end with 70% or more of the keys on the ' + ({D: 'Democrats', R: 'Republicans'})[FC_.call] + '\' side, ' + pc(CC.runs.moderate) +
+        ' with 60% to 70%, ' + pc(CC.runs.low) + ' with 50% to 60%, and ' + pc(CC.runs.disagree) + ' with the keys on the other side. The share of runs above one half is how often the keys point toward the party in office on today\'s outlook; it is not a chance of winning the election. These rest on ' + R.n + ' elections, so read them as rough.' : '';
     }
   })();
   // ---- the hero: the fifty-two keys as a ring, and where 2028 sits on the record
@@ -1030,32 +1103,61 @@ const DATA = /*DATA*/null;
       s += '<line class="' + (k.s === 1 ? 't' : k.s === 0 ? 'f' : 'o') + '" x1="' + (150 + 112 * c).toFixed(1) + '" y1="' + (150 + 112 * d).toFixed(1) + '" x2="' + (150 + 138 * c).toFixed(1) + '" y2="' + (150 + 138 * d).toFixed(1) + '"/>'; ang += sweep; });
       ang += gap; });
     $('emblem').innerHTML = '<svg viewBox="0 0 300 300">' + s + '<use href="#key" x="118" y="80" width="64" height="140.8"/></svg>';
-    const S = DATA.sure, Rn = DATA.run, pc = x => Math.round(100 * x) + '%';
-    const lanes = []; let dots = '';
-    E.slice().sort((a, b) => a.i - b.i).forEach(e => { let r = 0; while (lanes[r] !== undefined && 100 * e.i - lanes[r] < 2.6) r++; lanes[r] = 100 * e.i;
-      dots += '<i class="gz-d' + (e.w ? ' won' : '') + '" style="left:' + (100 * e.i).toFixed(1) + '%;bottom:' + (6 + 15 * r) + 'px" title="' + e.y + ' ' + esc(e.c) + ': ' + (100 * e.i).toFixed(1) + '% of keys, ' + (e.w ? 'won' : 'lost') + '"></i>'; });
-    const w = b => (100 * (Math.min(b.hi, 1) - b.lo)).toFixed(0);
-    const share = i => { const v = S.run ? S.run.shares[i] : null; return v === null ? '' : v < 0.005 ? 'under 1% of runs' : pc(v) + ' of runs'; };
-    const segs = S.bands.map((b, i) => '<i class="s' + i + '" style="flex:' + w(b) + '"></i>').join('');
-    const labs = S.bands.map((b, i) => '<span style="flex:' + w(b) + '"><b>' + b.label.charAt(0).toUpperCase() + b.label.slice(1) + '</b><small>won ' + b.won + ' of ' + b.n + '</small>' + (S.run ? '<small class="r">' + share(i) + '</small>' : '') + '</span>').join('');
-    const list = S.bands.map((b, i) => '<li><i class="s' + i + '"></i><span><b>' + b.label.charAt(0).toUpperCase() + b.label.slice(1) + '</b><small>' + (b.lo === 0 ? 'under ' + pc(b.hi) : b.hi > 1 ? pc(b.lo) + ' and up' : pc(b.lo) + ' to ' + pc(b.hi)) + ', won ' + b.won + ' of ' + b.n + '</small></span>' + (S.run ? '<em>' + share(i) + '</em>' : '') + '</li>').join('');
-    const edges = [0, 40, 50, 60, 70, 100].map(v => '<span' + (v === 50 ? ' class="mid"' : '') + ' style="left:' + v + '%">' + v + '%</span>').join('');
-    const low = S.bands.filter(b => b.hi <= 0.5), lost = low.reduce((a, b) => a + b.n - b.won, 0), lowN = low.reduce((a, b) => a + b.n, 0);
-    const now = Rn ? S.bands.find(b => Rn.likely >= b.lo && Rn.likely < b.hi) : null, wins = Rn && Rn.likely > 0.5;
-    $('gauge').innerHTML = (Rn ? '<div class="gz-head"><div><span class="gz-kick">The 2028 prediction, as things stand</span><strong>' + now.label.charAt(0).toUpperCase() + now.label.slice(1) + '</strong></div><p>The keys say the Republicans <b>' + (wins ? 'win' : 'lose') +
-      '</b> the 2028 election. If every open key lands the way it leans, ' + Rn.likely_for + ' of ' + K.length + ' go their way, which scores <b>' + pc(Rn.likely) + '</b> group by group. Parties in office in that range have ' +
-      (now.won === 0 ? 'lost all ' + word(now.n) + ' times' : now.won === now.n ? 'won all ' + word(now.n) + ' times' : 'won ' + word(now.won) + ' times in ' + word(now.n)) + ' since ' + E[0].y + '.</p><div class="gz-odds"><strong>' + pc(Rn.above) + '</strong><span>chance the Republicans win in 2028</span></div></div>' : '') +
-      '<div class="gz-plot"><div class="gz-dots">' + dots + (Rn ? '<div class="gz-now" style="left:' + (100 * Rn.likely).toFixed(1) + '%"><span>2028</span></div>' : '') +
-      '</div><div class="gz-track">' + segs + (Rn ? '<div class="gz-iqr" style="left:' + (100 * Rn.p25).toFixed(1) + '%;width:' + (100 * (Rn.p75 - Rn.p25)).toFixed(1) + '%"></div>' : '') + '</div><div class="gz-edges">' + edges + '</div><div class="gz-labs">' + labs + '</div></div><ul class="gz-list">' + list + '</ul>' +
-      '<p class="gz-cap"><span><i class="gz-d won"></i>An election the party in office won</span><span><i class="gz-d"></i>One it lost</span>' + (Rn ? '<span><i class="gz-bar"></i>Half of the ' + Rn.runs + ' runs of 2028 end here</span>' : '') + '</p>';
+    // the forecast: the call, the three things it rests on, and how far the keys agree with it (forecast.py)
+    const F = DATA.fc, pc = x => Math.round(100 * x) + '%';
+    if (!F) { $('gauge').remove(); return; }
+    const PN = {D: 'Democrats', R: 'Republicans'}, inP = PN[F.party_in_power], outP = PN[F.party_in_power === 'R' ? 'D' : 'R'], Y = F.year;
+    const Ec = F.economy || {}, ch = Ec.chance || {}, ln = Ec.lean || {}, fin = Ec.final || {}, yrs = Ec.years || {}, ya = yrs[String(Y - 1)] || {}, yb = yrs[String(Y)] || {};
+    const called = F.call ? PN[F.call] : null, prov = F.status === 'provisional';
+    const against = [ln.misery === false ? 'the misery index leans the wrong way' : '', ln.growth === false ? 'growth leans against them' : ''].filter(Boolean);
+    const why = F.status === 'waiting' ? 'The figures the two rules about the economy need are not all in yet, so there is no call for now.' :
+      'The <b>' + inP + '</b> hold the White House. They are favored only if the Primary Model favors their nominee and the economy passes both rules: the misery index, inflation plus unemployment, must not rise in ' + Y +
+      ', and real GDP per person must grow faster than in ' + (Y - 1) + '. ' +
+      (F.pm === false ? 'The Primary Model favors the ' + outP + "' nominee, so the call goes to the <b>" + outP + '</b> whatever the economy does.' :
+       F.call === F.party_in_power ? (F.pm ? 'The Primary Model favors their nominee and both rules are more likely than not to go their way, so the call goes to the <b>' + inP + '</b>.' :
+         'On the figures so far both rules are more likely than not to go their way, so for now the call goes to the <b>' + inP + '</b>. It still needs the Primary Model, which makes its call after the ' + Y + ' primaries.') :
+       (F.pm ? 'The Primary Model favors their nominee, but ' : 'On the figures so far ') + (against.length ? against.join(' and ') : 'both rules together are less likely than not to go their way') + ', so ' + (prov ? 'for now ' : '') +
+         'the call goes to the <b>' + outP + '</b>.' + (prov ? ' The Primary Model makes its call after the ' + Y + ' primaries; it cannot turn this one back while the economy points this way.' : ''));
+    const rule = (key, word) => { const keeps = ln[key], p = ch[key]; if (keeps === undefined) return '<b>Not read yet</b>';
+      return (keeps ? '<b>Favors the ' + inP + '</b>' : '<b>Against the ' + inP + '</b>') + (fin[key] ? ', final' : ', ' + pc(p) + ' chance'); };
+    const fig = (x, unit) => x === undefined || x === null ? '?' : x.toFixed(1) + unit;
+    const parts = '<dl class="gz-parts">' +
+      '<div><dt>The Primary Model</dt><dd>' + (F.pm === null || F.pm === undefined ? '<b>No call yet</b><small>Norpoth calls it after the ' + Y + ' primaries</small>' :
+        '<b>Favors the ' + (F.pm ? inP : outP) + '</b><small>Helmut Norpoth\'s call from the primaries</small>') + '</dd></div>' +
+      '<div><dt>The misery index must not rise</dt><dd>' + rule('misery') + '<small>' + fig(ya.misery, '') + ' in ' + (Y - 1) + ', ' + fig(yb.misery, '') + ' in ' + Y + (fin.misery ? '' : ', estimated') + '</small></dd></div>' +
+      '<div><dt>Growth must be faster</dt><dd>' + rule('growth') + '<small>' + fig(ya.growth, '%') + ' in ' + (Y - 1) + ', ' + fig(yb.growth, '%') + ' in ' + Y + (fin.growth ? '' : ', estimated') + '</small></dd></div></dl>';
+    // how sure: past elections by how far the keys agreed with the call, and 2028
+    const C = F.confidence, B = F.bands, lanes = []; let dots = '';
+    F.rows.slice().sort((p, q) => p.agree - q.agree).forEach(e => { let r = 0; while (lanes[r] !== undefined && 100 * e.agree - lanes[r] < 2.6) r++; lanes[r] = 100 * e.agree;
+      dots += '<i class="gz-d' + (e.right ? ' won' : '') + '" style="left:' + (100 * e.agree).toFixed(1) + '%;bottom:' + (6 + 15 * r) + 'px" title="' + e.year + ': the call favored the ' + PN[e.favored] + ', ' +
+        (100 * e.agree).toFixed(1) + '% of keys on that side; ' + (e.right ? 'right' : 'missed') + '"></i>'; });
+    const w = b => (100 * (Math.min(b.hi, 1) - b.lo)).toFixed(0), runs = k => { const v = C && C.runs ? C.runs[k] : null; return v === null || v === undefined ? '' : v < 0.005 ? 'under 1% of runs' : pc(v) + ' of runs'; };
+    const rec = b => 'right ' + b.right + ' of ' + b.n;
+    const segs = B.map((b, i) => '<i class="' + ['s0', 's1', 's3', 's4'][i] + '" style="flex:' + w(b) + '"></i>').join('');
+    const labs = B.map(b => '<span style="flex:' + w(b) + '"><b>' + b.label + '</b><small>' + rec(b) + '</small>' + (C ? '<small class="r">' + runs(b.key) + '</small>' : '') + '</span>').join('');
+    const list = B.map((b, i) => '<li><i class="' + ['s0', 's1', 's3', 's4'][i] + '"></i><span><b>' + b.label + '</b><small>' + (b.lo === 0 ? 'under ' + pc(b.hi) : b.hi >= 1 ? pc(b.lo) + ' and up' : pc(b.lo) + ' to ' + pc(b.hi)) + ', ' + rec(b) + '</small></span>' + (C ? '<em>' + runs(b.key) + '</em>' : '') + '</li>').join('');
+    const edges = [0, 50, 60, 70, 100].map(v => '<span' + (v === 50 ? ' class="mid"' : '') + ' style="left:' + v + '%">' + v + '%</span>').join('');
+    const nowB = C ? B.find(b => b.key === C.band) : null;
+    const sure = C ? '<div class="gz-sure"><span class="gz-kick">How sure: the keys</span><strong>' + esc(C.band === 'disagree' ? 'The keys disagree' : C.label) + '</strong><p>' +
+      (C.band === 'disagree' ? 'Only <b>' + pc(C.share) + '</b> of the keys, group by group, are on the ' + called + "' side" : '<b>' + pc(C.share) + '</b> of the keys, group by group, are on the ' + called + "' side") +
+      (C.observed ? ', with every key called.' : ', on average across the runs ahead (' + pc(C.likely) + ' if every open key lands the way it leans).') +
+      ' When the keys agreed with the call ' + (C.band === 'disagree' ? 'this little' : 'this much') + ', it was right ' + (nowB.right === nowB.n ? 'all ' + word(nowB.n) + ' times' : word(nowB.right) + ' times of ' + word(nowB.n) + ', missing ' + nowB.missed.join(' and ')) + ' since ' + F.rows[0].year + '.</p></div>' : '';
+    $('gauge').innerHTML = '<div class="gz-head"><div><span class="gz-kick">The 2028 forecast' + (prov ? ', provisional' : F.status === 'called' ? '' : '') + '</span><strong>' + (called || 'No call yet') + '</strong></div><p>' + why + '</p>' +
+      (F.both === null || F.both === undefined ? '' : '<div class="gz-odds"><strong>' + pc(F.both) + '</strong><span>chance both rules about the economy end up favoring the ' + inP + (F.pm === false ? '' : ', which they need') + '</span></div>') + '</div>' +
+      parts + sure +
+      (C ? '<div class="gz-plot"><div class="gz-dots">' + dots + '<div class="gz-now" style="left:' + (100 * C.share).toFixed(1) + '%"><span>2028</span></div></div><div class="gz-track">' + segs +
+        (C.observed ? '' : '<div class="gz-iqr" style="left:' + (100 * C.p25).toFixed(1) + '%;width:' + (100 * (C.p75 - C.p25)).toFixed(1) + '%"></div>') + '</div><div class="gz-edges">' + edges + '</div><div class="gz-labs">' + labs + '</div></div><ul class="gz-list">' + list + '</ul>' +
+        '<p class="gz-cap"><span><i class="gz-d won"></i>A past election the call named right</span><span><i class="gz-d"></i>One it missed</span>' + (C.observed ? '' : '<span><i class="gz-bar"></i>Half of the runs of 2028 end here</span>') +
+        '<span>Shares of keys on the called side, in ten-point bands: round numbers, not tuned.</span></p>' : '');
   })();
 
   // next to the other two models
   const of = x => x.right + ' of ' + x.n;
+  const FR = DATA.fc ? DATA.fc.record : null;
   $('cmp').innerHTML = [
-    ['Called the winner, ' + R.n + ' elections', of(L.office), of(P), R.right + ' of ' + R.n],
-    ['Forecasts made before the election', of(L.office_since_1984) + '<small>1984 on</small>', of(P.in_advance) + '<small>1996 on</small>', 'none yet<small>2028 is the first</small>']
-  ].map(r => '<tr><th scope="row">' + r[0] + '</th><td class="v">' + r[1] + '</td><td class="v">' + r[2] + '</td><td class="v">' + r[3] + '</td></tr>').join('');
+    ['Called the winner, ' + R.n + ' elections', of(L.office), of(P), R.right + ' of ' + R.n, FR ? FR.call + ' of ' + FR.n : ''],
+    ['Forecasts made before the election', of(L.office_since_1984) + '<small>1984 on</small>', of(P.in_advance) + '<small>1996 on</small>', 'none yet<small>2028 is the first</small>', 'none yet<small>2028 is the first</small>']
+  ].map(r => '<tr><th scope="row">' + r[0] + '</th><td class="v">' + r[1] + '</td><td class="v">' + r[2] + '</td><td class="v">' + r[3] + '</td><td class="v">' + r[4] + '</td></tr>').join('');
   $('cmp-note').textContent = "Lichtman's ratings are the ones listed on Wikipedia, read with his rule: six or more false keys and the party in office loses. His keys miss " + list(L.office.misses) +
     '. The Primary Model is scored as its own site describes it: in hindsight it calls every election from 1952 to 1992 except 1960, and its forecasts from 1996 missed 2000, 2020 and 2024.' +
     (V.they.length ? ' Both of them call ' + list(V.they) + ', which these keys miss.' : '') + (V.we.length ? ' Both of them missed ' + list(V.we) + ', which these keys call.' : '') +
@@ -1209,7 +1311,8 @@ const DATA = /*DATA*/null;
       const was = band[4] === 0 ? 'lost all ' + word(band[3]) + ' times' : band[4] === band[3] ? 'won all ' + word(band[3]) + ' times' : 'won ' + word(band[4]) + ' of ' + word(band[3]) + ' times';
       const k = seen === null ? null : K[seen];
       out.innerHTML = '<p class="lab-call">' + esc(cap(band[2])) + '</p><p class="lab-num"><b>' + (100 * idx).toFixed(1) + '%</b> of the keys, group by group. ' + tot + ' of ' + K.length + (tot === 1 ? ' is' : ' are') + ' yes.</p>' +
-        '<p>The keys would say the Republicans <b>' + (win ? 'win' : 'lose') + '</b>. Parties in office in this range have ' + was + ' since ' + E[0].y + '.</p>' +
+        '<p>The keys would point <b>' + (win ? 'toward' : 'against') + '</b> the Republicans. Parties in office in this range have ' + was + ' since ' + E[0].y + '.' +
+        (DATA.fc && DATA.fc.call ? ' Against today\'s call, the ' + ({D: 'Democrats', R: 'Republicans'})[DATA.fc.call] + ', that reads <b>' + (win === (DATA.fc.call === 'R') ? (Math.abs(idx - 0.5) >= 0.2 ? 'high' : Math.abs(idx - 0.5) >= 0.1 ? 'moderate' : 'low') : 'the keys disagree') + '</b>.' : '') + '</p>' +
         '<div class="gbars">' + bars + '</div>' +
         '<p class="lab-key">' + (k ? '<b>' + k.id + '</b> ' + esc(k.t) + '? ' + (k.s !== null ? 'Settled: ' + (k.s ? 'yes' : 'no') + '. ' + esc(k.why) : 'Run ahead: ' + esc(k.est) + '.') : 'Choose a key to read it. Click, tap or press Enter to turn it.') + '</p>';
     }
@@ -1228,10 +1331,13 @@ const DATA = /*DATA*/null;
   (function () {
     const Hs = (DATA.history || []).slice().reverse(); if (!Hs.length) return;
     const day = h => new Date(h.made).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York'});
-    $('hist').innerHTML = '<thead><tr><th scope="col">Run</th><th scope="col" class="v">As each key leans</th><th scope="col" class="v">Average of runs</th><th scope="col" class="v">Runs above one half</th><th scope="col">What changed</th></tr></thead><tbody>' +
-      Hs.map(h => '<tr><td><a href="archive/' + esc(h.file) + '">' + day(h) + '</a></td><td class="v">' + h.in_favor + ' of ' + K.length + '<small>' + (100 * h.likely).toFixed(1) + '%</small></td><td class="v">' + (100 * h.mean).toFixed(1) + '%</td><td class="v">' +
+    const PN = {D: 'Democrats', R: 'Republicans'}, BL = {disagree: 'keys disagree', low: 'low', moderate: 'moderate', high: 'high'};
+    $('hist').innerHTML = '<thead><tr><th scope="col">Run</th><th scope="col" class="v">The call</th><th scope="col" class="v">How sure</th><th scope="col" class="v">As each key leans</th><th scope="col" class="v">Average of runs</th><th scope="col" class="v">Runs above one half</th><th scope="col">What changed</th></tr></thead><tbody>' +
+      Hs.map(h => '<tr><td><a href="archive/' + esc(h.file) + '">' + day(h) + '</a></td><td class="v">' + (h.call ? PN[h.call] + '<small>' + esc(h.call_status || '') + '</small>' : '<small>the keys\' count</small>') + '</td><td class="v">' +
+        (h.band ? esc(BL[h.band] || h.band) + '<small>' + (100 * h.agree).toFixed(0) + '% of keys</small>' : '') + '</td><td class="v">' + h.in_favor + ' of ' + K.length + '<small>' + (100 * h.likely).toFixed(1) + '%</small></td><td class="v">' + (100 * h.mean).toFixed(1) + '%</td><td class="v">' +
         pct(h.above_half) + '</td><td class="why">' + (h.changes || []).map(c => '<span>' + esc(c) + '</span>').join('') + '</td></tr>').join('') + '</tbody>';
-    $('hist-note').innerHTML = 'Each date opens the archived run: every key\'s chance, the figures it used and the assumptions behind it. The list is also a file: <a href="archive/index.json">archive/index.json</a>.';
+    $('hist-note').innerHTML = 'Each date opens the archived run: the call, every key\'s chance, the figures it used and the assumptions behind it. Until ' + (DATA.fc ? new Date(DATA.fc.since + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}) : 'December 8, 2026') +
+      ' the keys\' own count was the forecast; those runs have no call. The list is also a file: <a href="archive/index.json">archive/index.json</a>.';
   })();
 
   // ================================================================ how much weight the record can bear

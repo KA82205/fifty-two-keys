@@ -47,7 +47,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy markdown openpyxl
+      - run: pip install numpy pandas markdown openpyxl
 
       - name: Check the locked model, the update checks and the run-ahead
         run: |
@@ -58,6 +58,8 @@ jobs:
           python tests/test_outlook.py
           python tests/test_primaries.py
           python tests/test_facts.py
+          python tests/test_economy_rules.py
+          python tests/test_forecast.py
 
       - name: Read the sources, check them, and rerun 2028 if anything is new
         id: update
@@ -84,7 +86,7 @@ jobs:
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git add data projection_2028.json archive docs
+          git add data projection_2028.json forecast_2028.json archive docs
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
@@ -106,7 +108,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          stamp='import json,sys; k=json.load(sys.stdin); print(k.get("date"), k.get("as_of"), k.get("engine"), (k.get("likely") or {}).get("index"))'
+          stamp='import json,sys; k=json.load(sys.stdin); f=k.get("forecast") or {}; print(k.get("date"), k.get("as_of"), k.get("engine"), (k.get("likely") or {}).get("index"), f.get("call"), f.get("both_rules"), f.get("keys_agree"))'
           git fetch -q origin main 2>/dev/null || true
           here=$(git show origin/main:docs/keys.json 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
           there=$(curl -fsS --max-time 30 "https://ka82205.github.io/fifty-two-keys/keys.json?check=$(date +%s)" 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)

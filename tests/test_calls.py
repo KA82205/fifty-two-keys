@@ -218,7 +218,11 @@ def test_the_page_and_the_feed_are_built_at_every_stage():
         return open(os.path.join(dst, 'docs', 'index.html')).read(), json.load(open(os.path.join(dst, 'docs', 'keys.json')))
     pr, dst = case((2027, 6), '2027-07-20', keep=True, runs=FAST)
     html, feed = page(dst); shutil.rmtree(os.path.dirname(dst))
-    assert feed['count']['settled'] == 8 and feed['settled'] == 8 and feed['observed'] is None and len(feed['calls']) == 52 and feed['format'] == 2
+    assert feed['count']['settled'] == 8 and feed['settled'] == 8 and feed['observed'] is None and len(feed['calls']) == 52
+    # format 2 is the whole run; format 3 adds the forecast (the call and how far the keys agree with it), and nothing above it changes
+    assert feed['format'] == (3 if feed.get('forecast') else 2) and all(k in feed for k in ('likely', 'mean', 'median', 'p25', 'p75', 'sd', 'above_half', 'calls', 'chances', 'index_dist'))
+    if feed.get('forecast'):
+        f = feed['forecast']; assert f['call'] in ('D', 'R', None) and f['status'] in ('provisional', 'called', 'waiting') and f['band'] in ('disagree', 'low', 'moderate', 'high', None)
     assert abs(sum(s for _, s in feed['index_dist']) - 1) < 1e-3 and set(feed['chances']) == set(pr['keys'])
     pr, dst = case((2028, 6), '2028-07-20', last_quarter=(2028, 1), keep=True, runs=FAST)
     html, feed = page(dst); shutil.rmtree(os.path.dirname(dst))

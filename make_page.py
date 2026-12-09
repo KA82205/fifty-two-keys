@@ -297,7 +297,20 @@ def main():
         record_path = os.path.join(HERE, 'data', 'key_calls.csv')
         payload['record'] = list(csv.DictReader(open(record_path)))[-40:] if os.path.exists(record_path) else []
         payload['lab'] = {'line': sure['line'], 'bands': [[b['lo'], min(b['hi'], 1), b['label'], b['n'], b['won']] for b in sure['bands']], 'miss': sure['miss']}
-    payload['history'] = [{k: h.get(k) for k in ('made', 'as_of', 'file', 'mean', 'median', 'above_half', 'in_favor', 'likely', 'vote', 'changes', 'engine')} for h in history]
+    payload['history'] = [{k: h.get(k) for k in ('made', 'as_of', 'file', 'mean', 'median', 'above_half', 'in_favor', 'likely', 'vote', 'changes', 'engine',
+                                                  'call', 'call_status', 'pm', 'both', 'agree', 'band')} for h in history]
+    # the forecast: the call of the Primary Model and the two rules, and how far the keys agree with it (forecast.py)
+    fc_path = os.path.join(HERE, 'forecast_2028.json')
+    fc = json.load(open(fc_path)) if os.path.exists(fc_path) else None
+    if fc:
+        fr = fc['record']
+        assert (fr['call'], fr['n'], fr['missed']['call']) == (18, 19, [1956]), 'the page says the call named the winner 18 times of 19, missing 1956'
+        assert (fr['published']['call'], fr['published']['n']) == (8, 8) and fr['pre_call'] == 17 and fr['missed']['pre_call'] == [1956, 2024], \
+            'the page says 8 of 8 since 1996, and 17 of 19 on the figures out by Election Day, when 2024 is missed too'
+        assert fc['keys_alone'] == {'right': call['right'], 'n': call['n'], 'missed': call['misses']}, "the page says the keys on their own called 15 of 19"
+        assert [b['key'] for b in fc['bands']] == ['disagree', 'low', 'moderate', 'high'] and sum(b['n'] for b in fc['bands']) == fr['n']
+        assert fc['bands'][0]['missed'] == [1956] and all(not b['missed'] for b in fc['bands'][1:]), 'the page says the one miss came when the keys disagreed'
+        payload['fc'] = fc
     if rs:
         al, en = rs['alike'], rs['engine']
         assert al['ids'] == ids
@@ -338,11 +351,12 @@ def main():
     os.makedirs(os.path.join(docs, 'data'), exist_ok=True)
     open(os.path.join(docs, 'index.html'), 'w').write(html)
     # the data and the research behind the page, to download
-    for name in ('keys_table.csv', 'keys_raw_values.csv', 'locked_keys.csv', 'locked_index.csv', 'results.json', 'research.json', 'projection_2028.json'):
+    for name in ('keys_table.csv', 'keys_raw_values.csv', 'locked_keys.csv', 'locked_index.csv', 'results.json', 'research.json', 'projection_2028.json', 'forecast_2028.json'):
         if os.path.exists(os.path.join(HERE, name)):
             shutil.copyfile(os.path.join(HERE, name), os.path.join(docs, 'data', name))
-    for name in ('latest_monthly.csv', 'quarterly.csv', 'outlook.json', 'approval_polls.json', 'key_registry.json', 'key_calls.csv'):
-        shutil.copyfile(os.path.join(HERE, 'data', name), os.path.join(docs, 'data', name))
+    for name in ('latest_monthly.csv', 'quarterly.csv', 'outlook.json', 'approval_polls.json', 'key_registry.json', 'key_calls.csv', 'economy_rules.json', 'economy_rules_log.csv'):
+        if os.path.exists(os.path.join(HERE, 'data', name)):
+            shutil.copyfile(os.path.join(HERE, 'data', name), os.path.join(docs, 'data', name))
     if os.path.isdir(os.path.join(HERE, 'archive')):
         shutil.copytree(os.path.join(HERE, 'archive'), os.path.join(docs, 'archive'), dirs_exist_ok=True)
     if run:                                              # a small feed of the headline figures, for anything that wants to follow the count
@@ -362,6 +376,13 @@ def main():
                 'more': {'registry': SITE + 'data/key_registry.json', 'calls': SITE + 'data/key_calls.csv', 'run': SITE + 'data/projection_2028.json', 'archive': SITE + 'archive/index.json'},
                 'note2': 'index_dist: [count to the nearest hundredth, share of runs]. calls: every key, settled (final or not), provisional, unresolved or held. chances: the keys not called on an event. '
                          'expected_in_favor counts every key at its chance; likely counts each open key the way it leans.'}
+        if fc:                                           # format 3: the forecast itself (nothing above was changed)
+            c = fc.get('confidence') or {}
+            feed.update(format=3, forecast={'call': fc['call'], 'status': fc['status'], 'party_in_power': fc['party_in_power'], 'primary_model': fc['pm'],
+                                            'both_rules': fc['both'], 'keys_agree': c.get('share'), 'band': c.get('band'), 'since': fc['since'], 'version': fc['version'],
+                                            'record': {'right': fc['record']['call'], 'n': fc['record']['n']}, 'run': SITE + 'data/forecast_2028.json'},
+                        note3='forecast: the call of the Primary Model and the two rules about the economy; provisional until the Primary Model is in. both_rules: the chance that both rules '
+                              'end up favoring the party in power. keys_agree: the share of keys on the called side, group by group; band: high, moderate, low or disagree.')
         json.dump(feed, open(os.path.join(docs, 'keys.json'), 'w'), indent=1)
     audit = os.path.join(HERE, 'research', 'audit.md')
     try:

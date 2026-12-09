@@ -8,6 +8,29 @@ The audit changes nothing in the official model. The 52 keys, the five groups an
 locked version (`locked_keys.csv`). Section 9 lists changes that could be made, with the evidence, the risk and the test
 each would have to pass first. Section 10 lists what was done alongside the audit: none of it touches a key or a rule.
 
+## December 2026: the forecast changed
+
+On December 8, 2026 the site's forecast stopped being the keys' count. It is now the call of Helmut Norpoth's Primary
+Model joined to two rules about the economy from William Bosshardt's lesson (the misery index must not rise in the
+election year, and real GDP per person must grow faster than the year before): the party in power is favored only when
+all three favor it (`forecast.py`, `economy_rules.py`). The keys say how sure to be of that call: the share of them on the
+called side, in ten-point bands. Nothing in the keys changed, and the lock still matches. What this audit should say
+about the change:
+
+1. **The call is a fit to the past, more than the keys were.** Its 18 of 19 comes from rules a lesson checked on 1960 to
+   2016, Primary Model calls that before 1996 are the model's fit to the elections it was built on, and a way of joining
+   them that was chosen in 2026, after all nineteen elections. Since 1996 the Primary Model's calls are forecasts Norpoth
+   published, and with the rules the call is 8 of 8 there; the rules themselves are still read in hindsight.
+2. **On the figures out by Election Day it is 17 of 19.** The rules compare whole years, whose figures are complete only
+   after the vote. Read on January to September and the first three quarters, 2024 becomes a miss (growth 2.1% against
+   1.9%).
+3. **Its one miss, 1956, is an election both Lichtman's keys and the Primary Model called right.**
+4. **The keys' agreement is descriptive.** When at least half the keys were on the called side the call was right 14
+   times of 14; when they disagreed it was right 4 times of 5, and the one miss came then. The bands are round numbers,
+   not tuned, and nineteen elections are too few to call this a measured confidence.
+5. **2028 will need the Primary Model's call by hand.** Until it is entered the call is provisional and follows the
+   economy; a call for the party in power cannot be confirmed without it.
+
 ## Summary
 
 1. **The record is real but weaker than "15 of 19" sounds.** A rule that uses one fact, "the party wins after one term

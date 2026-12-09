@@ -24,7 +24,7 @@
  "engine": "2026.11e",
  "page": "https://ka82205.github.io/fifty-two-keys/",
  "note": "likely: the count if every open key lands the way it leans. above_half: the share of runs in which the count ends above one half; it is not a chance of winning.",
- "format": 2,
+ "format": 3,
  "date": "2026-12-08",
  "count": {
   "settled": 8,
@@ -771,5 +771,22 @@
   "run": "https://ka82205.github.io/fifty-two-keys/data/projection_2028.json",
   "archive": "https://ka82205.github.io/fifty-two-keys/archive/index.json"
  },
- "note2": "index_dist: [count to the nearest hundredth, share of runs]. calls: every key, settled (final or not), provisional, unresolved or held. chances: the keys not called on an event. expected_in_favor counts every key at its chance; likely counts each open key the way it leans."
+ "note2": "index_dist: [count to the nearest hundredth, share of runs]. calls: every key, settled (final or not), provisional, unresolved or held. chances: the keys not called on an event. expected_in_favor counts every key at its chance; likely counts each open key the way it leans.",
+ "forecast": {
+  "call": "D",
+  "status": "provisional",
+  "party_in_power": "R",
+  "primary_model": null,
+  "both_rules": 0.381,
+  "keys_agree": 0.624,
+  "band": "moderate",
+  "since": "2026-12-08",
+  "version": "2026.12a",
+  "record": {
+   "right": 18,
+   "n": 19
+  },
+  "run": "https://ka82205.github.io/fifty-two-keys/data/forecast_2028.json"
+ },
+ "note3": "forecast: the call of the Primary Model and the two rules about the economy; provisional until the Primary Model is in. both_rules: the chance that both rules end up favoring the party in power. keys_agree: the share of keys on the called side, group by group; band: high, moderate, low or disagree."
 }

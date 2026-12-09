@@ -1,17 +1,62 @@
 # Fifty-Two Keys
 
-Fifty-two yes-or-no questions about the party that holds the White House, each answered by a fixed rule
-from public data. When more than half go its way, the keys say it wins the election. Inspired by Allan
-Lichtman's 13 Keys to the White House. A separate project from Tipping Point: nothing here is used by the
-Nowcast, and nothing here reads from it.
+A forecast of who wins the White House, called from two things known before the election: how the primaries went and
+how the economy is doing. Fifty-two yes-or-no questions about the party that holds the White House, the keys, say how
+sure to be of the call. A separate project from Tipping Point: nothing here is used by the Nowcast, and nothing here
+reads from it.
 
 The figures behind the 2028 page are checked every hour, and the page is rebuilt whenever one of them has changed. The key list is not frozen yet. The name follows the count.
 
 **Read the audit first.** `research/audit.md` ([on the site](https://ka82205.github.io/fifty-two-keys/audit.html)) sets out what the record does and does not show, where hindsight
-enters, and what should change before 2028. The short version: 15 of 19 is the record as built; a one-fact rule
-calls as many; without two keys rated after the fact it is 13; and no election has been called in advance yet.
+enters, and what should change before 2028. Its first section covers the change of December 2026, when the call below
+became the forecast. The short version: the call's 18 of 19 is a fit to the past, 17 on the figures out by Election
+Day; the keys' own 15 of 19 is the record as built, a one-fact rule calls as many, and without two keys rated after
+the fact it is 13. No election has been called in advance yet.
 
-## What it is
+## The forecast (since December 8, 2026)
+
+- **The call.** Helmut Norpoth's Primary Model (primarymodel.com) and two rules about the economy from William
+  Bosshardt's lesson "Economic Misery and Presidential Elections" (EconEdLink, Council for Economic Education): the
+  misery index, inflation plus unemployment, must not rise in the election year, and real GDP per person must grow
+  faster than in the year before. The party in power is favored only when the Primary Model and both rules favor it;
+  otherwise the challenger is. The call is made in `forecast.py`; the rules' figures and arithmetic are in
+  `economy_rules.py`, the same as the study on The Margin's Research tab that first joined the two.
+- **Provisional until the Primary Model is in.** Norpoth publishes his 2028 call after the early primaries, and it is
+  entered by hand (`PRIMARY_MODEL_NEXT` in `economy_rules.py`; The Margin's operations check asks for it). Until then
+  the call goes the way the economy points: to the party in power if both rules are more likely than not to favor it,
+  otherwise to the challenger. A call for the challenger that comes from the economy stands whatever the Primary Model
+  says.
+- **The economy is estimated until the year is over.** Official figures as far as they go (FRED), and the Survey of
+  Professional Forecasters' median forecasts for the rest of the two years; each rule's chance comes from how far the
+  same estimate, made from every survey since 1981, has missed. The figures are read with the other economic series.
+- **How sure: the keys.** The share of the 52 keys on the called side, group by group, read in ten-point bands that are
+  round numbers and were not tuned: 70% and up, high; 60% to 70%, moderate; 50% to 60%, low; under 50%, the keys
+  disagree. The keys point the way their own rule does (more than half in favor of the party in power: it wins). For
+  2028 the share is the run ahead's expected count, with the share of its runs in each band.
+
+| 1952 to 2024 (19 elections) | Result |
+|---|---|
+| The call: Primary Model and both rules | 18 of 19 (the miss: 1956) |
+| Since 1996, when Norpoth began publishing his forecasts | 8 of 8 |
+| On the economic figures out by each Election Day | 17 of 19 (1956 and 2024) |
+| The Primary Model alone | 15 of 19 (1960, 2000, 2020, 2024) |
+| The two rules alone | 16 of 19 (1956, 1976, 1992) |
+| The keys alone | 15 of 19 (1952, 2000, 2016, 2024) |
+
+| Keys on the called side | How sure | Elections | Call right |
+|---|---|---|---|
+| under 50% | the keys disagree | 1952, 1956, 2000, 2016, 2024 | 4 of 5 |
+| 50% to 60% | low | 1960, 1968, 1976, 1988 | 4 of 4 |
+| 60% to 70% | moderate | 1972, 1980, 1992, 2004, 2020 | 5 of 5 |
+| 70% and up | high | 1964, 1984, 1996, 2008, 2012 | 5 of 5 |
+
+**The call carries more hindsight than the keys.** The two rules come from a lesson that checks them on the elections
+from 1960 to 2016, the Primary Model's calls before 1996 are its fit to the elections it was built on, and the way the
+two are joined was chosen in 2026, after every one of these elections. Its one miss, 1956, is an election both
+Lichtman's keys and the Primary Model called right. Expect more misses from here: the first election the call has not
+seen is 2028. Everything below this section is about the keys themselves, which are unchanged: only their job is new.
+
+## The keys
 
 - **52 keys in five groups:** economy now (18), economy this term (15), approval (6), party strength (6),
   incumbency and nominations (7). Every key is true when it favors the party in office. The full list and
@@ -20,8 +65,8 @@ calls as many; without two keys rated after the fact it is 13; and no election h
   five group scores.
 - **One call.** An index above one half says the party in office wins the election, meaning the Electoral
   College and the presidency. At one half or below it loses. The count decides: nothing is fitted to past
-  results and no single key can overrule the rest. The model makes no other forecast: no share of the vote,
-  no map.
+  results and no single key can overrule the rest. The keys make no other forecast: no share of the vote,
+  no map. Since December 8, 2026 this call is no longer the site's forecast; it is read against the call above.
 
 ## Record, 1952 to 2024 (19 elections)
 
@@ -156,6 +201,11 @@ record.
 
 Also on November 22, 2026, the page and `test.py` began reporting how sure each call is (see "How sure a call is"). That
 adds labels to the record. No key, index or call changed, and the locked copy still matches.
+
+On December 8, 2026 the forecast changed: the call of the Primary Model and the two rules about the economy replaced the
+keys' count, and the keys became the measure of how sure to be of it (see "The forecast" at the top). No key, index or
+call of the keys changed, and the locked copy still matches. Every run archived before that day is kept as it was,
+with the keys' count as its forecast.
 
 ## Next to Lichtman's 13 Keys and the Primary Model
 
@@ -560,6 +610,8 @@ python build.py        # scores the keys: keys_table.csv, keys_raw_values.csv
 python test.py         # the record and the checks: results.json (needs numpy)
 
 python run_2028.py     # the run ahead for 2028, projection_2028.json (about fifteen seconds)
+python economy_rules.py  # the two rules' figures: read FRED and the forecasters' survey, then data/economy_rules.json (--offline to skip the reading)
+python forecast.py     # the call and how far the keys agree with it: forecast_2028.json (after run_2028.py)
 python research.py     # the audit's numbers: research.json
 python update.py       # the update: read, check, and if anything is new run, archive, build (--offline to skip the reading)
 python make_page.py    # docs/index.html, from template.html (checks what the page says against results.json)
