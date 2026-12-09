@@ -22,7 +22,7 @@
   "n": 19
  },
  "engine": "2026.11e",
- "page": "https://ka82205.github.io/fifty-two-keys/",
+ "page": "https://ka82205.github.io/misery-and-momentum/",
  "note": "likely: the count if every open key lands the way it leans. above_half: the share of runs in which the count ends above one half; it is not a chance of winning.",
  "format": 3,
  "date": "2026-12-09",
@@ -766,10 +766,10 @@
   }
  },
  "more": {
-  "registry": "https://raw.githubusercontent.com/KA82205/fifty-two-keys/main/data/key_registry.json",
-  "calls": "https://raw.githubusercontent.com/KA82205/fifty-two-keys/main/data/key_calls.csv",
-  "run": "https://raw.githubusercontent.com/KA82205/fifty-two-keys/main/projection_2028.json",
-  "archive": "https://ka82205.github.io/fifty-two-keys/archive/index.json"
+  "registry": "https://raw.githubusercontent.com/KA82205/misery-and-momentum/main/data/key_registry.json",
+  "calls": "https://raw.githubusercontent.com/KA82205/misery-and-momentum/main/data/key_calls.csv",
+  "run": "https://raw.githubusercontent.com/KA82205/misery-and-momentum/main/projection_2028.json",
+  "archive": "https://ka82205.github.io/misery-and-momentum/archive/index.json"
  },
  "note2": "index_dist: [count to the nearest hundredth, share of runs]. calls: every key, settled (final or not), provisional, unresolved or held. chances: the keys not called on an event. expected_in_favor counts every key at its chance; likely counts each open key the way it leans.",
  "forecast": {
@@ -784,7 +784,7 @@
    "right": 18,
    "n": 19
   },
-  "run": "https://ka82205.github.io/fifty-two-keys/data/forecast_2028.json"
+  "run": "https://ka82205.github.io/misery-and-momentum/data/forecast_2028.json"
  },
  "note3": "forecast: the call of the Primary Model and the two rules about the economy, which is the site's whole forecast; the keys above are kept for The Margin and are not shown on the site. Provisional until the Primary Model is in. both_rules: the chance that both rules end up favoring the party in power."
 }
