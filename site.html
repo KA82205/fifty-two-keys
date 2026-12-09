@@ -174,9 +174,6 @@ table{border-collapse:separate;border-spacing:0;width:100%;font:400 15px/1.4 var
 .tt.calls tbody tr:nth-child(even) td.hl{background:color-mix(in srgb,var(--ink) 9%,var(--ground))}
 .calls td.hl.first{box-shadow:inset 2px 0 0 var(--ink)}.calls td.hl.last{box-shadow:inset -2px 0 0 var(--ink)}
 .calls tbody tr.end td.hl{border-bottom:2px solid var(--ink)}
-.calls tr.turned > td:not(.hl){border-bottom-color:transparent}
-.tt.calls tr.rev td{padding:2px 12px 16px;font:500 14px/1.5 var(--sans);color:var(--ink);white-space:normal;max-width:none}
-.calls tr.rev .tag{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ground);background:var(--ink);border-radius:999px;padding:4px 8px 3px;margin-right:8px;vertical-align:1px}
 .calls td.hl .pb{width:24px;height:24px;font-size:12px}
 .calls td.lo{color:var(--muted);font-size:14px}
 .calls td.lo .pb{width:18px;height:18px;font-size:11px}
@@ -654,11 +651,11 @@ const DATA = /*DATA*/null;
   const lastYr = years[years.length - 1];
   $('t-calls').innerHTML = '<thead><tr class="grp"><th scope="col" rowspan="2" class="yr">Year</th><th scope="colgroup" colspan="3" class="hl"><span class="lg">The call and the winner</span><span class="sm">Call and winner</span></th><th scope="colgroup" colspan="2" class="lo"><span class="lg">The pieces</span><span class="sm">Pieces</span></th></tr>' +
     '<tr><th scope="col" class="hl"><span class="lg">The call at the time</span><span class="sm">Call</span></th><th scope="col" class="hl">Winner</th><th scope="col" class="hl"><span class="sr">Right?</span></th><th scope="col" class="lo"><span class="lg">Primary Model</span><span class="sm">Model</span></th><th scope="col" class="lo"><span class="lg">Both rules</span><span class="sm">Rules</span></th></tr></thead><tbody>' +
-    rows.map(r => { const t = turnedIn[r.year], w = t ? turnWords(t) : null, cls = [r.year === lastYr ? 'end' : '', t ? 'turned' : ''].filter(Boolean).join(' ');
-      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + r.year + '</td><td class="hl first">' + cand(r, r.pre_call) + '</td><td class="hl">' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td><td class="hl last">' + (preOk(r) ? hit : '<span class="missed">Missed</span>') +
-        '</td><td class="lo">' + cand(r, r.pm) + '</td><td class="lo">' + cand(r, r.pre_rules) + '</td></tr>' +
-        (w ? '<tr class="rev"><td colspan="6"><span class="tag">Revised</span>' + w.then + ' ' + w.after + '</td></tr>' : ''); }).join('') + '</tbody>';
-  $('n-calls').innerHTML = '<p>The call as it stood on the figures out by each Election Day, beside the winner: the same letter and color is a hit, marked with a check; a dashed ring is a miss. The pieces show the side the Primary Model and the two rules each favored then. <sup>1</sup> Won the Electoral College and lost the national vote.</p>';
+    rows.map(r => '<tr' + (r.year === lastYr ? ' class="end"' : '') + '><td>' + r.year + '</td><td class="hl first">' + cand(r, r.pre_call) + (turnedIn[r.year] ? '<sup>2</sup>' : '') + '</td><td class="hl">' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') +
+      '</td><td class="hl last">' + (preOk(r) ? hit : '<span class="missed">Missed</span>') + '</td><td class="lo">' + cand(r, r.pm) + '</td><td class="lo">' + cand(r, r.pre_rules) + '</td></tr>').join('') + '</tbody>';
+  $('n-calls').innerHTML = '<p>The call as it stood on the figures out by each Election Day, beside the winner: the same letter and color is a hit, marked with a check; a dashed ring is a miss. The pieces show the side the Primary Model and the two rules each favored then.</p>' +
+    '<p><sup>1</sup> Won the Electoral College and lost the national vote.</p>' +
+    TURNED.map(t => { const r = byYear[t.year]; return '<p><sup>2</sup> After-election revision' + (TURNED.length > 1 ? ', ' + t.year : '') + ': the pre-election forecast was ' + esc(nom(r, r.pre_call)) + '; after the whole year’s figures were revised, it was ' + esc(nom(r, r.call)) + '.</p>'; }).join('');
 
   // ---------------------------------------------------------------- method: what to keep in mind
   $('caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day, and ' + FR.call + ' of ' + FR.n + ' on the figures revised since, is a fit to the past. ' +
