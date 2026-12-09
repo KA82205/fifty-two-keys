@@ -9,6 +9,7 @@ from build import GROUPS, GROUP_NAMES, ALL, build     # noqa: E402
 import states as S                                    # noqa: E402
 from test import TOOK_OFFICE                          # noqa: E402
 
+SITE_NAME = 'Misery and Momentum'                   # the site's name since December 2026 (it was Fifty-Two Keys; the address is unchanged)
 WORD = {50: 'fifty', 51: 'fifty-one', 52: 'fifty-two', 53: 'fifty-three', 54: 'fifty-four', 55: 'fifty-five', 56: 'fifty-six',
         57: 'fifty-seven', 58: 'fifty-eight', 59: 'fifty-nine', 60: 'sixty'}[len(ALL)]
 STATE_NAME = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut',
@@ -331,7 +332,7 @@ def main():
               f"Washington, D.C., which together hold {sum(ev[x] for x in up):.0f} of the 538 electoral votes.")
     if 0 < len(down) <= 4:
         so_far += ' The exception' + ('s are ' if len(down) > 1 else ' is ') + (' and '.join([', '.join(down[:-1]), down[-1]]) if len(down) > 1 else down[0]) + '.'
-    title = ' '.join(['-'.join(w.capitalize() for w in WORD.split('-')), 'Keys'])
+    title = SITE_NAME
     b64 = lambda name: base64.b64encode(open(os.path.join(HERE, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(HERE, 'template.html')).read()
     for token, text in (('{{TITLE}}', title), ('{{Count}}', WORD.capitalize()), ('{{count}}', WORD), ('{{STATES_SO_FAR}}', so_far), ('{{DATE}}', BUILT),

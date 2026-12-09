@@ -1,4 +1,6 @@
-# Fifty-Two Keys
+# Misery and Momentum
+
+Called Fifty-Two Keys until December 2026; the repository and the address (ka82205.github.io/fifty-two-keys) keep the old name.
 
 A forecast of who wins the White House, called from two things known before the election: how the primaries went and
 how the economy is doing. Fifty-two yes-or-no questions about the party that holds the White House, the keys, say how

@@ -589,5 +589,65 @@
  },
  "never_published": [
   "2025-10"
+ ],
+ "rules": {
+  "n": 19,
+  "misery": 14,
+  "growth": 15,
+  "misses": {
+   "misery": [
+    1952,
+    1956,
+    1976,
+    1992,
+    2024
+   ],
+   "growth": [
+    1956,
+    1968,
+    1976,
+    1992
+   ],
+   "positive": [
+    1952,
+    1960,
+    1968,
+    1976,
+    1992,
+    2000,
+    2016,
+    2024
+   ]
+  },
+  "pre": {
+   "misery": 14,
+   "growth": 14,
+   "changed": {
+    "misery": [],
+    "growth": [
+     2024
+    ]
+   }
+  }
+ },
+ "log": [
+  {
+   "date": "2026-12-08",
+   "year": 2028,
+   "status": "estimate",
+   "survey": "2026Q4",
+   "prices_through": "2026-10",
+   "output_through": "2026-07",
+   "misery_before": 7.4,
+   "misery": 6.5,
+   "growth_before": 2.2,
+   "growth": 1.9,
+   "misery_keeps": true,
+   "misery_chance": 0.738,
+   "growth_keeps": false,
+   "growth_chance": 0.551,
+   "loss_rule": false,
+   "loss_rule_chance": 0.804
+  }
  ]
 }

@@ -9,7 +9,7 @@
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:image" content="https://ka82205.github.io/fifty-two-keys/og.png">
 <meta name="theme-color" content="#1f3d31">
-<meta name="description" content="{{Count}} yes-or-no questions about the party in the White House, each answered by a fixed rule from public data. Inspired by Allan Lichtman's 13 Keys to the White House. The record since 1952 and where 2028 stands.">
+<meta name="description" content="Who wins the White House, called from the primaries and the economy: Helmut Norpoth's Primary Model and two rules about the economy, with {{count}} yes-or-no keys as a check on how sure to be. The record since 1952 and where 2028 stands.">
 <style>
 @font-face{font-family:"Besley";font-style:normal;font-weight:400 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT_DISPLAY}}) format("woff2")}
 @font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT_TEXT}}) format("woff2")}
@@ -144,6 +144,9 @@ section{padding:72px 0 0;scroll-margin-top:56px}
 
 /* record */
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.figs.three{grid-template-columns:1fr}.figs.three .fig{margin-right:0;border-right:0}}
+.ec-t td b,.ec-t th b{font-weight:600}
 .fig{border-top:3px solid var(--brass-ink);padding-top:14px}
 .fig strong{display:block;font:800 2.5rem/1 var(--display);letter-spacing:-.01em}
 .fig b{display:block;margin:10px 0 4px;font-weight:600}
@@ -603,7 +606,7 @@ footer a{color:var(--board-ink)}
 
 <nav class="top" aria-label="Sections"><div class="wrap top-in">
   <a class="skip" href="#top">Skip to the 2028 forecast</a><a class="mark" href="#top" aria-label="{{TITLE}}, top of the page"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>{{TITLE}}</span></a>
-  <div class="links"><a href="#now">2028</a><a href="#lab">Scenario lab</a><a href="#archive">Forecast history</a><a href="#record">Track record</a><a href="#history">Every election</a><a href="#keys">The keys</a><a href="#research">Research</a><a href="#notes">Fine print</a></div>
+  <div class="links"><a href="#top">2028</a><a href="#economy">Economy</a><a href="#primaries">Primaries</a><a href="#now">How sure</a><a href="#record">Track record</a><a href="#archive">History</a><a href="#keys">The keys</a><a href="#notes">Fine print</a></div>
 </div></nav>
 
 <div class="wrap">
@@ -612,7 +615,7 @@ footer a{color:var(--board-ink)}
   <div class="hero-text">
   <h1>{{TITLE}}</h1>
   <p class="lede">Who wins the White House, called from two things known before the election: how the primaries went and how the economy is doing. {{Count}} yes-or-no questions about the party in power, the keys, say how sure to be of the call.</p>
-  <p class="credit">The call joins Helmut Norpoth's <a href="https://primarymodel.com/">Primary Model</a> to two rules from William Bosshardt's lesson <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a>. The keys are inspired by <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House">Allan Lichtman's 13 Keys to the White House</a>.</p>
+  <p class="credit">Misery for the economy's misery index, momentum for what the primaries show. The call joins Helmut Norpoth's <a href="https://primarymodel.com/">Primary Model</a> to two rules from William Bosshardt's lesson <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a>. The keys are inspired by <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House">Allan Lichtman's 13 Keys to the White House</a>.</p>
   <p class="note">Updated {{DATE}}. The figures are checked every hour, and the call and the run ahead are redone whenever one of them changes. The key list is not frozen yet.</p>
   </div>
   <div class="emblem" id="emblem" aria-hidden="true"></div>
@@ -620,10 +623,58 @@ footer a{color:var(--board-ink)}
   <div class="gauge" id="gauge"></div>
 </header>
 
-<section id="now">
+<section id="how">
+  <div class="sec-head"><h2>How it works</h2></div>
+  <ol class="steps">
+    <li><h3>Read the primaries</h3><p>Helmut Norpoth's Primary Model looks at how each party's nominee did in the early primaries. It has published a forecast before every election since 1996; before that its calls are its fit to the elections it was built on. Its 2028 call comes after the primaries.</p></li>
+    <li><h3>Check two rules about the economy</h3><p>From a lesson by William Bosshardt: the misery index, inflation plus unemployment, must not rise in the election year, and real GDP per person must grow faster than the year before. Until the year's figures are in, they are estimated from the official figures so far and the Survey of Professional Forecasters.</p></li>
+    <li><h3>Make the call</h3><p>The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Until the Primary Model is in, the call is provisional and goes the way the economy points.</p></li>
+    <li><h3>Ask {{count}} questions</h3><p>The keys are yes-or-no questions about the party in power, each answered by a fixed rule from public figures and scored in five equal groups. They do not make the call. The share of them on the called side says how sure to be: 70% or more, high; 60% to 70%, moderate; 50% to 60%, low; under 50%, the keys disagree.</p></li>
+  </ol>
+  <p class="define"><b>Winning the election</b> means winning the Electoral College, and with it the presidency. The call names one party each time.</p>
+</section>
+
+<section id="economy" class="band">
   <div class="sec-head">
-    <h2>The keys for 2028</h2>
-    <p>The keys do not make the call. They say how sure to be of it: the more of them on the called side, the surer the call. Republicans hold the White House, so every key asks whether things are going their way. A key hangs straight when the answer is yes and is knocked aside when the answer is no.</p>
+    <h2>The economy</h2>
+    <p id="ec-lede"></p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp ec-t" id="ec-t"></table></div>
+  <p class="body-p" style="margin-top:16px" id="ec-how"></p>
+  <p class="body-p" style="margin-top:10px" id="ec-sure"></p>
+  <div class="sub">
+    <h3>Each rule on its own, 1952 to 2024</h3>
+    <div class="figs three" id="ec-figs"></div>
+    <p class="body-p" style="margin-top:16px" id="ec-rec"></p>
+  </div>
+  <div class="sub" id="ec-moves-sub">
+    <h3>How the estimate has moved</h3>
+    <p id="ec-moves-p"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp" id="ec-moves"></table></div>
+  </div>
+</section>
+
+<section id="primaries">
+  <div class="sec-head">
+    <h2>The primaries</h2>
+    <p id="pm-lede"></p>
+  </div>
+  <div class="figs three" id="pm-figs"></div>
+  <div class="sub">
+    <h3>Where 2028 stands</h3>
+    <p class="body-p" id="pm-now"></p>
+  </div>
+  <div class="sub">
+    <h3>Its picks, election by election</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp" id="pm-t"></table></div>
+    <p class="note" style="margin-top:12px;max-width:74ch" id="pm-note"></p>
+  </div>
+</section>
+
+<section id="now" class="band">
+  <div class="sec-head">
+    <h2>How sure: the keys</h2>
+    <p>The keys are a check on the call, not the call. Each is a yes-or-no question about the party in power, answered by a fixed rule from public data, and the share of them on the called side says how sure to be. Republicans hold the White House, so every key asks whether things are going their way. A key hangs straight when the answer is yes and is knocked aside when the answer is no.</p>
   </div>
   <div class="board">
     <p class="board-sum" id="sum"></p>
@@ -680,47 +731,6 @@ footer a{color:var(--board-ink)}
     <p class="note" id="run-through" style="margin-top:6px"></p>
     <p class="note" style="margin-top:6px">The chance for each open key is shown on the key board above and in the list of keys below. Sources and method are in the fine print.</p>
   </div>
-</section>
-
-<section id="lab" class="band">
-  <div class="sec-head">
-    <h2>Scenario lab</h2>
-    <p>Set the open keys yourself and read what the count would say. The model's own rule is applied, nothing else: five groups, each counting the same, and a call at one half. The keys already settled are locked.</p>
-  </div>
-  <div class="pre" id="lab-pre" role="group" aria-label="Start from a scenario"></div>
-  <div class="board lab-board">
-    <div class="board-main">
-      <div id="lab-rack"></div>
-      <div class="lab-out" id="lab-out" aria-live="polite"></div>
-    </div>
-    <div class="legend">
-      <span><i class="kk t"><svg viewBox="0 0 20 44" aria-hidden="true"><use href="#key"/></svg></i>Yes</span>
-      <span><i class="kk f"><svg viewBox="0 0 20 44" aria-hidden="true"><use href="#key"/></svg></i>No</span>
-      <span><i class="kk t lock"><svg viewBox="0 0 20 44" aria-hidden="true"><use href="#key"/></svg></i>Settled, locked</span>
-      <label class="unlock"><input type="checkbox" id="lab-unlock"> Unlock the settled keys</label>
-    </div>
-  </div>
-  <p class="note" style="margin-top:14px;max-width:74ch">The lab says what a set of answers adds up to. It does not say how likely that set is; the run ahead does. The scenarios take each key the way it went in most runs of that kind, so "a recession" is the typical recession run, not the worst one. A rough nomination season means a contested Republican nomination and a lost or weak New Hampshire primary.</p>
-</section>
-
-<section id="archive">
-  <div class="sec-head">
-    <h2>Forecast history</h2>
-    <p>Every run is kept as it was published, with the figures, assumptions and versions behind it. Nothing in the archive is rewritten. The newest run is first.</p>
-  </div>
-  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp hist-t" id="hist"></table></div>
-  <p class="note" style="margin-top:12px;max-width:74ch" id="hist-note"></p>
-</section>
-
-<section id="how" class="band">
-  <div class="sec-head"><h2>How it works</h2></div>
-  <ol class="steps">
-    <li><h3>Read the primaries</h3><p>Helmut Norpoth's Primary Model looks at how each party's nominee did in the early primaries. It has published a forecast before every election since 1996; before that its calls are its fit to the elections it was built on. Its 2028 call comes after the primaries.</p></li>
-    <li><h3>Check two rules about the economy</h3><p>From a lesson by William Bosshardt: the misery index, inflation plus unemployment, must not rise in the election year, and real GDP per person must grow faster than the year before. Until the year's figures are in, they are estimated from the official figures so far and the Survey of Professional Forecasters.</p></li>
-    <li><h3>Make the call</h3><p>The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Until the Primary Model is in, the call is provisional and goes the way the economy points.</p></li>
-    <li><h3>Ask {{count}} questions</h3><p>The keys are yes-or-no questions about the party in power, each answered by a fixed rule from public figures and scored in five equal groups. They do not make the call. The share of them on the called side says how sure to be: 70% or more, high; 60% to 70%, moderate; 50% to 60%, low; under 50%, the keys disagree.</p></li>
-  </ol>
-  <p class="define"><b>Winning the election</b> means winning the Electoral College, and with it the presidency. The call names one party each time.</p>
 </section>
 
 <section id="record">
@@ -802,6 +812,36 @@ footer a{color:var(--board-ink)}
   </div>
 
   <p style="margin-top:36px;max-width:74ch"><b>How much of the keys' record is hindsight?</b> Nothing in the keys was tuned to these results. The keys and the five groups were written down before they were scored, no key carries a fitted weight, and the line is fixed at one half. Three changes that would have raised the record, to between {{TRIED_LOW}} and {{TRIED_HIGH}} of 19, were tried and taken out, because each was chosen after seeing which elections the keys had missed. It is still a back-test, written in 2026 by someone who knew how these elections went. The first election the model has not seen is 2028.</p>
+</section>
+
+<section id="archive" class="band">
+  <div class="sec-head">
+    <h2>Forecast history</h2>
+    <p>Every run is kept as it was published, with the figures, assumptions and versions behind it. Nothing in the archive is rewritten. The newest run is first.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp hist-t" id="hist"></table></div>
+  <p class="note" style="margin-top:12px;max-width:74ch" id="hist-note"></p>
+</section>
+
+<section id="lab">
+  <div class="sec-head">
+    <h2>Scenario lab</h2>
+    <p>Set the open keys yourself and read what the count would say. The model's own rule is applied, nothing else: five groups, each counting the same, and a call at one half. The keys already settled are locked.</p>
+  </div>
+  <div class="pre" id="lab-pre" role="group" aria-label="Start from a scenario"></div>
+  <div class="board lab-board">
+    <div class="board-main">
+      <div id="lab-rack"></div>
+      <div class="lab-out" id="lab-out" aria-live="polite"></div>
+    </div>
+    <div class="legend">
+      <span><i class="kk t"><svg viewBox="0 0 20 44" aria-hidden="true"><use href="#key"/></svg></i>Yes</span>
+      <span><i class="kk f"><svg viewBox="0 0 20 44" aria-hidden="true"><use href="#key"/></svg></i>No</span>
+      <span><i class="kk t lock"><svg viewBox="0 0 20 44" aria-hidden="true"><use href="#key"/></svg></i>Settled, locked</span>
+      <label class="unlock"><input type="checkbox" id="lab-unlock"> Unlock the settled keys</label>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px;max-width:74ch">The lab says what a set of answers adds up to. It does not say how likely that set is; the run ahead does. The scenarios take each key the way it went in most runs of that kind, so "a recession" is the typical recession run, not the worst one. A rough nomination season means a contested Republican nomination and a lost or weak New Hampshire primary.</p>
 </section>
 
 <section id="history" class="band">
@@ -905,9 +945,9 @@ footer a{color:var(--board-ink)}
 
 <footer>
   <div class="foot-mark"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>{{TITLE}}</span></div>
-  <p><b>Inspired by Allan Lichtman's 13 Keys to the White House.</b> This is an independent, personal project. It is not affiliated with or endorsed by him.</p>
-  <p>Data: Federal Reserve Bank of St. Louis (FRED and the FRED-MD monthly database) for the economy; Federal Reserve Bank of Philadelphia state coincident indexes, weighted as in Enns, Colner, Kumar and Lagodny, &ldquo;Understanding Biden&rsquo;s Exit and the 2024 Election&rdquo; (PS: Political Science &amp; Politics, 2024); Roper Center and Gallup polls for approval; Wikipedia for seat counts, primary results, election results and Lichtman's ratings of his keys.</p>
-  <p><b>Two sister sites.</b> <a href="https://ka82205.github.io/the-margin/">The Margin</a> is a forecast of the 2028 election with chances for every state; it shows this site&rsquo;s count beside its own forecast, and has tested whether the count improves that forecast (<a href="https://github.com/KA82205/the-margin/blob/main/STATUS.md">it does not</a>). <a href="https://ka82205.github.io/tipping-point/">Tipping Point</a> runs two published academic models of the same election. Neither one feeds back into the count here: the keys are scored on their own rules.</p>
+  <p><b>The call joins Helmut Norpoth's Primary Model to two rules from William Bosshardt's lesson &ldquo;Economic Misery and Presidential Elections&rdquo;; the keys are inspired by Allan Lichtman's 13 Keys to the White House.</b> This is an independent, personal project, not affiliated with or endorsed by any of them. Until December 2026 it was called Fifty-Two Keys, and the keys were the forecast.</p>
+  <p>Data: Helmut Norpoth's published Primary Model forecasts (primarymodel.com); the Bureau of Labor Statistics and the Bureau of Economic Analysis through FRED, and the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters, for the two rules; Federal Reserve Bank of St. Louis (FRED and the FRED-MD monthly database) for the economy keys; Federal Reserve Bank of Philadelphia state coincident indexes, weighted as in Enns, Colner, Kumar and Lagodny, &ldquo;Understanding Biden&rsquo;s Exit and the 2024 Election&rdquo; (PS: Political Science &amp; Politics, 2024); Roper Center and Gallup polls for approval; Wikipedia for seat counts, primary results, election results and Lichtman's ratings of his keys.</p>
+  <p><b>Two sister sites.</b> <a href="https://ka82205.github.io/the-margin/">The Margin</a> is a forecast of the 2028 election with chances for every state; it shows this site&rsquo;s count of keys beside its own forecast, and has tested whether the count improves that forecast (<a href="https://github.com/KA82205/the-margin/blob/main/STATUS.md">it does not</a>). <a href="https://ka82205.github.io/tipping-point/">Tipping Point</a> runs two published academic models of the same election. Neither one feeds back into the count here: the keys are scored on their own rules.</p>
 </footer>
 </div>
 
@@ -1149,6 +1189,72 @@ const DATA = /*DATA*/null;
         (C.observed ? '' : '<div class="gz-iqr" style="left:' + (100 * C.p25).toFixed(1) + '%;width:' + (100 * (C.p75 - C.p25)).toFixed(1) + '%"></div>') + '</div><div class="gz-edges">' + edges + '</div><div class="gz-labs">' + labs + '</div></div><ul class="gz-list">' + list + '</ul>' +
         '<p class="gz-cap"><span><i class="gz-d won"></i>A past election the call named right</span><span><i class="gz-d"></i>One it missed</span>' + (C.observed ? '' : '<span><i class="gz-bar"></i>Half of the runs of 2028 end here</span>') +
         '<span>Shares of keys on the called side, in ten-point bands: round numbers, not tuned.</span></p>' : '');
+  })();
+
+  // ================================================================ the economy: the two rules (economy_rules.py, forecast.py)
+  (function () {
+    const F = DATA.fc; if (!F) { ['economy', 'primaries'].forEach(id => { if ($(id)) $(id).remove(); }); return; }
+    const PN = {D: 'Democrats', R: 'Republicans'}, inP = PN[F.party_in_power], outP = PN[F.party_in_power === 'R' ? 'D' : 'R'], Y = F.year, pc = x => Math.round(100 * x) + '%';
+    const Ec = F.economy || {}, yrs = Ec.years || {}, ya = yrs[String(Y - 1)], yb = yrs[String(Y)], ch = Ec.chance || {}, ln = Ec.lean || {}, fin = Ec.final || {}, th = Ec.through || {};
+    const month = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, 15).toLocaleDateString('en-US', {month: 'long', year: 'numeric'}); };
+    const quarter = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return 'the ' + ['first', 'second', 'third', 'fourth'][Math.floor((m - 1) / 3)] + ' quarter of ' + y; };
+    const survey = w => w ? ['February', 'May', 'August', 'November'][+w.slice(-1) - 1] + ' ' + w.slice(0, 4) : '';
+    $('ec-lede').innerHTML = 'The call\'s first test. The ' + inP + ' are favored only if both of William Bosshardt\'s rules go their way in ' + Y + ': the misery index, inflation plus unemployment, must not rise from ' + (Y - 1) +
+      ', and real GDP per person must grow faster than it did in ' + (Y - 1) + '. If either rule goes against them, the call goes to the ' + outP + ', whatever the primaries say. ' +
+      (Ec.status === 'final' ? 'The official figures for both years are in.' : 'Neither year is over, so both are estimated.');
+    if (ya && yb) {
+      const st = y => y.months === 12 && y.quarters === 4 ? 'official' : (y.months || y.quarters) ? 'partly official' : 'estimate';
+      const rule = k => '<b>' + (ln[k] ? 'favors the ' + inP : 'against the ' + inP) + '</b>' + (fin[k] ? ', final' : ', ' + pc(ch[k]) + ' chance');
+      $('ec-t').innerHTML = '<thead><tr><th scope="col"></th><th scope="col" class="v">' + (Y - 1) + '</th><th scope="col" class="v">' + Y + '</th><th scope="col">The rule, as it stands</th></tr></thead><tbody>' +
+        '<tr><td><b>Misery index</b><small>inflation + unemployment</small></td><td class="v">' + ya.misery.toFixed(1) + '<small>' + ya.inflation.toFixed(1) + '% + ' + ya.unemployment.toFixed(1) + '%, ' + st(ya) + '</small></td><td class="v">' +
+          yb.misery.toFixed(1) + '<small>' + yb.inflation.toFixed(1) + '% + ' + yb.unemployment.toFixed(1) + '%, ' + st(yb) + '</small></td><td>Must not rise: ' + rule('misery') + '</td></tr>' +
+        '<tr><td><b>Growth</b><small>of real GDP per person</small></td><td class="v">' + ya.growth.toFixed(1) + '%<small>' + st(ya) + '</small></td><td class="v">' + yb.growth.toFixed(1) + '%<small>' + st(yb) + '</small></td><td>Must be faster: ' + rule('growth') + '</td></tr>' +
+        (F.both === null || F.both === undefined ? '' : '<tr><td><b>Both rules</b></td><td class="v"></td><td class="v"></td><td><b>' + pc(F.both) + ' chance</b> both end up favoring the ' + inP + '</td></tr>') + '</tbody>';
+      $('ec-how').innerHTML = Ec.status === 'final' ? '' : 'How the estimate is made. Each year is official as far as its figures go (prices and unemployment through ' + month(th.prices) + ', output through ' + quarter(th.output) +
+        ') and for the rest takes the median forecast of the <a href="' + esc(Ec.survey_page || '#') + '">Survey of Professional Forecasters</a>, which the Federal Reserve Bank of Philadelphia takes every three months; this one uses the survey of ' + survey(Ec.survey) +
+        '. Real GDP per person grows at the forecasters\' rate for the economy less the population\'s growth over the latest four quarters (' + (Ec.population === null || Ec.population === undefined ? 'not read' : Ec.population.toFixed(1) + '%') +
+        '). The estimate is redone whenever a figure or a survey comes out, and is final once the official figures for all of ' + Y + ' are in, at the end of January ' + (Y + 1) + '.';
+      const M = Ec.misses, cal = Ec.calibration;
+      $('ec-sure').innerHTML = !M ? '' : 'Where the chances come from. Estimates made the same way from every survey since ' + M.from + ', about as far ahead as this one (' + (Ec.ahead || {}).misery + ' months before the end of the year), missed the change in the misery index by ' +
+        M.misery.toFixed(1) + ' points in a typical year and the change in growth by ' + M.growth.toFixed(1) + '. Each rule\'s chance is how often an estimate that far off would still land on the same side.' +
+        (cal ? ' Tried on those past estimates, chances made this way said ' + pc(cal.misery.said) + ' for the misery rule on average and were right ' + pc(cal.misery.came_true) + ' of the time, and ' + pc(cal.growth.said) + ' for growth, right ' + pc(cal.growth.came_true) + '.' : '');
+    } else { $('ec-t').closest('.scroll').remove(); $('ec-how').textContent = 'The figures the two rules need are not all in yet.'; }
+    const RR = F.rules || {}, FR = F.record, mis = RR.misses || {};
+    if (RR.n) {
+      $('ec-figs').innerHTML = [[RR.misery + ' of ' + RR.n, 'The misery rule alone', 'misses ' + (mis.misery || []).join(', '), ' lead'], [RR.growth + ' of ' + RR.n, 'The growth rule alone', 'misses ' + (mis.growth || []).join(', '), ''],
+        [FR.rules + ' of ' + FR.n, 'Both rules, as the call reads them', 'the party in power favored only when both are; misses ' + FR.missed.rules.join(', '), '']]
+        .map(f => '<div class="fig' + f[3] + '"><strong>' + f[0] + '</strong><b>' + f[1] + '</b><span>' + f[2] + '</span></div>').join('');
+      $('ec-rec').innerHTML = 'Scored on who won the White House. The lesson itself checks the rules on the ' + word(F.lesson.n) + ' elections from ' + F.lesson.from + ' to ' + F.lesson.to + '. Of the elections the two rules miss together, the Primary Model catches ' +
+        list(FR.caught.by_pm.map(String)) + '; of the ones it misses, the rules catch ' + list(FR.caught.by_rules.map(String)) + '. Read on only the figures out by each Election Day (January to September and the first three quarters), the growth rule changes ' +
+        ((RR.pre && RR.pre.changed.growth.length) ? 'only in ' + list(RR.pre.changed.growth.map(String)) : 'nowhere') + ', and the call goes from ' + FR.call + ' to ' + FR.pre_call + ' of ' + FR.n + '.';
+    } else $('ec-figs').closest('.sub').remove();
+    const LG = (F.log || []).slice().reverse();
+    if (LG.length) {
+      const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+      $('ec-moves-p').textContent = 'A line is added each day the estimate moves: a new figure, a revision or a new survey. ' + (LG.length === 1 ? 'The first was recorded on ' + day(LG[0].date) + '.' : 'The newest is first.');
+      $('ec-moves').innerHTML = '<thead><tr><th scope="col">Day</th><th scope="col" class="v">Misery index</th><th scope="col" class="v">Growth</th><th scope="col">Read from</th></tr></thead><tbody>' +
+        LG.map(r => '<tr><td>' + day(r.date) + '</td><td class="v">' + r.misery_before.toFixed(1) + ' to ' + r.misery.toFixed(1) + '<small>' + (r.misery_keeps ? 'favors' : 'against') + ', ' + pc(r.misery_chance) + '</small></td><td class="v">' +
+          r.growth_before.toFixed(1) + '% to ' + r.growth.toFixed(1) + '%<small>' + (r.growth_keeps ? 'favors' : 'against') + ', ' + pc(r.growth_chance) + '</small></td><td class="yrs">prices to ' + month(r.prices_through) + ', output to ' + quarter(r.output_through) +
+          (r.survey ? ', the survey of ' + survey(r.survey) : '') + '</td></tr>').join('') + '</tbody>';
+    } else $('ec-moves-sub').remove();
+
+    // ================================================================ the primaries: Norpoth's Primary Model
+    const rows = F.rows, pub = rows.filter(r => r.year >= FR.published.first), nm = (r, keeps) => esc((keeps ? r.nominee : r.other) || '');
+    $('pm-lede').innerHTML = 'The call\'s second test. Helmut Norpoth\'s <a href="https://primarymodel.com/">Primary Model</a> reads how the candidates did in the early primaries and picks a winner months before November. The ' + inP +
+      ' are favored only if it picks their nominee; if it picks the ' + outP + '\' nominee, the call goes to the ' + outP + ' whatever the economy does.';
+    $('pm-figs').innerHTML = [[FR.pm + ' of ' + FR.n, 'Its picks since ' + FR.first, 'misses ' + FR.missed.pm.join(', '), ' lead'], [FR.published.pm + ' of ' + FR.published.n, 'Its published forecasts', 'since ' + FR.published.first + ', made before each election', ''],
+      [FR.published.call + ' of ' + FR.published.n, 'With the two rules', 'the call since ' + FR.published.first + '; the rules caught its misses', '']]
+      .map(f => '<div class="fig' + f[3] + '"><strong>' + f[0] + '</strong><b>' + f[1] + '</b><span>' + f[2] + '</span></div>').join('');
+    const P28 = F.pm;
+    $('pm-now').innerHTML = P28 === null || P28 === undefined ? '<b>No call yet.</b> Norpoth publishes his forecast once the early primaries are in, in the first months of ' + Y + '. Until then the call is provisional and follows the economy: a call for the ' + outP +
+      ' from the economy stands whatever he says, and a call for the ' + inP + ' needs his pick of their nominee. When his forecast is out it is entered here by hand, and the call is redone. The keys that read the nominations (' +
+      'whether each party\'s nominee won New Hampshire, and how big a share of the delegates they won) watch the same primaries.' :
+      '<b>It picks the ' + (P28 ? inP : outP) + '\' nominee.</b> ' + (P28 ? 'So the call for the ' + inP + ' rests on the economy: both rules have to go their way.' : 'So the call goes to the ' + outP + ' whatever the economy does.');
+    $('pm-t').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Its pick</th><th scope="col">Winner</th><th scope="col" class="v">Right?</th></tr></thead><tbody>' +
+      rows.map(r => { const ok = r.pm === r.won; return '<tr><td>' + r.year + (r.year < FR.published.first ? '<small class="in">fit</small>' : '') + '</td><td>' + (ok ? '' : '<b>') + nm(r, r.pm) + (ok ? '' : '</b>') + '</td><td>' + nm(r, r.won) + (r.won !== r.most_votes ? '*' : '') +
+        '</td><td class="v">' + (ok ? 'Yes' : 'No') + '<small>' + (ok ? '' : r.right ? 'the rules caught it' : 'the call missed too') + '</small></td></tr>'; }).join('') + '</tbody>';
+    $('pm-note').innerHTML = 'A pick that missed is in bold. * Won the Electoral College and lost the national vote. From ' + FR.published.first + ' the picks are the forecasts Norpoth published before each election; before that, marked fit, they are the model\'s fit to the elections it was built on, as he reports it. ' +
+      'In 2000 his pick, Al Gore, won the most votes nationwide and lost the Electoral College.';
   })();
 
   // next to the other two models

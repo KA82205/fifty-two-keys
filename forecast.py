@@ -95,13 +95,13 @@ def confidence(pr, in_power):
 
 def build(out=OUT, projection=PROJECTION, J=None):
     """The forecast as it stands, written to forecast_2028.json. None, and nothing written, without the rules' figures."""
-    J = J if J is not None else ER.build()
+    pr = json.load(open(projection)) if os.path.exists(projection) else None
+    J = J if J is not None else ER.build(today=(pr or {}).get('date'))       # the day of the run, in the East, for the estimate's log
     if not J or not J.get('together'): return None
     T, nxt = J['together'], J['next']
     index = {int(r['year']): float(r['index']) for r in csv.DictReader(open(os.path.join(HERE, 'locked_index.csv')))}
     rows = past(T, index)
     assert len(rows) == T['record']['n'], 'every election the call covers has a count of keys'
-    pr = json.load(open(projection)) if os.path.exists(projection) else None
     party = nxt.get('party')
     pm = ER.PRIMARY_MODEL_NEXT.get(nxt.get('year'))
     both = (nxt.get('combos') or {}).get('both') if nxt.get('status') in ('estimate', 'final') else None
@@ -115,10 +115,24 @@ def build(out=OUT, projection=PROJECTION, J=None):
           'bands': band_record(rows), 'rows': rows,
           'record': {k: T['record'][k] for k in ('n', 'first', 'last', 'call', 'pm', 'rules', 'pre_call', 'missed', 'published', 'caught', 'split')},
           'keys_alone': {'right': sum((r['index'] > 0.5) == r['won'] for r in rows), 'n': len(rows), 'missed': [r['year'] for r in rows if (r['index'] > 0.5) != r['won']]},
-          'lesson': J.get('lesson'), 'through': J.get('through'), 'never_published': J.get('never_published')}
+          'lesson': J.get('lesson'), 'through': J.get('through'), 'never_published': J.get('never_published'),
+          # each rule on its own, and the estimate of the next election each day it moved (for the page's economy section)
+          'rules': {k: (J.get('record') or {}).get(k) for k in ('n', 'misery', 'growth', 'misses', 'pre')}, 'log': log_rows()}
     if out:
         tmp = out + '.tmp'; json.dump(fc, open(tmp, 'w'), indent=1); os.replace(tmp, out)
     return fc
+
+
+def log_rows(path=ER.HISTORY, last=60):
+    """The estimate of the next election on each day it moved (economy_rules.log), newest last; at most `last` lines."""
+    if not os.path.exists(path): return []
+    def read(k, v):
+        if v in ('', None): return None
+        if v in ('True', 'False'): return v == 'True'
+        if k == 'year': return int(v)
+        if k in ('misery_before', 'misery', 'growth_before', 'growth') or k.endswith('_chance'): return float(v)
+        return v                                     # dates, the survey and the months the figures run through stay as written
+    return [{k: read(k, v) for k, v in r.items()} for r in list(csv.DictReader(open(path)))[-last:]]
 
 
 def summary(fc):

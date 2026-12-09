@@ -1,4 +1,4 @@
-# Fifty-Two Keys: methodology audit
+# Misery and Momentum (formerly Fifty-Two Keys): methodology audit
 
 November 2026. Covers the key table (`build.py`), the validation (`test.py`), the 2028 run-ahead (`run_2028.py`), the
 data, and the page. Every number below is produced by `research.py` (written to `research.json`) or by `test.py`
