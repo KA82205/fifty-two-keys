@@ -1,6 +1,6 @@
-"""Writes docs/index.html from template.html: one self-contained page (data, script and typefaces inside it)
-showing where 2028 stands, the record, every key in every election and the full key list.
-Run after build.py and test.py. The figures printed on the page are checked against results.json before writing."""
+"""Writes the keys' feed, docs/keys.json, which The Margin reads, and the public copy of the archive (docs/archive). The site
+no longer shows the keys (since December 9, 2026; make_site.py writes the page): what the keys' old page said is still
+checked against results.json here, so the feed rests on figures that add up. Run after build.py, test.py and run_2028.py."""
 import base64, csv, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -9,6 +9,7 @@ from build import GROUPS, GROUP_NAMES, ALL, build     # noqa: E402
 import states as S                                    # noqa: E402
 from test import TOOK_OFFICE                          # noqa: E402
 
+RAW = 'https://raw.githubusercontent.com/KA82205/fifty-two-keys/main/'      # the repository's own files, for the feed's pointers
 SITE_NAME = 'Misery and Momentum'                   # the site's name since December 2026 (it was Fifty-Two Keys; the address is unchanged)
 WORD = {50: 'fifty', 51: 'fifty-one', 52: 'fifty-two', 53: 'fifty-three', 54: 'fifty-four', 55: 'fifty-five', 56: 'fifty-six',
         57: 'fifty-seven', 58: 'fifty-eight', 59: 'fifty-nine', 60: 'sixty'}[len(ALL)]
@@ -300,18 +301,9 @@ def main():
         payload['lab'] = {'line': sure['line'], 'bands': [[b['lo'], min(b['hi'], 1), b['label'], b['n'], b['won']] for b in sure['bands']], 'miss': sure['miss']}
     payload['history'] = [{k: h.get(k) for k in ('made', 'as_of', 'file', 'mean', 'median', 'above_half', 'in_favor', 'likely', 'vote', 'changes', 'engine',
                                                   'call', 'call_status', 'pm', 'both', 'agree', 'band')} for h in history]
-    # the forecast: the call of the Primary Model and the two rules, and how far the keys agree with it (forecast.py)
+    # the forecast (forecast.py), for the feed only: the site itself is written by make_site.py
     fc_path = os.path.join(HERE, 'forecast_2028.json')
     fc = json.load(open(fc_path)) if os.path.exists(fc_path) else None
-    if fc:
-        fr = fc['record']
-        assert (fr['call'], fr['n'], fr['missed']['call']) == (18, 19, [1956]), 'the page says the call named the winner 18 times of 19, missing 1956'
-        assert (fr['published']['call'], fr['published']['n']) == (8, 8) and fr['pre_call'] == 17 and fr['missed']['pre_call'] == [1956, 2024], \
-            'the page says 8 of 8 since 1996, and 17 of 19 on the figures out by Election Day, when 2024 is missed too'
-        assert fc['keys_alone'] == {'right': call['right'], 'n': call['n'], 'missed': call['misses']}, "the page says the keys on their own called 15 of 19"
-        assert [b['key'] for b in fc['bands']] == ['disagree', 'low', 'moderate', 'high'] and sum(b['n'] for b in fc['bands']) == fr['n']
-        assert fc['bands'][0]['missed'] == [1956] and all(not b['missed'] for b in fc['bands'][1:]), 'the page says the one miss came when the keys disagreed'
-        payload['fc'] = fc
     if rs:
         al, en = rs['alike'], rs['engine']
         assert al['ids'] == ids
@@ -324,40 +316,8 @@ def main():
             'regroup': res['regroupings']['right'], 'norate': nr['right'], 'halves': res['halves_call'], 'one_key': [ok['min'], ok['max']], 'since84': call['since_1984']}
         assert payload['research']['base'][-1]['right'] == call['right'] and rs['sample']['right'] == call['right'], 'research.json is out of date: run research.py'
 
-    # how the states stand so far this term (a reading, not a key)
-    now, last = S.so_far(); ev = S.electoral_votes()[2028]
-    up = [x for x in now if now[x] > 0]; down = sorted((STATE_NAME[x] for x in now if now[x] <= 0))
-    when = f"{MONTH[int(last[5:7]) - 1]} {last[:4]}"
-    so_far = (f"Weighted the same way over the term to date, state economies were growing through {when} in {len(up)} of the 50 states and "
-              f"Washington, D.C., which together hold {sum(ev[x] for x in up):.0f} of the 538 electoral votes.")
-    if 0 < len(down) <= 4:
-        so_far += ' The exception' + ('s are ' if len(down) > 1 else ' is ') + (' and '.join([', '.join(down[:-1]), down[-1]]) if len(down) > 1 else down[0]) + '.'
-    title = SITE_NAME
-    b64 = lambda name: base64.b64encode(open(os.path.join(HERE, 'fonts', name), 'rb').read()).decode()
-    html = open(os.path.join(HERE, 'template.html')).read()
-    for token, text in (('{{TITLE}}', title), ('{{Count}}', WORD.capitalize()), ('{{count}}', WORD), ('{{STATES_SO_FAR}}', so_far), ('{{DATE}}', BUILT),
-                        ('{{NEED}}', f'{need:g}'), ('{{REST}}', str(len(ALL) - len(TAG))),
-                        ('{{I1952}}', f"{100 * by[1952]['i']:.1f}"), ('{{I2024}}', f"{100 * by[2024]['i']:.1f}"),
-                        ('{{RUN_DATE}}', run['as_of'] if run else ''), ('{{RUN_STRETCHES}}', str(run['stretches']['n']) if run else ''),
-                        ('{{RUN_REC}}', f"{100 * run['recession_share']:.0f}" if run else ''), ('{{N_EL}}', str(len(elections))),
-                        ('{{TRIED_LOW}}', str(min(t_right))), ('{{TRIED_HIGH}}', str(max(t_right))), ('{{HALF}}', str(res['halves_call']['median'])),
-                        ('{{KEY_LOW}}', str(ok['min'])), ('{{KEY_HIGH}}', str(ok['max'])), ('{{NORATE}}', str(nr['right'])),
-                        ('{{NORATE_FLIPS}}', ' and '.join(map(str, sorted(nr['changed'])))),
-                        ('{{FONT_DISPLAY}}', b64('besley-latin-wght-normal.woff2')), ('{{FONT_TEXT}}', b64('libre-franklin-latin-wght-normal.woff2'))):
-        assert token in html, token
-        html = html.replace(token, text)
-    assert '{{' not in html
-    html = html.replace('/*DATA*/null', json.dumps(payload, separators=(',', ':')))
     docs = os.path.join(HERE, 'docs')
-    os.makedirs(os.path.join(docs, 'data'), exist_ok=True)
-    open(os.path.join(docs, 'index.html'), 'w').write(html)
-    # the data and the research behind the page, to download
-    for name in ('keys_table.csv', 'keys_raw_values.csv', 'locked_keys.csv', 'locked_index.csv', 'results.json', 'research.json', 'projection_2028.json', 'forecast_2028.json'):
-        if os.path.exists(os.path.join(HERE, name)):
-            shutil.copyfile(os.path.join(HERE, name), os.path.join(docs, 'data', name))
-    for name in ('latest_monthly.csv', 'quarterly.csv', 'outlook.json', 'approval_polls.json', 'key_registry.json', 'key_calls.csv', 'economy_rules.json', 'economy_rules_log.csv'):
-        if os.path.exists(os.path.join(HERE, 'data', name)):
-            shutil.copyfile(os.path.join(HERE, 'data', name), os.path.join(docs, 'data', name))
+    os.makedirs(docs, exist_ok=True)
     if os.path.isdir(os.path.join(HERE, 'archive')):
         shutil.copytree(os.path.join(HERE, 'archive'), os.path.join(docs, 'archive'), dirs_exist_ok=True)
     if run:                                              # a small feed of the headline figures, for anything that wants to follow the count
@@ -374,29 +334,17 @@ def main():
                 'groups': {g: {'expected': v['mean'], 'p10': v['p10'], 'p90': v['p90'], 'keys': v['n']} for g, v in run['groups'].items()},
                 'index': run['index'], 'index_dist': run.get('index_dist'), 'through': run.get('through'), 'horizon': run.get('horizon'), 'outlook_from': run.get('outlook_from'),
                 'assumptions': {'recession_share': run['recession_share'], 'politics': run['politics']},
-                'more': {'registry': SITE + 'data/key_registry.json', 'calls': SITE + 'data/key_calls.csv', 'run': SITE + 'data/projection_2028.json', 'archive': SITE + 'archive/index.json'},
+                'more': {'registry': RAW + 'data/key_registry.json', 'calls': RAW + 'data/key_calls.csv', 'run': RAW + 'projection_2028.json', 'archive': SITE + 'archive/index.json'},
                 'note2': 'index_dist: [count to the nearest hundredth, share of runs]. calls: every key, settled (final or not), provisional, unresolved or held. chances: the keys not called on an event. '
                          'expected_in_favor counts every key at its chance; likely counts each open key the way it leans.'}
-        if fc:                                           # format 3: the forecast itself (nothing above was changed)
-            c = fc.get('confidence') or {}
+        if fc:                                           # format 3: the site's forecast itself (nothing above was changed)
             feed.update(format=3, forecast={'call': fc['call'], 'status': fc['status'], 'party_in_power': fc['party_in_power'], 'primary_model': fc['pm'],
-                                            'both_rules': fc['both'], 'keys_agree': c.get('share'), 'band': c.get('band'), 'since': fc['since'], 'version': fc['version'],
+                                            'both_rules': fc['both'], 'since': fc['since'], 'version': fc['version'],
                                             'record': {'right': fc['record']['call'], 'n': fc['record']['n']}, 'run': SITE + 'data/forecast_2028.json'},
-                        note3='forecast: the call of the Primary Model and the two rules about the economy; provisional until the Primary Model is in. both_rules: the chance that both rules '
-                              'end up favoring the party in power. keys_agree: the share of keys on the called side, group by group; band: high, moderate, low or disagree.')
+                        note3='forecast: the call of the Primary Model and the two rules about the economy, which is the site\'s whole forecast; the keys above are kept '
+                              'for The Margin and are not shown on the site. Provisional until the Primary Model is in. both_rules: the chance that both rules end up favoring the party in power.')
         json.dump(feed, open(os.path.join(docs, 'keys.json'), 'w'), indent=1)
-    audit = os.path.join(HERE, 'research', 'audit.md')
-    try:
-        import markdown
-    except ImportError:                                  # without the package the audit page already in docs/ is left as it is
-        markdown = None
-    if os.path.exists(audit) and markdown:
-        body = markdown.markdown(open(audit).read(), extensions=['tables', 'fenced_code'])
-        page = open(os.path.join(HERE, 'research', 'page.html')).read().replace('{{BODY}}', body).replace('{{TITLE}}', title).replace('{{FONT_DISPLAY}}', b64('besley-latin-wght-normal.woff2')).replace('{{FONT_TEXT}}', b64('libre-franklin-latin-wght-normal.woff2'))
-        open(os.path.join(docs, 'audit.html'), 'w').write(page)
-        shutil.copyfile(audit, os.path.join(docs, 'data', 'audit.md'))
-    print('docs/index.html', len(html), 'bytes;', len(elections), 'elections;', len(keys), 'keys')
-
+    print('docs/keys.json and the archive;', len(elections), 'elections;', len(keys), 'keys')
 
 if __name__ == '__main__':
     main()

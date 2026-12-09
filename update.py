@@ -518,7 +518,9 @@ def sha(path):
 INPUTS = ['data/latest_monthly.csv', 'data/quarterly.csv', 'data/latest.json', 'data/approval_polls.json', 'data/state_index_this_term.csv', 'data/outlook.json', 'data/third_candidates.json', 'locked_keys.csv',
           'run_2028.py', 'build.py', 'calls.py', 'data/congress_seats.csv', 'data/nh_primaries.csv', 'data/primaries.json',
           # the forecast: the two rules' figures, the forecasters' surveys, and the method
-          *[f'data/economy/{sid}.csv' for sid in ER.SERIES], 'data/economy/spf.csv', 'economy_rules.py', 'forecast.py']
+          *[f'data/economy/{sid}.csv' for sid in ER.SERIES], 'data/economy/spf.csv', 'economy_rules.py', 'forecast.py',
+          # the site's page
+          'site.html', 'make_site.py']
 
 
 def vote(index):
@@ -602,16 +604,16 @@ def differs(old, new):
 
 def call_summary(fc):
     """The forecast's headline, for the archive index and the comparison of two runs: the call, its status, the Primary
-    Model's call, the chance that both rules favor the party in power, and how far the keys agree with the call."""
+    Model's call and the chance that both rules favor the party in power."""
     h = FC.summary(fc)
-    return {'call': h.get('call'), 'call_status': h.get('status'), 'pm': h.get('pm'), 'both': h.get('both'), 'agree': h.get('agree'), 'band': h.get('band')}
+    return {'call': h.get('call'), 'call_status': h.get('status'), 'pm': h.get('pm'), 'both': h.get('both')}
 
 
 def call_differs(old, new):
-    """Does forecast `new` say something `old` did not? The call, its status, the Primary Model's call, how far the keys
-    agree with it (the band), or the chance that both rules favor the party in power by a point or more."""
+    """Does forecast `new` say something `old` did not? The call, its status, the Primary Model's call, or the chance that
+    both rules favor the party in power by a point or more."""
     a, b = call_summary(old), call_summary(new)
-    if any(a[k] != b[k] for k in ('call', 'call_status', 'pm', 'band')): return True
+    if any(a[k] != b[k] for k in ('call', 'call_status', 'pm')): return True
     return (a['both'] is None) != (b['both'] is None) or (a['both'] is not None and abs(a['both'] - b['both']) >= 0.01)
 
 
@@ -619,7 +621,7 @@ def call_changes(old, new):
     """What changed in the forecast between two runs, in sentences."""
     if not new: return []
     P = FC.PARTY; a, b = call_summary(old), call_summary(new); out = []
-    if not old: return ['The forecast is now the call of the Primary Model and the two rules about the economy; the keys say how sure to be of it.']
+    if not old: return ['The forecast is now the call of the Primary Model and the two rules about the economy.']
     if a['pm'] != b['pm'] and b['pm'] is not None:
         out.append(f"The Primary Model's call is in: it favors the {P[new['party_in_power']] if b['pm'] else P[FC.OTHER[new['party_in_power']]]}.")
     if a['call'] != b['call'] and b['call']:
@@ -628,8 +630,6 @@ def call_changes(old, new):
         out.append(f"The call is now {b['call_status']}.")
     if a['both'] is not None and b['both'] is not None and abs(a['both'] - b['both']) >= 0.01:
         out.append(f"The chance that both rules favor the {P[new['party_in_power']]}: {100 * b['both']:.0f}%, from {100 * a['both']:.0f}%.")
-    if a['band'] != b['band'] and b['band']:
-        out.append(f"How far the keys agree with the call: {dict((k, l) for k, l, *_ in FC.BANDS)[b['band']].lower()}, from {dict((k, l) for k, l, *_ in FC.BANDS).get(a['band'], 'none').lower()}.")
     return out
 
 
@@ -647,7 +647,8 @@ def archive(pr, report, made, commit='', fc=None):
     from make_page import TEXT
     text = {k: v[0] for k, v in TEXT.items()}
     last = json.load(open(os.path.join(ARCHIVE, index[-1]['file']))) if index else None
-    why = (call_changes(last.get('forecast'), fc) + changes(last['projection'], pr, text)) if last else ['The first archived run.']
+    said = call_changes(last.get('forecast'), fc) if last else []        # what changed in the call: the page's history lists these
+    why = (said + changes(last['projection'], pr, text)) if last else ['The first archived run.']
     name = made.strftime('%Y-%m-%dT%H%M%SZ') + '.json'
     # the figures themselves, as used: the two tables of national series and the prices. (The 50 state indexes and the list of
     # polls are too long to repeat here; their fingerprints are in `inputs` and the files are in the commit that follows this run.)
@@ -660,7 +661,7 @@ def archive(pr, report, made, commit='', fc=None):
         entry['forecast'] = {k: v for k, v in fc.items() if k not in ('rows', 'bands', 'record', 'keys_alone', 'lesson', 'never_published')}
     with open(os.path.join(ARCHIVE, name), 'x') as f:                        # 'x': an archive file is written once and never again
         json.dump(entry, f, indent=1)
-    index.append(dict(summary(pr), **(call_summary(fc) if fc else {}), file=name, made=entry['made'], engine=pr.get('engine'), changes=why))
+    index.append(dict(summary(pr), **(call_summary(fc) if fc else {}), call_changes=said, file=name, made=entry['made'], engine=pr.get('engine'), changes=why))
     json.dump(index, open(index_path, 'w'), indent=1)
     return name
 
@@ -810,7 +811,8 @@ def main(argv):
     fc = json.load(open(os.path.join(HERE, 'forecast_2028.json'))) if os.path.exists(os.path.join(HERE, 'forecast_2028.json')) else None
     name = archive(pr, report, made, os.environ.get('GITHUB_SHA', ''), fc)
     print('archived as ' + name if name else 'the projection says nothing new: not added to the archive')
-    run('make_page.py')
+    run('make_page.py')                               # the keys' feed (docs/keys.json), which The Margin reads, and the archive's public copy
+    run('make_site.py')                               # the site: the call of the Primary Model and the two rules
     first_held = sorted(set(held) - set(log.get('held_names') or []))
     keys_held = sorted(k for k, c in (pr.get('calls') or {}).items() if c['status'] == 'held')
     if not offline:                                    # a run without reading says nothing about the sources

@@ -60,6 +60,7 @@ jobs:
           python tests/test_facts.py
           python tests/test_economy_rules.py
           python tests/test_forecast.py
+          python tests/test_site.py
 
       - name: Read the sources, check them, and rerun 2028 if anything is new
         id: update
@@ -108,7 +109,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          stamp='import json,sys; k=json.load(sys.stdin); f=k.get("forecast") or {}; print(k.get("date"), k.get("as_of"), k.get("engine"), (k.get("likely") or {}).get("index"), f.get("call"), f.get("both_rules"), f.get("keys_agree"))'
+          stamp='import json,sys; k=json.load(sys.stdin); f=k.get("forecast") or {}; print(k.get("date"), k.get("as_of"), k.get("engine"), (k.get("likely") or {}).get("index"), f.get("call"), f.get("both_rules"), f.get("status"))'
           git fetch -q origin main 2>/dev/null || true
           here=$(git show origin/main:docs/keys.json 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
           there=$(curl -fsS --max-time 30 "https://ka82205.github.io/fifty-two-keys/keys.json?check=$(date +%s)" 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)

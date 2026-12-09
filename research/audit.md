@@ -31,6 +31,10 @@ about the change:
 5. **2028 will need the Primary Model's call by hand.** Until it is entered the call is provisional and follows the
    economy; a call for the party in power cannot be confirmed without it.
 
+A day later, on December 9, 2026, the keys were taken off the site altogether (it is now called Misery and Momentum and
+shows the call alone), so point 4 no longer appears anywhere public. The keys are still scored for The Margin's feed,
+and this audit stays in the repository as their record.
+
 ## Summary
 
 1. **The record is real but weaker than "15 of 19" sounds.** A rule that uses one fact, "the party wins after one term
