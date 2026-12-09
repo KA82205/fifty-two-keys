@@ -22,5 +22,7 @@
  "data/economy/B230RC0Q173SBEA.csv": "6d92396659fbc422",
  "data/economy/spf.csv": "74877988faa2854a",
  "economy_rules.py": "6426ae5ccce594d7",
- "forecast.py": "adf80c1ba72e2831"
+ "forecast.py": "b1aa5d546cc23693",
+ "site.html": "1698031f69f8bc68",
+ "make_site.py": "1a24ccd8270ac947"
 }
