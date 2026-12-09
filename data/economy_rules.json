@@ -1125,6 +1125,7 @@
     "pm": false,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1138,6 +1139,7 @@
     "pm": true,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1151,6 +1153,7 @@
     "pm": true,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1164,6 +1167,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1177,6 +1181,7 @@
     "pm": false,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1190,6 +1195,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1203,6 +1209,7 @@
     "pm": false,
     "rules": true,
     "call": false,
+    "pre_rules": true,
     "pre_call": false
    },
    {
@@ -1216,6 +1223,7 @@
     "pm": false,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1229,6 +1237,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1242,6 +1251,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1255,6 +1265,7 @@
     "pm": false,
     "rules": true,
     "call": false,
+    "pre_rules": true,
     "pre_call": false
    },
    {
@@ -1268,6 +1279,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1281,6 +1293,7 @@
     "pm": true,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1294,6 +1307,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1307,6 +1321,7 @@
     "pm": false,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1320,6 +1335,7 @@
     "pm": true,
     "rules": true,
     "call": true,
+    "pre_rules": true,
     "pre_call": true
    },
    {
@@ -1333,6 +1349,7 @@
     "pm": false,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1346,6 +1363,7 @@
     "pm": true,
     "rules": false,
     "call": false,
+    "pre_rules": false,
     "pre_call": false
    },
    {
@@ -1359,6 +1377,7 @@
     "pm": true,
     "rules": false,
     "call": false,
+    "pre_rules": true,
     "pre_call": true
    }
   ],
@@ -1394,7 +1413,8 @@
     "first": 1996,
     "n": 8,
     "call": 8,
-    "pm": 5
+    "pm": 5,
+    "pre_call": 7
    },
    "caught": {
     "by_rules": [

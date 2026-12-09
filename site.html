@@ -132,17 +132,17 @@ table{border-collapse:separate;border-spacing:0;width:100%;font:400 15px/1.4 var
 .plain tbody td,.plain tbody th{padding:9px 10px 9px 0}
 .plain tbody tr:nth-child(even) > *{background:transparent}
 .nw{white-space:nowrap}
-.cap{font:800 19px/1.25 var(--sans);margin:0 0 10px}
+.cap{font:800 19px/1.3 var(--sans);margin:0 0 10px}
 .notes{font:500 13.5px/1.5 var(--sans);color:var(--muted);margin:10px 0 0;max-width:86ch}
 .notes p{margin:4px 0 0;max-width:none}
 
 /* the official call: the countdown, what it reads, the chance of a flip, the road to it */
 .countlink{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px 6px;border-radius:999px;border:2px solid var(--ink);font:700 15px/1.2 var(--sans);text-decoration:none;color:var(--ink)}
 .countlink:hover{background:var(--hover);text-decoration:none}
-.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0;max-width:640px}
-.count div{background:var(--ink);color:var(--ground);border-radius:12px;padding:14px 8px 12px;text-align:center}
-.count b{display:block;font:800 clamp(2rem,6vw,3.2rem)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.count span{display:block;margin-top:6px;font:700 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0;max-width:640px}
+.countdown div{background:var(--ink);color:var(--ground);border-radius:12px;padding:14px 8px 12px;text-align:center}
+.countdown b{display:block;font:800 clamp(2rem,6vw,3.2rem)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.countdown span{display:block;margin-top:6px;font:700 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .countnote{font:600 15px/1.45 var(--sans);color:var(--ink-2)}
 .reads{list-style:none;margin:10px 0 0;padding:0;max-width:var(--col)}
 .reads li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--hair)}
@@ -173,7 +173,10 @@ table{border-collapse:separate;border-spacing:0;width:100%;font:400 15px/1.4 var
 .tt.calls td.hl{background:color-mix(in srgb,var(--ink) 5%,var(--ground));font-weight:800}
 .tt.calls tbody tr:nth-child(even) td.hl{background:color-mix(in srgb,var(--ink) 9%,var(--ground))}
 .calls td.hl.first{box-shadow:inset 2px 0 0 var(--ink)}.calls td.hl.last{box-shadow:inset -2px 0 0 var(--ink)}
-.calls tbody tr:last-child td.hl{border-bottom:2px solid var(--ink)}
+.calls tbody tr.end td.hl{border-bottom:2px solid var(--ink)}
+.calls tr.turned > td:not(.hl){border-bottom-color:transparent}
+.tt.calls tr.rev td{padding:2px 12px 16px;font:500 14px/1.5 var(--sans);color:var(--ink);white-space:normal;max-width:none}
+.calls tr.rev .tag{display:inline-block;font:800 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ground);background:var(--ink);border-radius:999px;padding:4px 8px 3px;margin-right:8px;vertical-align:1px}
 .calls td.hl .pb{width:24px;height:24px;font-size:12px}
 .calls td.lo{color:var(--muted);font-size:14px}
 .calls td.lo .pb{width:18px;height:18px;font-size:11px}
@@ -249,7 +252,7 @@ footer a{color:var(--muted)}
   .tt.calls thead th .lg{display:none}.tt.calls thead th .sm{display:inline}
   .calls .missed{font-size:0;width:22px;height:22px;padding:0;border-radius:50%;vertical-align:middle}
   .tt.calls td,.tt.calls th{padding-left:5px;padding-right:5px}
-  .count{gap:6px}.count div{padding:12px 4px 10px}
+  .countdown{gap:6px}.countdown div{padding:12px 4px 10px}
   .flip{grid-template-columns:1fr;padding:16px}
   #t-revisions th:nth-child(3),#t-revisions td:nth-child(3),#t-revisions th:nth-child(4),#t-revisions td:nth-child(4),#t-log th:nth-child(4),#t-log td:nth-child(4){display:none}
   .dots tbody th{min-width:97px}
@@ -352,8 +355,8 @@ footer a{color:var(--muted)}
     </div>
     <div class="note" id="rec-hind"></div>
     <div class="block">
-      <p class="cap">The call against the winner, election by election</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="The call, election by election"><table class="tt ink-c calls" id="t-calls"></table></div>
+      <p class="cap">The call at the time, election by election</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="The call at the time, election by election"><table class="tt ink-c calls" id="t-calls"></table></div>
       <div class="notes" id="n-calls"></div>
     </div>
   </section>
@@ -376,7 +379,7 @@ footer a{color:var(--muted)}
       <dt>Data and code</dt>
       <dd><a href="data/forecast_2028.json">The forecast</a>, <a href="data/economy_rules.json">the two rules and their record</a>, <a href="data/economy_rules_log.csv">the estimate’s log</a>, <a href="archive/index.json">the archive of every run</a>, and <a href="https://github.com/KA82205/fifty-two-keys">the code</a>.</dd>
       <dt>About</dt>
-      <dd>An independent, personal project, not affiliated with or endorsed by Helmut Norpoth, William Bosshardt or the Council for Economic Education. Until December 2026 this site was Fifty-Two Keys, a forecast from fifty-two yes-or-no keys; the runs it published then are kept in the archive as they were.</dd>
+      <dd>An independent, personal project, not affiliated with or endorsed by Helmut Norpoth, William Bosshardt or the Council for Economic Education.</dd>
     </dl>
   </section>
 
@@ -411,6 +414,14 @@ const DATA = /*DATA*/null;
   const pc = (k, text) => k ? '<span class="pc ' + k.toLowerCase() + '">' + pb(k) + esc(text) + '</span>' : '<span class="pc open">' + esc(text) + '</span>';
   const favors = k => 'Favors the ' + PN[k];
   const cand = (r, keeps) => { const k = keeps ? r.party : (r.party === 'R' ? 'D' : 'R'); return '<span class="cand">' + pb(k) + '<span class="sr">' + (k === 'D' ? 'Democrat ' : 'Republican ') + '</span><span class="nm">' + esc((keeps ? r.nominee : r.other) || '') + '</span></span>'; };
+  // the record's call is the call at the time, on the figures out by each Election Day; the whole year's figures, revised since, turned some over (2024)
+  const preOk = r => r.pre_call === r.won, nom = (r, keeps) => (keeps ? r.nominee : r.other) || '';
+  const byYear = {}; rows.forEach(r => { byYear[r.year] = r; });
+  const TURNED = (DATA.turned || []).filter(t => byYear[t.year]), turnedIn = {}; TURNED.forEach(t => { turnedIn[t.year] = t; });
+  const RULE = {misery: ['the misery index', 'from January to September', v => v.toFixed(1)], growth: ['growth per person', 'over the first three quarters', v => v.toFixed(1) + '%']};
+  const turnWords = t => { const r = byYear[t.year], ks = t.changed, f = k => RULE[k][2];
+    return {then: 'On the figures out by Election Day, ' + list(ks.map(k => RULE[k][0] + ' ' + RULE[k][1] + ' was ' + f(k)(t.pre[k][1]) + ', against ' + f(k)(t.pre[k][0]) + ' a year before')) + ', and the call was ' + esc(nom(r, r.pre_call)) + '.',
+            after: 'The whole year’s figures, out after the vote and revised since, put ' + (ks.length > 1 ? 'them' : 'it') + ' at ' + list(ks.map(k => f(k)(t.full[k][1]) + ' against ' + f(k)(t.full[k][0]))) + ', which turns the ' + list(ks) + ' rule' + (ks.length > 1 ? 's' : '') + ', and the call, to ' + esc(nom(r, r.call)) + (r.call === r.won ? ', who won.' : '.')}; };
 
   // ---------------------------------------------------------------- the three tests
   const TESTS = [
@@ -487,7 +498,7 @@ const DATA = /*DATA*/null;
   let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(drawRoute, 120); });
 
   $('moves').innerHTML = 'New figures can move the two economic rules: prices and jobs each month, output and the forecasters’ survey every three months. The Primary Model’s pick, due after the early ' + Y + ' primaries, settles the third test. The figures are checked every hour, and every change is listed below.';
-  $('teaser').innerHTML = '<b>Right in ' + FR.call + ' of ' + FR.n + ' elections since ' + FR.first + '</b><span>' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. <a href="#record">See the record</a></span>';
+  $('teaser').innerHTML = '<b>Right in ' + FR.pre_call + ' of ' + FR.n + ' elections since ' + FR.first + '</b><span>On the figures out by each Election Day; ' + FR.call + ' of ' + FR.n + ' on the figures revised since. <a href="#record">See the record</a></span>';
 
   // ---------------------------------------------------------------- changes to the call
   const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
@@ -517,7 +528,7 @@ const DATA = /*DATA*/null;
       $('fc-count').innerHTML = '<p class="countnote"><span class="disc ' + made.call.toLowerCase() + '" aria-hidden="true" style="width:36px;height:36px;font-size:17px;vertical-align:middle;margin-right:12px">' + made.call + '</span>Made ' + shortDay(new Date(made.made)) + (eday ? ', ' + word(Math.round((eday - new Date(made.made)) / 864e5)) + ' days before Election Day.' : '.') + '</p>';
     } else {
       $('fc-lede').textContent = 'The call on the first tab follows the latest figures and can still change. At noon Eastern on ' + longDay(callAt) + ', one week before Election Day, it is locked as the official ' + Y + ' call and never changed after.';
-      $('fc-count').innerHTML = '<div class="count" role="timer" aria-label="Time left until the official call"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>minutes</span></div><div><b id="cd-s">00</b><span>seconds</span></div></div>' +
+      $('fc-count').innerHTML = '<div class="countdown" role="timer" aria-label="Time left until the official call"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>minutes</span></div><div><b id="cd-s">00</b><span>seconds</span></div></div>' +
         '<p class="countnote">Until noon Eastern, ' + longDay(callAt) + (eday ? '. Election Day is ' + longDay(eday) + '.' : '.') + '</p>';
       const pad = n => String(n).padStart(2, '0');
       let timer = null, lastDay = null;
@@ -541,7 +552,7 @@ const DATA = /*DATA*/null;
     else paras.push('The official call is locked, but the whole year’s figures are not all in until ' + month(Ec.final_by) + '. This is the chance they end up on the other side of it, from the figures as they stand.');
   } else {
     paras.push('The official call is made a week before the vote, but the two rules compare all of ' + Y + ' with all of ' + (Y - 1) + '. October to December still have to come in after Election Day, and they can push a rule over its line, turning the call over once the votes are counted.');
-    if (past.flipped.includes(2024)) paras.push('That happened in 2024. Growth through September was 2.1%, against 1.9% the year before, so both rules favored Harris and the call on the figures out by Election Day named her; the whole year’s figures turned growth the other way, and the call to Trump, who won.');
+    if (TURNED.length) { const t = TURNED[TURNED.length - 1], w = turnWords(t); paras.push('That happened in ' + t.year + '. ' + w.then + ' ' + w.after); }
     if (fp && AC) paras.push(fp + ' is the chance that happens this time. It starts from today’s estimate, lets the months until ' + shortDay(callAt) + ' settle most of its uncertainty, and adds the miss still left at the call: since ' + ((Ec.misses || {}).from || 1981) +
       ', estimates made three months before the end of the year have missed the change in the misery index by ' + AC.misery.toFixed(1) + ' points and the change in growth by ' + AC.growth.toFixed(1) + ' in a typical year.');
     if (O.flip_needs_pm) paras.push('It counts only if the Primary Model picks the ' + inP + '’ nominee. If it picks the ' + outP + '’, the call goes to the ' + outP + ' whatever the economy does, and nothing can flip it.');
@@ -555,7 +566,7 @@ const DATA = /*DATA*/null;
     ['mi-c', 'M', 'The misery index', 'Prices and jobs through September ' + Y + ', and the forecasters’ survey for the last three months of the year.'],
     ['gr-c', 'G', 'Growth', 'Output through the third quarter of ' + Y + ', first published in late October, and the survey for the fourth.']]
     .map(r => '<li><span class="bul ' + r[0] + '" aria-hidden="true">' + r[1] + '</span><span><b>' + r[2] + '.</b> ' + r[3] + '</span></li>').join('');
-  $('fc-reads').insertAdjacentHTML('afterend', '<p class="notes">These are the figures the record’s Election Day row reads: on them the call named the winner in ' + FR.pre_call + ' of ' + FR.n + ' elections.</p>');
+  $('fc-reads').insertAdjacentHTML('afterend', '<p class="notes">For each past election the record reads the same months, without the survey: on them the call named the winner in ' + FR.pre_call + ' of ' + FR.n + ' elections.</p>');
   const stops = (made ? [] : [{cls: F.call ? F.call.toLowerCase() : '', when: 'Now', what: called ? 'The call so far: the ' + called + '.' : 'No call yet.'}]).concat([
     {cls: has(F.pm) ? 'done' : '', when: 'Early ' + Y, what: 'Norpoth’s Primary Model pick, after the early primaries.' + (has(F.pm) ? ' In: the ' + PN[side(F.pm)] + '’ nominee.' : '')},
     {cls: 'big' + (made ? ' done' : ''), when: callAt ? shortDay(callAt) + ', noon ET' : '', what: made ? 'The official call was made: the ' + PN[made.call] + '.' : 'The official call is made and locked.'},
@@ -610,40 +621,48 @@ const DATA = /*DATA*/null;
   $('cap-picks').textContent = 'Its picks, ' + FR.first + ' to ' + FR.last + ': ' + FR.pm + ' of ' + FR.n + ' right';
   $('t-picks').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Its pick</th><th scope="col">Winner</th><th scope="col">Right?</th></tr></thead><tbody>' +
     rows.map(r => { const ok = r.pm === r.won; return '<tr><td>' + r.year + (r.year < FR.published.first ? '<sup>1</sup>' : '') + '</td><td' + (ok ? '' : ' class="miss"') + '>' + cand(r, r.pm) + '</td><td>' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>2</sup>' : '') +
-      '</td><td>' + (ok ? 'Yes' : '<b>No</b><small>' + (r.right ? 'the rules caught it' : 'the call missed too') + '</small>') + '</td></tr>'; }).join('') + '</tbody>';
+      '</td><td>' + (ok ? 'Yes' : '<b>No</b><small>' + (preOk(r) ? 'the rules caught it' : r.call === r.won ? 'the call missed too, until the figures were revised' : 'the call missed too') + '</small>') + '</td></tr>'; }).join('') + '</tbody>';
   $('n-picks').innerHTML = '<p><sup>1</sup> Before ' + FR.published.first + ', the model’s fit to the elections it was built on, as Norpoth reports it; from ' + FR.published.first + ', the forecasts he published before each election (' + FR.published.pm + ' of ' + FR.published.n + ' right).</p>' +
     '<p><sup>2</sup> Won the Electoral College and lost the national vote. Source: Helmut Norpoth, primarymodel.com.</p>';
 
   // ---------------------------------------------------------------- the record
-  $('rec-head').textContent = 'Right in ' + FR.call + ' of ' + FR.n + ' elections';
-  const by = {}; rows.forEach(r => { by[r.year] = r; });
-  const left = FR.missed.call.filter(y => by[y] && by[y].pm && !by[y].rules);
-  $('rec-lede').innerHTML = 'From ' + FR.first + ' to ' + FR.last + ' the call names the winner ' + word(FR.call) + ' times in ' + word(FR.n) + ', and all ' + word(FR.published.n) + ' times since ' + FR.published.first + ', when Norpoth began publishing. The pieces miss different elections: the Primary Model catches the rules’ misses in ' + yrs(FR.caught.by_pm) +
-    ', and the rules catch the Primary Model’s in ' + yrs(FR.caught.by_rules) + '.' + (left.length ? ' The one miss left, ' + yrs(left) + ', is a year the Primary Model got right and the rules did not.' : '');
+  $('rec-head').textContent = 'Right in ' + FR.pre_call + ' of ' + FR.n + ' elections';
+  const P_ = FR.published, missRows = rows.filter(r => !preOk(r)), turnedYrs = TURNED.map(t => t.year);
+  const whyMiss = r => r.year + (r.pm === r.won ? ', a year the Primary Model got right and the rules did not' : r.pre_rules === r.won ? ', a year the rules got right and the Primary Model did not' : ', when both pointed to ' + esc(nom(r, r.pre_call)));
+  $('rec-lede').innerHTML = 'From ' + FR.first + ' to ' + FR.last + ', on the figures out by each Election Day, the call names the winner ' + word(FR.pre_call) + ' times in ' + word(FR.n) +
+    (has(P_.pre_call) ? ', and ' + (P_.pre_call === P_.n ? 'all ' + word(P_.n) + ' times' : word(P_.pre_call) + ' of the ' + word(P_.n) + ' times') + ' since ' + P_.first + ', when Norpoth began publishing' : '') + '. ' +
+    (missRows.length ? (missRows.length === 1 ? 'The one miss is ' + whyMiss(missRows[0]) : 'The misses are ' + missRows.slice(0, -1).map(whyMiss).join(', ') + ', and ' + whyMiss(missRows[missRows.length - 1])) + '.' : '') +
+    (TURNED.length ? ' The whole year’s figures, revised since, turn the call in ' + yrs(turnedYrs) + ' over, to ' + list(TURNED.map(t => esc(nom(byYear[t.year], byYear[t.year].call)))) + ', and the record to ' + FR.call + ' of ' + FR.n + '.' : '');
   $('cap-grid').textContent = 'Each piece, election by election';
   const years = rows.map(r => r.year);
-  const missed = {mi: RM.misery || [], gr: RM.growth || [], both: FR.missed.rules, pm: FR.missed.pm, call: FR.missed.call, pre: FR.missed.pre_call};
-  const PIECES = [['mi', 'Misery rule alone', 'mi-c', 'M', RR.misery], ['gr', 'Growth rule alone', 'gr-c', 'G', RR.growth], ['both', 'Both rules', 'ink-c', '', FR.rules],
-    ['pm', 'Primary Model alone', 'pm-c', 'P', FR.pm], ['call', 'The call', 'ink-c', '', FR.call], ['pre', 'The call on Election Day figures', 'ink-c', '', FR.pre_call]].filter(p => has(p[4]));
+  // each rule at the time: its misses on the whole years, with the years whose figures turned it either way
+  const xor = (a, b) => a.filter(y => !b.includes(y)).concat(b.filter(y => !a.includes(y))).sort((x, y) => x - y), CHG = (RR.pre || {}).changed || {};
+  const missed = {mi: xor(RM.misery || [], CHG.misery || []), gr: xor(RM.growth || [], CHG.growth || []), both: rows.filter(r => r.pre_rules !== r.won).map(r => r.year),
+    pm: FR.missed.pm, pre: FR.missed.pre_call, call: FR.missed.call};
+  const PIECES = [['mi', 'Misery rule alone', 'mi-c', 'M', RM.misery], ['gr', 'Growth rule alone', 'gr-c', 'G', RM.growth], ['both', 'Both rules', 'ink-c', '', rows.length],
+    ['pm', 'Primary Model alone', 'pm-c', 'P', FR.pm], ['pre', 'The call', 'ink-c', '', FR.pre_call], ['call', 'The call, revised', 'ink-c', '', FR.call]].filter(p => has(p[4]));
   $('t-grid').innerHTML = '<thead><tr><th scope="col"><span class="sr">Piece</span></th>' + years.map(y => '<th scope="col">’' + String(y).slice(2) + '</th>').join('') + '<th scope="col"><span class="sr">Right</span></th></tr></thead><tbody>' +
-    PIECES.map(p => '<tr class="' + p[2] + (p[0] === 'call' ? ' call-row' : '') + '"><th scope="row">' + (p[3] ? '<span class="bul" aria-hidden="true">' + p[3] + '</span>' : '') + p[1] + '</th>' +
-      years.map(y => { const x = missed[p[0]].includes(y); return '<td><span class="dot' + (x ? ' x' : '') + '"></span><span class="sr">' + y + (x ? ' missed' : ' right') + '</span></td>'; }).join('') + '<td class="count">' + p[4] + ' of ' + FR.n + '</td></tr>').join('') + '</tbody>';
+    PIECES.map(p => '<tr class="' + p[2] + (p[0] === 'pre' ? ' call-row' : '') + '"><th scope="row">' + (p[3] ? '<span class="bul" aria-hidden="true">' + p[3] + '</span>' : '') + p[1] + '</th>' +
+      years.map(y => { const x = missed[p[0]].includes(y); return '<td><span class="dot' + (x ? ' x' : '') + '"></span><span class="sr">' + y + (x ? ' missed' : ' right') + '</span></td>'; }).join('') + '<td class="count">' + (FR.n - missed[p[0]].length) + ' of ' + FR.n + '</td></tr>').join('') + '</tbody>';
   $('grid-key').innerHTML = '<span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="var(--ink)"/></svg>Named the winner</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--muted)" stroke-width="2.5"/></svg>Missed</span><span>Columns run from ' + FR.first + ' to ' + FR.last + '</span>';
-  $('n-grid').innerHTML = '<p>Scored on who won the Electoral College. The figures are today’s revised ones; the last row uses only the figures out by each Election Day (January to September, and the first three quarters). Bosshardt’s lesson itself checks the rules on the ' + word(F.lesson.n) + ' elections from ' + F.lesson.from + ' to ' + F.lesson.to + '.</p>';
-  const preMiss = FR.missed.pre_call.filter(y => !FR.missed.call.includes(y));
+  const caughtPM = rows.filter(r => r.pre_rules !== r.won && preOk(r)).map(r => r.year), caughtR = rows.filter(r => r.pm !== r.won && preOk(r)).map(r => r.year);
+  $('n-grid').innerHTML = '<p>The pieces miss different elections: the Primary Model catches the rules’ misses in ' + yrs(caughtPM) + ', and the rules catch the Primary Model’s in ' + yrs(caughtR) + '. Scored on who won the Electoral College. ' +
+    'Every row but the last reads the figures out by each Election Day (January to September, and the first three quarters); the last reads each whole year, revised since. Bosshardt’s lesson itself checks the rules on the whole years of the ' + word(F.lesson.n) + ' elections from ' + F.lesson.from + ' to ' + F.lesson.to + '.</p>';
   $('rec-hind').innerHTML = '<p><b>How much of this is hindsight? Most of it.</b></p><p>The two rules come from a lesson that checks them on the elections from ' + F.lesson.from + ' to ' + F.lesson.to + ', the Primary Model’s picks before ' + FR.published.first +
-    ' are its fit to the elections it was built on, and the way the two are put together was chosen in 2026, after all of these elections. The rules also use each year’s full figures, complete only after the vote and revised for years. On the figures published by each Election Day the record is ' + FR.pre_call + ' of ' + FR.n +
-    (preMiss.includes(2024) ? ': in 2024 growth over the first three quarters was 2.1%, against 1.9% a year before, so both rules favored Harris' : '') + '. Expect more misses from here. The first election the call has not seen is ' + Y + '.</p>';
+    ' are its fit to the elections it was built on, and the way the two are put together was chosen in 2026, after all of these elections. Even the figures out by each Election Day are read as they stand today, after years of revisions. Expect more misses from here. The first election the call has not seen is ' + Y + '.</p>';
   const hit = '<svg class="ok" width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Right"><circle cx="11" cy="11" r="11" fill="var(--ink)"/><path d="M6.2 11.4l3.3 3.3 6.4-7" fill="none" stroke="var(--ground)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const lastYr = years[years.length - 1];
   $('t-calls').innerHTML = '<thead><tr class="grp"><th scope="col" rowspan="2" class="yr">Year</th><th scope="colgroup" colspan="3" class="hl"><span class="lg">The call and the winner</span><span class="sm">Call and winner</span></th><th scope="colgroup" colspan="2" class="lo"><span class="lg">The pieces</span><span class="sm">Pieces</span></th></tr>' +
-    '<tr><th scope="col" class="hl"><span class="lg">The call</span><span class="sm">Call</span></th><th scope="col" class="hl">Winner</th><th scope="col" class="hl"><span class="sr">Right?</span></th><th scope="col" class="lo"><span class="lg">Primary Model</span><span class="sm">Model</span></th><th scope="col" class="lo"><span class="lg">Both rules</span><span class="sm">Rules</span></th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td>' + r.year + '</td><td class="hl first">' + cand(r, r.call) + '</td><td class="hl">' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td><td class="hl last">' + (r.right ? hit : '<span class="missed">Missed</span>') +
-      '</td><td class="lo">' + cand(r, r.pm) + '</td><td class="lo">' + cand(r, r.rules) + '</td></tr>').join('') + '</tbody>';
-  $('n-calls').innerHTML = '<p>The call and the winner side by side: the same letter and color is a hit, marked with a check; a dashed ring is a miss. The pieces show the side the Primary Model and the two rules each favored. <sup>1</sup> Won the Electoral College and lost the national vote.</p>';
+    '<tr><th scope="col" class="hl"><span class="lg">The call at the time</span><span class="sm">Call</span></th><th scope="col" class="hl">Winner</th><th scope="col" class="hl"><span class="sr">Right?</span></th><th scope="col" class="lo"><span class="lg">Primary Model</span><span class="sm">Model</span></th><th scope="col" class="lo"><span class="lg">Both rules</span><span class="sm">Rules</span></th></tr></thead><tbody>' +
+    rows.map(r => { const t = turnedIn[r.year], w = t ? turnWords(t) : null, cls = [r.year === lastYr ? 'end' : '', t ? 'turned' : ''].filter(Boolean).join(' ');
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + r.year + '</td><td class="hl first">' + cand(r, r.pre_call) + '</td><td class="hl">' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td><td class="hl last">' + (preOk(r) ? hit : '<span class="missed">Missed</span>') +
+        '</td><td class="lo">' + cand(r, r.pm) + '</td><td class="lo">' + cand(r, r.pre_rules) + '</td></tr>' +
+        (w ? '<tr class="rev"><td colspan="6"><span class="tag">Revised</span>' + w.then + ' ' + w.after + '</td></tr>' : ''); }).join('') + '</tbody>';
+  $('n-calls').innerHTML = '<p>The call as it stood on the figures out by each Election Day, beside the winner: the same letter and color is a hit, marked with a check; a dashed ring is a miss. The pieces show the side the Primary Model and the two rules each favored then. <sup>1</sup> Won the Electoral College and lost the national vote.</p>';
 
   // ---------------------------------------------------------------- method: what to keep in mind
-  $('caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.call + ' of ' + FR.n + ' is a fit to the past, and it is ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. Its one miss, ' + yrs(FR.missed.call) +
-    ', is an election Lichtman’s keys and the Primary Model both called right. ' + cap(word(FR.n)) + ' elections is a small record. The rules compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters’ survey.';
+  $('caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day, and ' + FR.call + ' of ' + FR.n + ' on the figures revised since, is a fit to the past. ' +
+    'Of its two misses, 1956 is an election Lichtman’s keys and the Primary Model both called right; in 2024 they missed too. ' + cap(word(FR.n)) + ' elections is a small record. The rules compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters’ survey.';
 
   // ---------------------------------------------------------------- tabs
   const TABS = ['call', 'forecast', 'economy', 'primaries', 'record', 'method'];

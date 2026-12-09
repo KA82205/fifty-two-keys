@@ -34,7 +34,10 @@ def test_the_record():
     assert K['call'] == sum(r['right'] for r in R) and K['missed']['call'] == [r['year'] for r in R if not r['right']]
     for r in R:
         assert r['favored'] == (r['party'] if r['call'] else FC.OTHER[r['party']]) and r['call'] == (r['pm'] and r['rules'])
+        assert r['pre_call'] == (r['pm'] and r['pre_rules']), 'the call on the figures out by Election Day is put together the same way'
         assert not any(k in r for k in ('index', 'agree', 'band')), 'the keys are no part of the forecast'
+    pub = [r for r in R if r['year'] >= K['published']['first']]
+    assert K['pre_call'] == sum(r['pre_call'] == r['won'] for r in R) and K['published']['pre_call'] == sum(r['pre_call'] == r['won'] for r in pub)
     assert not any(k in fc for k in ('confidence', 'bands', 'keys_alone')), 'nor of the file the site reads'
     assert fc['status'] in ('provisional', 'called', 'waiting') and fc['rules']['n'] == K['n'] and isinstance(fc['log'], list)
     assert fc['since'] == FC.SINCE and json.loads(json.dumps(fc)) == fc

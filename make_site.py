@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-SITE_NAME = 'Misery and Momentum'           # the site's name since December 2026 (it was Fifty-Two Keys; the address is unchanged)
+SITE_NAME = 'Misery and Momentum'           # the site's name since December 2026
 SINCE = '2026-12-08'                        # the first archived run with a call
 PREFIXES = ('The forecast is now', 'The call', "The Primary Model's call", 'The chance that both rules')     # sentences about the call
 
@@ -42,21 +42,25 @@ def main(root=HERE, docs=None, built=None):
 
     # what the page says in so many words, checked against the figures
     fr = fc['record']
-    assert (fr['call'], fr['n'], fr['missed']['call']) == (18, 19, [1956]), 'the page says the call named the winner 18 times of 19, missing 1956'
-    assert (fr['published']['call'], fr['published']['n']) == (8, 8) and fr['pre_call'] == 17 and fr['missed']['pre_call'] == [1956, 2024], \
-        'the page says 8 of 8 since 1996, and 17 of 19 on the figures out by Election Day, when 2024 is missed too'
+    assert (fr['pre_call'], fr['n'], fr['missed']['pre_call']) == (17, 19, [1956, 2024]) and (fr['call'], fr['missed']['call']) == (18, [1956]), \
+        'the page says the call at the time named the winner 17 times of 19, missing 1956 and 2024, and 18 of 19 on the whole years revised'
     by = {r['year']: r for r in fc['rows']}
-    assert by[1956]['pm'] and not by[1956]['rules'] and by[1956]['won'], 'the page says the one miss, 1956, came from the rules going against Eisenhower, who won'
+    assert by[1956]['pm'] and not by[1956]['rules'] and by[1956]['won'], 'the page says the miss in 1956 came from the rules going against Eisenhower, who won'
     assert 1956 not in res['lichtman']['office']['misses'] and 1956 not in res['primary_model']['misses'], "the fine print says Lichtman's keys and the Primary Model both called 1956 right"
-    r24 = next(r for r in (json.load(open(os.path.join(root, 'data', 'economy_rules.json')))['rows']) if r['year'] == 2024)
-    assert r24['pre']['growth'] == [1.9, 2.1] and r24['pre']['calls']['growth'] and not r24['calls']['growth'], 'the page says 2024 growth read 2.1% against 1.9% on the figures out by Election Day'
+    assert 2024 in res['lichtman']['office']['misses'] and 2024 in res['primary_model']['misses'], "the fine print says Lichtman's keys and the Primary Model both missed 2024 too"
+    # each call the whole year's figures turned over, with the figures before and after, for the record's note and the Forecast tab
+    er = {r['year']: r for r in json.load(open(os.path.join(root, 'data', 'economy_rules.json')))['rows']}
+    turned = [{'year': r['year'], 'pre': {k: er[r['year']]['pre'][k] for k in ('misery', 'growth')}, 'full': {k: er[r['year']][k] for k in ('misery', 'growth')},
+               'changed': [k for k in ('misery', 'growth') if er[r['year']]['pre']['calls'][k] != er[r['year']]['calls'][k]]}
+              for r in fc['rows'] if r['pre_call'] != r['call']]
+    assert all(t['changed'] for t in turned), 'a call the whole year turned over has a rule that turned with it'
     assert fc['lesson']['from'] == 1960 and fc['lesson']['to'] == 2016 and fc['lesson']['n'] == 15
     assert fc['since'] == SINCE
     o = fc.get('official') or {}
     assert o.get('at') == '2028-11-01T16:00:00Z' and o.get('election_day') == '2028-11-07', 'the page says the official call is made at noon Eastern on November 1, 2028, a week before Election Day'
-    assert 2024 in o.get('past', {}).get('flipped', []), 'the page gives 2024 as the year the call on Election Day figures was turned over'
+    assert [t['year'] for t in turned] == o.get('past', {}).get('flipped'), 'the record and the Forecast tab name the same years turned over'
 
-    payload = {'fc': fc, 'history': history(index), 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}     # the page's "updated" time
+    payload = {'fc': fc, 'history': history(index), 'turned': turned, 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}     # the page's "updated" time
     b64 = lambda name: base64.b64encode(open(os.path.join(root, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(root, 'site.html')).read()
     for token, text in (('{{TITLE}}', SITE_NAME), ('{{FONT_SANS}}', b64('overpass-latin-wght-normal.woff2'))):     # Overpass, the open highway-signage face

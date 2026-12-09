@@ -17,7 +17,8 @@ def test_the_page_is_written_and_has_no_keys():
     assert os.path.exists(os.path.join(docs, 'index.html')) and all(os.path.exists(os.path.join(docs, 'data', n)) for n in ('forecast_2028.json', 'economy_rules.json'))
     assert '<title>Misery and Momentum</title>' in html and '{{' not in html
     data = json.loads(re.search(r'const DATA = (\{.*?\});\n', html, re.S).group(1))
-    assert set(data) == {'fc', 'history', 'built'} and data['fc']['call'] in ('D', 'R', None)
+    assert set(data) == {'fc', 'history', 'turned', 'built'} and data['fc']['call'] in ('D', 'R', None)
+    assert [t['year'] for t in data['turned']] == [r['year'] for r in data['fc']['rows'] if r['pre_call'] != r['call']], 'each call the whole year turned over'
     assert re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', data['built']), 'the time the page was written, in UTC'
     assert all(f'id="{i}"' in html for i in ('mark', 'route', 'tabs', 'p-call', 'p-economy', 'p-primaries', 'p-record', 'p-method', 't-picks', 't-grid', 't-calls', 't-revisions')), 'the mark, the route map, the tabs and the tables are on the page'
     body = html[html.index('<body>'):html.index('<script>')]

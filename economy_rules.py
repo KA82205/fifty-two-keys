@@ -534,14 +534,14 @@ def together(rows, nxt):
         if pm is None: continue
         R.append({'year': r['year'], 'party': r['party'], 'nominee': r['nominee'], 'other': r['other'], 'won': r['won'],
                   'most_votes': r['most_votes'], 'published': r['year'] >= PRIMARY_MODEL_PUBLISHED, 'pm': bool(pm),
-                  'rules': both(r['calls']), 'call': bool(pm) and both(r['calls']), 'pre_call': bool(pm) and both(r['pre']['calls'])})
+                  'rules': both(r['calls']), 'call': bool(pm) and both(r['calls']), 'pre_rules': both(r['pre']['calls']), 'pre_call': bool(pm) and both(r['pre']['calls'])})
     if not R: return None
     right = lambda k, S=R: sum(x[k] == x['won'] for x in S)
     miss = lambda k: [x['year'] for x in R if x[k] != x['won']]
     pub = [x for x in R if x['published']]
     rec = {'n': len(R), 'first': R[0]['year'], 'last': R[-1]['year'], **{k: right(k) for k in ('call', 'pm', 'rules', 'pre_call')},
            'missed': {k: miss(k) for k in ('call', 'pm', 'rules', 'pre_call')},
-           'published': {'first': PRIMARY_MODEL_PUBLISHED, 'n': len(pub), 'call': right('call', pub), 'pm': right('pm', pub)},
+           'published': {'first': PRIMARY_MODEL_PUBLISHED, 'n': len(pub), 'call': right('call', pub), 'pm': right('pm', pub), 'pre_call': right('pre_call', pub)},
            'caught': {'by_rules': [x['year'] for x in R if x['pm'] != x['won'] and x['call'] == x['won']],
                       'by_pm': [x['year'] for x in R if x['rules'] != x['won'] and x['call'] == x['won']]},
            'split': [x['year'] for x in R if x['won'] != x['most_votes']]}

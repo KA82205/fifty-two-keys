@@ -57,7 +57,7 @@ def the_call(both, pm):
 def past(together):
     """Each past election with the call and whether it was right."""
     return [{'year': x['year'], 'party': x['party'], 'nominee': x['nominee'], 'other': x['other'], 'won': x['won'], 'most_votes': x['most_votes'],
-             'pm': x['pm'], 'rules': x['rules'], 'call': x['call'], 'pre_call': x['pre_call'], 'right': x['call'] == x['won'],
+             'pm': x['pm'], 'rules': x['rules'], 'call': x['call'], 'pre_rules': x.get('pre_rules'), 'pre_call': x['pre_call'], 'right': x['call'] == x['won'],
              'favored': x['party'] if x['call'] else OTHER[x['party']]} for x in together['rows']]
 
 

@@ -1,7 +1,5 @@
 # Misery and Momentum
 
-Called Fifty-Two Keys until December 2026; the repository and the address (ka82205.github.io/fifty-two-keys) keep the old name.
-
 A forecast of who wins the White House, called from two things known before the election: how the primaries went and
 how the economy is doing. Misery for the economy's misery index, momentum for what the primaries show. The site is one
 page, written by `make_site.py` from `site.html` and the forecast (`forecast_2028.json`).
@@ -19,7 +17,7 @@ page, written by `make_site.py` from `site.html` and the forecast (`forecast_202
   the way the economy points: to the party in power if both rules are more likely than not to favor it, otherwise to the
   challenger. A call for the challenger that comes from the economy stands whatever the Primary Model says.
 - **The official call: noon Eastern, Wednesday, November 1, 2028.** A week before Election Day, when prices and jobs
-  are out through September and output through the third quarter (the figures the record's Election Day row reads), the
+  are out through September and output through the third quarter (the months the record's call at the time reads), the
   first update after that moment writes the call to `data/official_call_2028.json`, once; it is never changed after
   (`OFFICIAL` in `forecast.py`). The site counts down to it on its Forecast tab.
 - **The chance of a flip after the call.** The rules compare whole years, so October to December can still turn the
@@ -33,16 +31,25 @@ page, written by `make_site.py` from `site.html` and the forecast (`forecast_202
 
 | 1952 to 2024 (19 elections) | Result |
 |---|---|
-| The call: Primary Model and both rules | 18 of 19 (the miss: 1956) |
-| Since 1996, when Norpoth began publishing his forecasts | 8 of 8 |
-| On the economic figures out by each Election Day | 17 of 19 (1956 and 2024) |
+| 1952 to 2024 (19 elections) | Result |
+|---|---|
+| The call at the time: Primary Model and both rules, on the figures out by each Election Day | 17 of 19 (the misses: 1956 and 2024) |
+| Since 1996, when Norpoth began publishing his forecasts | 7 of 8 (2024) |
+| The call on each whole year's figures, revised since | 18 of 19 (1956) |
 | The Primary Model alone | 15 of 19 (1960, 2000, 2020, 2024) |
-| The two rules alone | 16 of 19 (1956, 1976, 1992) |
+| The two rules alone, on the whole years | 16 of 19 (1956, 1976, 1992) |
+
+**2024 was revised.** On the figures out by Election Day, growth per person over the first three quarters was 2.1%,
+against 1.9% a year before, so both rules favored Harris, and so did the Primary Model: the call was Harris. The whole
+year's figures, out after the vote and revised since, put growth at 2.0% against 2.1%, which turns the growth rule, and
+the call, to Trump, who won. The site's record shows each call as it stood at the time, with a note where the revised
+figures turn it over (the `turned` list `make_site.py` passes to the page).
 
 **It is a back-test with a good deal of hindsight.** The two rules come from a lesson that checks them on the elections
 from 1960 to 2016, the Primary Model's calls before 1996 are its fit to the elections it was built on, and the way the
-two are joined was chosen in 2026, after every one of these elections. Its one miss, 1956, is an election both
-Lichtman's keys and the Primary Model called right. Expect more misses from here: the first election the call has not
+two are joined was chosen in 2026, after every one of these elections. Even the figures out by each Election Day are
+read as they stand today, after years of revisions. Of its two misses, 1956 is an election both Lichtman's keys and the
+Primary Model called right; in 2024 they missed too. Expect more misses from here: the first election the call has not
 seen is 2028.
 
 ## The keys, kept for The Margin

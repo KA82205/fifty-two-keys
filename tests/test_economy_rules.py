@@ -257,7 +257,8 @@ def test_the_primary_model_and_the_rules_together():
         assert K['call'] == 3 and K['missed']['call'] == [1956, 1996] and K['pm'] == 3 and K['rules'] == 2
         assert K['caught'] == {'by_rules': [1960], 'by_pm': [1964]}
         assert K['missed']['pre_call'] == [1956] and K['pre_call'] == 4, 'by Election Day the 1996 rules turned against, which was right'
-        assert K['published'] == {'first': 1996, 'n': 1, 'call': 0, 'pm': 0} and K['split'] == [1996]
+        assert K['published'] == {'first': 1996, 'n': 1, 'call': 0, 'pm': 0, 'pre_call': 1} and K['split'] == [1996]
+        assert [x['pre_rules'] for x in T['rows']] == [True, False, False, False, False], 'both rules on the figures out by Election Day'
         assert T['next']['pm'] is None and T['next']['rules'] == 0.381 and T['next']['party'] == 'R'
         MI.PRIMARY_MODEL_NEXT[2028] = False
         T = MI.together(rows + [row(2028, False, None, True, True)], {'year': 2028, 'party': 'R', 'combos': {'both': 1.0}, 'status': 'final', 'done': True})
