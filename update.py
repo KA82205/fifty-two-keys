@@ -44,6 +44,7 @@ import facts as FACTS                                  # noqa: E402
 import primaries as PRIMARIES                          # noqa: E402
 import economy_rules as ER                             # noqa: E402
 import forecast as FC                                  # noqa: E402
+import site_address as ADDRESS                         # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
@@ -679,10 +680,11 @@ of_polls = lambda line: line.startswith(POLLS)
 
 
 def fingerprint(day, held):
-    """A short hash of every file the run-ahead reads, the day, and the series being held back. The date a file was fetched
-    is left out of it, so reading the same figures again changes nothing."""
+    """A short hash of every file the run-ahead reads, the day, the series being held back, and the site's address (a new
+    repository name moves the site, and its links are written again). The date a file was fetched is left out of it, so
+    reading the same figures again changes nothing."""
     h = lambda x: hashlib.sha256(json.dumps(x, sort_keys=True, separators=(',', ':')).encode()).hexdigest()[:16]
-    fp = {'day': str(day), 'held back': h(sorted(held))}
+    fp = {'day': str(day), 'held back': h(sorted(held)), 'address': ADDRESS.SITE}
     for p in INPUTS:
         full = os.path.join(HERE, p)
         if not os.path.exists(full): fp[p] = ''; continue
@@ -824,7 +826,7 @@ def main(argv):
     json.dump(fp, open(fp_path, 'w'), indent=1)
     news = [n_['series'] for n_ in report['new']]
     out('changed', 'true'); out('feed', 'true' if feed() != before else 'false')
-    out('what', ', '.join(news) if news else ('a figure held back' if first_held else 'the day' if what == ['day'] else 'revised figures'))
+    out('what', ', '.join(news) if news else ('a figure held back' if first_held else 'the day' if what == ['day'] else 'the site\'s address' if what == ['address'] else 'revised figures'))
     why = alarm(held, log.get('held_names') or [], read_on, today, new_day, force, keys_held, log.get('keys_held') or [], (pr.get('outlook_from') or {}).get('stale', False))
     if why:
         print('::error::' + why); out('alert', 'true')

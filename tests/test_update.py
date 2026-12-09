@@ -278,6 +278,12 @@ def test_reading_the_same_figures_again_changes_nothing():
         assert 'data/quarterly.csv' in moved()                                                     # a revised figure
         assert [k for k, v in update.fingerprint('2026-12-08', []).items() if v != update.fingerprint('2026-12-07', [])[k]] == ['day']
         assert [k for k, v in update.fingerprint('2026-12-07', ['UNRATE']).items() if v != update.fingerprint('2026-12-07', [])[k]] == ['held back']
+        here, site = update.fingerprint('2026-12-07', []), update.ADDRESS.SITE
+        try:                                                                                        # the repository renamed: the site moves
+            update.ADDRESS.SITE = 'https://ka82205.github.io/another-name/'
+            assert [k for k, v in update.fingerprint('2026-12-07', []).items() if v != here[k]] == ['address']
+        finally:
+            update.ADDRESS.SITE = site
     finally:
         update.HERE, update.INPUTS = real
 
