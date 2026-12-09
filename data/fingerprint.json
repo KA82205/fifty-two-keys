@@ -1,6 +1,7 @@
 {
  "day": "2026-12-09",
  "held back": "4f53cda18c2baa0c",
+ "address": "https://ka82205.github.io/fifty-two-keys/",
  "data/latest_monthly.csv": "349265118796a18a",
  "data/quarterly.csv": "548802a15fa0bde8",
  "data/latest.json": "94eb6b434a041586",
@@ -21,8 +22,8 @@
  "data/economy/CPIAUCSL.csv": "f45afba34a784236",
  "data/economy/B230RC0Q173SBEA.csv": "6d92396659fbc422",
  "data/economy/spf.csv": "74877988faa2854a",
- "economy_rules.py": "6426ae5ccce594d7",
- "forecast.py": "5ad7e18e2a9e4754",
- "site.html": "ca87b8a6765c7640",
- "make_site.py": "1d6dc44e82c3a3c7"
+ "economy_rules.py": "4a549001ee5c32a0",
+ "forecast.py": "bce2e5b15034b215",
+ "site.html": "6cad613291cf3c80",
+ "make_site.py": "4e47877b7111aedf"
 }
