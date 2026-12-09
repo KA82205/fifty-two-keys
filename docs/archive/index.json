@@ -348,5 +348,30 @@
   "changes": [
    "The forecast is now the call of the Primary Model and the two rules about the economy; the keys say how sure to be of it."
   ]
+ },
+ {
+  "as_of": "December 9, 2026",
+  "mean": 0.377,
+  "median": 0.385,
+  "p25": 0.283,
+  "p75": 0.47,
+  "above_half": 0.166,
+  "in_favor": 24,
+  "likely": 0.367,
+  "vote": 47.0,
+  "landed": [],
+  "open": 44,
+  "call": "D",
+  "call_status": "provisional",
+  "pm": null,
+  "both": 0.381,
+  "official": null,
+  "call_changes": [],
+  "file": "2026-12-09T192416Z.json",
+  "made": "2026-12-09T19:24:16Z",
+  "engine": "2026.11e",
+  "changes": [
+   "B11 (Oil is cheaper than when the term began, after inflation): 32% to 44%."
+  ]
  }
 ]
