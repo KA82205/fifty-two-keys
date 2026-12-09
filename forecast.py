@@ -11,19 +11,31 @@ The call
     says; a call for the party in power still needs the Primary Model. The rules are read from estimates until the official
     figures for the whole election year are in, so the call can change until Election Day.
 
+The official call
+    The call follows the latest figures until the official day, OFFICIAL: noon Eastern on Wednesday, November 1, 2028,
+    one week before Election Day, when prices and jobs are out through September and output through the third quarter
+    (the figures the record's Election Day row reads). The first run on or after that moment writes the call to
+    data/official_call_2028.json, once; it is never changed after. The rules compare whole years, so the last three months
+    can still turn a call over after the vote, as in 2024: flip_chance gives the chance of that, from how far estimates
+    made three months before the end of the year have missed since 1981.
+
 The call is the whole forecast: the site shows nothing from the keys (since December 9, 2026; for a day before that their
 count was read as how sure to be of the call). update.py runs this after the run ahead, which it still keeps for The
 Margin's research.
 
     python forecast.py
 """
-import csv, json, os, sys
+import csv, json, math, os, sys
+from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import economy_rules as ER                             # noqa: E402
 
 OUT = os.path.join(HERE, 'forecast_2028.json')
+OFFICIAL = {2028: '2028-11-01T16:00:00Z'}            # the official call: noon Eastern (daylight time), Wednesday, November 1, 2028, a week before Election Day
+OFFICIAL_FILE = os.path.join(HERE, 'data', 'official_call_{year}.json')   # the call as made that day, written once
+H_CALL = 3                                           # months before the end of the year at the official call: prices and jobs through September, output through the third quarter
 PROJECTION = os.path.join(HERE, 'projection_2028.json')
 SINCE = '2026-12-08'                                   # the day the call replaced the keys' count as the forecast
 VERSION = '2026.12b'                                   # the version of this method; a change to the method changes it, new data do not
@@ -49,7 +61,7 @@ def past(together):
              'favored': x['party'] if x['call'] else OTHER[x['party']]} for x in together['rows']]
 
 
-def build(out=OUT, projection=PROJECTION, J=None):
+def build(out=OUT, projection=PROJECTION, J=None, now=None, official_file=None):
     """The forecast as it stands, written to forecast_2028.json. None, and nothing written, without the rules' figures."""
     pr = json.load(open(projection)) if os.path.exists(projection) else None
     J = J if J is not None else ER.build(today=(pr or {}).get('date'))       # the day of the run, in the East, for the estimate's log
@@ -70,9 +82,73 @@ def build(out=OUT, projection=PROJECTION, J=None):
           'lesson': J.get('lesson'), 'through': J.get('through'), 'never_published': J.get('never_published'),
           # each rule on its own, and the estimate of the next election each day it moved (for the page's economy section)
           'rules': {k: (J.get('record') or {}).get(k) for k in ('n', 'misery', 'growth', 'misses', 'pre')}, 'log': log_rows()}
+    fc['official'] = official(fc, nxt, rows, now=now, path=official_file)
     if out:
         tmp = out + '.tmp'; json.dump(fc, open(tmp, 'w'), indent=1); os.replace(tmp, out)
     return fc
+
+
+def _phi(x):
+    """The normal distribution function, for arrays (Abramowitz and Stegun 7.1.26: off by less than 2e-7)."""
+    import numpy as np
+    z = np.abs(x) / math.sqrt(2); t = 1 / (1 + 0.3275911 * z)
+    y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * np.exp(-z * z)
+    return 0.5 * (1 + np.sign(x) * y)
+
+
+def flip_chance(change, now, rho_now, at_call, draws=200000, seed=2028):
+    """The chance that the call made on the official day is turned over by the whole year's figures, when the Primary
+    Model picks the party in power's nominee (when it picks the challenger's, the economy cannot change the call).
+    `change` is today's estimated change in the misery index and in growth, `now` today's typical miss of each (nought
+    once final) and `rho_now` how the two misses go together; `at_call` the typical misses, and their correlation, of an
+    estimate made as far before the end of the year as the official call. The figures read at the call are drawn from
+    today's estimate with the part of its miss that the months until the call will settle, and the year's from those with
+    the miss still left at the call. The call on the day is read as the site reads it: for the party in power when both
+    rules are more likely than not to end up in its favor."""
+    import numpy as np
+    z = np.random.default_rng(seed).standard_normal((4, draws))
+    cm, cg, rc = at_call['misery'], at_call['growth'], at_call['rho']
+    vm, vg = math.sqrt(max(now[0] ** 2 - cm ** 2, 0.0)), math.sqrt(max(now[1] ** 2 - cg ** 2, 0.0))
+    m = change['misery'] + vm * z[0]; g = change['growth'] + vg * (rho_now * z[0] + math.sqrt(max(0.0, 1 - rho_now ** 2)) * z[1])
+    at_day = _phi(-m / cm) * _phi(g / cg) >= 0.5      # the misses left at the call hardly go together (their correlation is near nought)
+    mf = m + cm * z[2]; gf = g + cg * (rc * z[2] + math.sqrt(max(0.0, 1 - rc ** 2)) * z[3])
+    return float((at_day != ((mf <= 0) & (gf > 0))).mean())
+
+
+def official(fc, nxt, rows, now=None, path=None):
+    """The official call: when it is made, the call as made then (written the first run on or after the moment, once,
+    and never changed), and the chance that the whole year's figures turn it over. Before the call that chance is
+    flip_chance's; after it, the chance that the figures as they stand end up on the other side of the call made."""
+    year = fc.get('year'); at = OFFICIAL.get(year)
+    if not at: return None
+    path = path or OFFICIAL_FILE.format(year=year)
+    now = now or datetime.now(timezone.utc)
+    made = json.load(open(path)) if os.path.exists(path) else None
+    if made is None and fc.get('call') and now >= datetime.fromisoformat(at.replace('Z', '+00:00')):
+        made = {'year': year, 'made': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'call': fc['call'], 'pm': fc['pm'], 'both': fc['both'], 'as_of': fc['as_of'],
+                'economy': {k: (fc.get('economy') or {}).get(k) for k in ('years', 'lean', 'chance', 'through', 'survey')}}
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + '.tmp'; json.dump(made, open(tmp, 'w'), indent=1); os.replace(tmp, path)
+    flipped = [r['year'] for r in rows if r['pre_call'] != r['call']]       # the call on the figures out by Election Day against the whole year's
+    out = {'at': at, 'election_day': (ER.ELECTION_DAY or {}).get(year), 'horizon': H_CALL, 'made': made, 'flip': None, 'flip_needs_pm': fc.get('pm') is None,
+           'at_call': None, 'past': {'n': len(rows), 'flipped': flipped}}
+    if fc.get('pm') is False: out['flip'] = 0.0; return out                # the Primary Model against the party in power: the economy cannot turn the call
+    if nxt.get('status') not in ('estimate', 'final') or fc.get('both') is None: return out
+    if made:                                                                # after the call: the figures as they stand against the call made
+        out['flip'] = round(fc['both'] if made['call'] != fc['party_in_power'] else 1 - fc['both'], 3); return out
+    if not nxt.get('change'): return out
+    try:
+        S = {sid: ER.load(sid) for sid in ER.SERIES}; spf = ER.spf_load()
+        if spf is None or any(v is None for v in S.values()): return out
+        track = ER.track(ER.as_dicts(S), spf)
+        at_call = ER.spread(track, H_CALL); here = ER.spread(track, max((nxt.get('ahead') or {}).get('misery') or 0, H_CALL))
+        if not at_call or not here: return out
+        miss = nxt.get('misses') or {}
+        out['at_call'] = {'misery': round(at_call['misery'], 2), 'growth': round(at_call['growth'], 2), 'n': at_call['n'], 'years': at_call['years']}
+        out['flip'] = round(flip_chance(nxt['change'], (miss.get('misery') or 0.0, miss.get('growth') or 0.0), here['rho'], at_call), 3)
+    except Exception as e:                                                  # the chance is extra: the forecast stands without it
+        print('forecast: no chance of a flip after the call:', e)
+    return out
 
 
 def log_rows(path=ER.HISTORY, last=60):
@@ -90,7 +166,8 @@ def log_rows(path=ER.HISTORY, last=60):
 def summary(fc):
     """The headline of one forecast, for the archive and the history table."""
     if not fc: return {}
-    return {'call': fc.get('call'), 'status': fc.get('status'), 'pm': fc.get('pm'), 'both': fc.get('both')}
+    made = (fc.get('official') or {}).get('made') or {}
+    return {'call': fc.get('call'), 'status': fc.get('status'), 'pm': fc.get('pm'), 'both': fc.get('both'), 'official': made.get('call')}
 
 
 def main():

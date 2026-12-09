@@ -14,11 +14,19 @@ page, written by `make_site.py` from `site.html` and the forecast (`forecast_202
   faster than in the year before. The party in power is favored only when the Primary Model and both rules favor it;
   otherwise the challenger is. The call is made in `forecast.py`; the rules' figures and arithmetic are in
   `economy_rules.py`, the same as the study on The Margin's Research tab that first joined the two.
-- **Provisional until the Primary Model is in.** Norpoth publishes his 2028 call after the early primaries, and it is
-  entered by hand (`PRIMARY_MODEL_NEXT` in `economy_rules.py`; The Margin's operations check asks for it). Until then
-  the call goes the way the economy points: to the party in power if both rules are more likely than not to favor it,
-  otherwise to the challenger. A call for the challenger that comes from the economy stands whatever the Primary Model
-  says.
+- **Until the Primary Model is in.** Norpoth publishes his 2028 call after the early primaries, and it is entered by
+  hand (`PRIMARY_MODEL_NEXT` in `economy_rules.py`; The Margin's operations check asks for it). Until then the call goes
+  the way the economy points: to the party in power if both rules are more likely than not to favor it, otherwise to the
+  challenger. A call for the challenger that comes from the economy stands whatever the Primary Model says.
+- **The official call: noon Eastern, Wednesday, November 1, 2028.** A week before Election Day, when prices and jobs
+  are out through September and output through the third quarter (the figures the record's Election Day row reads), the
+  first update after that moment writes the call to `data/official_call_2028.json`, once; it is never changed after
+  (`OFFICIAL` in `forecast.py`). The site counts down to it on its Forecast tab.
+- **The chance of a flip after the call.** The rules compare whole years, so October to December can still turn the
+  call over after the vote, as in 2024. `flip_chance` in `forecast.py` gives the chance: the figures at the call are
+  drawn from today's estimate with the part of its typical miss the months until the call will settle, and the whole
+  year's from those with the typical miss of estimates made three months before the end of the year (since 1981). It
+  applies when the Primary Model picks the party in power's nominee; otherwise nothing can flip the call.
 - **The economy is estimated until the year is over.** Official figures as far as they go (FRED), and the Survey of
   Professional Forecasters' median forecasts for the rest of the two years; each rule's chance comes from how far the
   same estimate, made from every survey since 1981, has missed. The figures are read with the hourly update.

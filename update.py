@@ -606,14 +606,14 @@ def call_summary(fc):
     """The forecast's headline, for the archive index and the comparison of two runs: the call, its status, the Primary
     Model's call and the chance that both rules favor the party in power."""
     h = FC.summary(fc)
-    return {'call': h.get('call'), 'call_status': h.get('status'), 'pm': h.get('pm'), 'both': h.get('both')}
+    return {'call': h.get('call'), 'call_status': h.get('status'), 'pm': h.get('pm'), 'both': h.get('both'), 'official': h.get('official')}
 
 
 def call_differs(old, new):
     """Does forecast `new` say something `old` did not? The call, its status, the Primary Model's call, or the chance that
     both rules favor the party in power by a point or more."""
     a, b = call_summary(old), call_summary(new)
-    if any(a[k] != b[k] for k in ('call', 'call_status', 'pm')): return True
+    if any(a[k] != b[k] for k in ('call', 'call_status', 'pm', 'official')): return True
     return (a['both'] is None) != (b['both'] is None) or (a['both'] is not None and abs(a['both'] - b['both']) >= 0.01)
 
 
@@ -624,10 +624,13 @@ def call_changes(old, new):
     if not old: return ['The forecast is now the call of the Primary Model and the two rules about the economy.']
     if a['pm'] != b['pm'] and b['pm'] is not None:
         out.append(f"The Primary Model's call is in: it favors the {P[new['party_in_power']] if b['pm'] else P[FC.OTHER[new['party_in_power']]]}.")
+    if b.get('official') and not a.get('official'):
+        out.append(f"The official call is made: the {P[b['official']]}. It will not be changed.")
     if a['call'] != b['call'] and b['call']:
         out.append(f"The call changed: the {P[b['call']]}" + (f", from the {P[a['call']]}." if a['call'] else '.'))
     elif a['call_status'] != b['call_status']:
-        out.append(f"The call is now {b['call_status']}.")
+        out.append({'called': "The Primary Model's call is in, so the call no longer waits on it.", 'waiting': 'The call waits for figures.'}
+                   .get(b['call_status'], "The call goes the way the economy points until the Primary Model's call is in."))
     if a['both'] is not None and b['both'] is not None and abs(a['both'] - b['both']) >= 0.01:
         out.append(f"The chance that both rules favor the {P[new['party_in_power']]}: {100 * b['both']:.0f}%, from {100 * a['both']:.0f}%.")
     return out

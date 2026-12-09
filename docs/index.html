@@ -19,7 +19,7 @@
   --dem:#1f5fd6; --rep:#d7372b; --pm:#9c27b0; --mi:#e89a00; --gr:#0b8263;
   --on-dem:#ffffff; --on-rep:#ffffff; --on-pm:#ffffff; --on-mi:#14181f; --on-gr:#ffffff;
   --dem-t:#e8effc; --rep-t:#fbe9e7;
-  --focus:#14181f; --select:#ffe19a;
+  --focus:#14181f; --select:#ffe19a; --hover:#e8ecf0;
   --sans:"Overpass","Segoe UI",system-ui,-apple-system,sans-serif;
   --col:68ch; --wide:1040px;
   color-scheme:light;
@@ -29,7 +29,7 @@
   --dem:#3569d4; --rep:#c93c33; --pm:#a63bbd; --mi:#d08c00; --gr:#139073;
   --on-dem:#ffffff; --on-rep:#ffffff; --on-pm:#ffffff; --on-mi:#111418; --on-gr:#111418;
   --dem-t:#18233a; --rep-t:#2f1918;
-  --focus:#e9ecef; --select:#5c4a12; color-scheme:dark}}
+  --focus:#e9ecef; --select:#5c4a12; --hover:#232a31; color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:lining-nums;text-rendering:optimizeLegibility}
@@ -50,18 +50,19 @@ a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2.5px}
 .when{margin-left:auto;font:600 13.5px/1.35 var(--sans);color:var(--muted);text-align:right}
 
 /* the tab rail, drawn as a line with stations */
-.railbar{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--hair)}
-.rail{position:relative;display:flex;justify-content:space-between;padding:10px 0 9px}
-.rail::before{content:"";position:absolute;left:30px;right:30px;top:17px;height:4px;border-radius:999px;background:var(--rail)}
-.rail button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0 2px;display:flex;flex-direction:column;align-items:center;gap:7px;
-  cursor:pointer;font:600 15px/1.2 var(--sans);color:var(--muted);position:relative;min-width:60px;border-radius:8px}
-.rail button:hover{color:var(--ink)}
-.rail button[aria-selected="true"]{color:var(--ink);font-weight:800}
-.stn{display:flex;align-items:center;justify-content:center;gap:3px;height:18px;min-width:18px;padding:0 3px;border-radius:999px;background:var(--ground);border:4px solid var(--c,var(--rail));transition:transform .2s cubic-bezier(.16,1,.3,1)}
-.stn i{display:block;width:7px;height:7px;border-radius:50%;background:var(--d)}
-.rail button:hover .stn{transform:scale(1.12)}
-.rail button[aria-selected="true"] .stn{background:var(--c,var(--rail));transform:scale(1.28)}
-.rail button[aria-selected="true"] .stn i{box-shadow:0 0 0 1.5px var(--ground)}
+.tabbar{position:sticky;top:0;z-index:10;background:var(--ground)}
+.tabs{display:flex;gap:6px;padding:12px 0 0;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -2px 0 var(--ink)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{appearance:none;-webkit-appearance:none;flex:none;display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 18px 10px;
+  border:2px solid var(--hair);border-bottom:2px solid var(--ink);border-radius:12px 12px 0 0;background:var(--soft);color:var(--ink-2);
+  font:700 15px/1.2 var(--sans);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.tabs button:hover{background:var(--hover);border-color:var(--muted);border-bottom-color:var(--ink);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ground);border-color:var(--ink);border-bottom-color:var(--ground);color:var(--ink);font-weight:800;cursor:default}
+.tabs button:focus-visible{outline-offset:-5px}
+.tmark{display:inline-flex;align-items:center;gap:3px}
+.tmark i{display:block;width:9px;height:9px;border-radius:50%;background:var(--d)}
+.tmark .pb{margin:0;width:18px;height:18px;font-size:11px;vertical-align:0}
+.tmark svg{display:block}
 
 /* panels */
 .panel{padding:26px 0 0}
@@ -135,6 +136,51 @@ table{border-collapse:separate;border-spacing:0;width:100%;font:400 15px/1.4 var
 .notes{font:500 13.5px/1.5 var(--sans);color:var(--muted);margin:10px 0 0;max-width:86ch}
 .notes p{margin:4px 0 0;max-width:none}
 
+/* the official call: the countdown, what it reads, the chance of a flip, the road to it */
+.countlink{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px 6px;border-radius:999px;border:2px solid var(--ink);font:700 15px/1.2 var(--sans);text-decoration:none;color:var(--ink)}
+.countlink:hover{background:var(--hover);text-decoration:none}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0;max-width:640px}
+.count div{background:var(--ink);color:var(--ground);border-radius:12px;padding:14px 8px 12px;text-align:center}
+.count b{display:block;font:800 clamp(2rem,6vw,3.2rem)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.count span{display:block;margin-top:6px;font:700 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.countnote{font:600 15px/1.45 var(--sans);color:var(--ink-2)}
+.reads{list-style:none;margin:10px 0 0;padding:0;max-width:var(--col)}
+.reads li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--hair)}
+.reads li .bul{width:26px;height:26px;font-size:13px;margin-top:1px}
+.flip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:start;margin:30px 0 0;padding:18px 20px;border-radius:16px;border:2px solid var(--ink);max-width:880px}
+.flip .num{font:800 clamp(2.4rem,7vw,3.6rem)/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.flip .num small{display:block;font:700 13.5px/1.3 var(--sans);letter-spacing:0;color:var(--muted);margin-top:6px;max-width:12ch}
+.flip p{margin:0 0 10px}.flip p:last-child{margin-bottom:0}
+.road{list-style:none;margin:14px 0 0;padding:0;max-width:var(--col)}
+.road li{position:relative;padding:0 0 22px 40px}
+.road li::before{content:"";position:absolute;left:11px;top:14px;bottom:-6px;width:4px;background:var(--ink)}
+.road li:last-child::before{display:none}
+.road .dot{position:absolute;left:3px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--ground);border:4px solid var(--ink)}
+.road .dot.done{background:var(--ink)}
+.road .dot.big{left:0;top:-1px;width:26px;height:26px;border-width:5px}
+.road .dot.d{background:var(--dem);border-color:var(--ink)}.road .dot.r{background:var(--rep);border-color:var(--ink)}
+.road b{display:block;font:800 15px/1.3 var(--sans)}
+.road span{display:block;font:500 15px/1.45 var(--sans);color:var(--ink-2)}
+
+/* the call and the winner, set apart from the pieces */
+.tt.calls tbody tr:nth-child(n) > *{background:transparent}
+.tt.calls thead tr.grp th{padding-top:9px;padding-bottom:7px}
+.tt.calls thead tr:nth-child(2) th{border-radius:0}
+.tt.calls thead th.hl{background:var(--ink);color:var(--ground);box-shadow:none}
+.tt.calls thead th.lo{background:var(--soft);color:var(--muted);box-shadow:inset 0 -2px 0 var(--hair)}
+.tt.calls thead tr.grp th.lo{border-top-right-radius:12px}
+.tt.calls thead th.yr{background:var(--soft);box-shadow:inset 0 -2px 0 var(--ink);vertical-align:bottom}
+.tt.calls td.hl{background:color-mix(in srgb,var(--ink) 5%,var(--ground));font-weight:800}
+.tt.calls tbody tr:nth-child(even) td.hl{background:color-mix(in srgb,var(--ink) 9%,var(--ground))}
+.calls td.hl.first{box-shadow:inset 2px 0 0 var(--ink)}.calls td.hl.last{box-shadow:inset -2px 0 0 var(--ink)}
+.calls tbody tr:last-child td.hl{border-bottom:2px solid var(--ink)}
+.calls td.hl .pb{width:24px;height:24px;font-size:12px}
+.calls td.lo{color:var(--muted);font-size:14px}
+.calls td.lo .pb{width:18px;height:18px;font-size:11px}
+.calls .ok{display:block}
+.tt.calls thead th .sm{display:none}
+.calls .missed{display:inline-block;font:800 12.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px 4px;border-radius:999px;border:2px dashed var(--ink)}
+
 /* the record, piece by piece */
 .dots th,.dots td{padding:7px 0;border-bottom:1px solid var(--hair);text-align:center}
 .dots thead th{font:700 11px/1 var(--sans);color:var(--muted);padding:0 0 8px;border-bottom:2px solid var(--ink)}
@@ -186,9 +232,8 @@ footer a{color:var(--muted)}
   .mast svg{width:40px;height:40px}
   .name{font-size:19px}
   .sub{font-size:12.5px}
-  .rail{padding:9px 0 8px}
-  .rail::before{left:26px;right:26px;top:16px}
-  .rail button{font-size:12.5px;min-width:0;gap:6px}
+  .tabs{gap:4px;padding-top:10px}
+  .tabs button{padding:8px 12px;font-size:13.5px;gap:6px}
   .panel{padding-top:20px}
   .lede{font-size:17px}
   .disc{width:36px;height:36px;font-size:17px;box-shadow:0 0 0 3px var(--ground),0 0 0 5.5px var(--ink)}
@@ -197,19 +242,22 @@ footer a{color:var(--muted)}
   .tt tbody td,.tt tbody th{padding:9px 9px}
   .dots thead{display:none}
   .tt thead th.n,.tt td.n small{white-space:normal}
-  .calls td,.calls th{padding-left:7px;padding-right:7px}
-  #t-others th,#t-others td{padding-right:6px}
   .dots tbody th{white-space:normal;font-size:13.5px;min-width:112px}
   .dots tbody th .bul{display:none}
   .dot{width:10px;height:10px}.dot.x{border-width:2px}
-  .calls td:not(:last-child) .nm{display:none}.calls .cand .pb{margin-right:0}.calls td:last-child .cand .pb{margin-right:7px}
+  .calls td.lo .nm,.calls td.hl.first .nm{display:none}.calls td.lo .cand .pb,.calls td.hl.first .cand .pb{margin-right:0}
+  .tt.calls thead th .lg{display:none}.tt.calls thead th .sm{display:inline}
+  .calls .missed{font-size:0;width:22px;height:22px;padding:0;border-radius:50%;vertical-align:middle}
+  .tt.calls td,.tt.calls th{padding-left:5px;padding-right:5px}
+  .count{gap:6px}.count div{padding:12px 4px 10px}
+  .flip{grid-template-columns:1fr;padding:16px}
   #t-revisions th:nth-child(3),#t-revisions td:nth-child(3),#t-revisions th:nth-child(4),#t-revisions td:nth-child(4),#t-log th:nth-child(4),#t-log td:nth-child(4){display:none}
-  .dots tbody th{min-width:104px}
+  .dots tbody th{min-width:97px}
   h1{gap:12px}
   h1 .status{margin:6px 0 0;display:flex;width:max-content}
   .dots td.count{font-size:12.5px;padding-left:8px}
 }
-@media print{.railbar{position:static}.panel[hidden]{display:block}}
+@media print{.tabbar{position:static}.panel[hidden]{display:block}}
 </style>
 </head>
 <body>
@@ -222,19 +270,21 @@ footer a{color:var(--muted)}
   <p class="when" id="when"></p>
 </header>
 
-<div class="railbar"><nav class="wrap" aria-label="Sections">
-  <div class="rail" role="tablist" id="tabs">
-    <button role="tab" id="tab-call" data-tab="call" aria-controls="p-call" aria-selected="true" class="ink-c"><span class="stn" style="--c:var(--rail)"></span>The call</button>
-    <button role="tab" id="tab-economy" data-tab="economy" aria-controls="p-economy" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--rail)"><i style="--d:var(--mi)"></i><i style="--d:var(--gr)"></i></span>Economy</button>
-    <button role="tab" id="tab-primaries" data-tab="primaries" aria-controls="p-primaries" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--pm)"></span>Primaries</button>
-    <button role="tab" id="tab-record" data-tab="record" aria-controls="p-record" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--rail)"></span>Record</button>
-    <button role="tab" id="tab-method" data-tab="method" aria-controls="p-method" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--rail)"></span>Method</button>
+<div class="tabbar"><nav class="wrap" aria-label="Sections">
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" id="tab-call" data-tab="call" aria-controls="p-call" aria-selected="true"><span class="tmark" id="tab-call-mark" aria-hidden="true"></span>The call</button>
+    <button role="tab" id="tab-forecast" data-tab="forecast" aria-controls="p-forecast" aria-selected="false" tabindex="-1"><span class="tmark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.6V8l2.6 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Forecast</button>
+    <button role="tab" id="tab-economy" data-tab="economy" aria-controls="p-economy" aria-selected="false" tabindex="-1"><span class="tmark" aria-hidden="true"><i style="--d:var(--mi)"></i><i style="--d:var(--gr)"></i></span>Economy</button>
+    <button role="tab" id="tab-primaries" data-tab="primaries" aria-controls="p-primaries" aria-selected="false" tabindex="-1"><span class="tmark" aria-hidden="true"><i style="--d:var(--pm)"></i></span>Primaries</button>
+    <button role="tab" id="tab-record" data-tab="record" aria-controls="p-record" aria-selected="false" tabindex="-1">Record</button>
+    <button role="tab" id="tab-method" data-tab="method" aria-controls="p-method" aria-selected="false" tabindex="-1">Method</button>
   </div>
 </nav></div>
 
 <main class="wrap">
   <section class="panel" role="tabpanel" id="p-call" aria-labelledby="tab-call" tabindex="0">
     <h1 id="headline"></h1>
+    <a class="countlink" id="countlink" href="#forecast" hidden></a>
     <p class="lede" id="lede"></p>
     <div id="route" role="img" aria-label="Route map of the three tests"></div>
     <p class="key" id="key"></p>
@@ -247,6 +297,21 @@ footer a{color:var(--muted)}
       <p class="cap">Changes to the call</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Changes to the call"><table class="tt ink-c" id="t-revisions"></table></div>
       <div class="notes" id="n-revisions"></div>
+    </div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-forecast" aria-labelledby="tab-forecast" tabindex="0">
+    <h2 id="fc-head">The official call</h2>
+    <p class="lede" id="fc-lede"></p>
+    <div id="fc-count"></div>
+    <div class="flip" id="flip"></div>
+    <div class="block">
+      <h2 class="sub-h">What the official call reads</h2>
+      <ul class="reads" id="fc-reads"></ul>
+    </div>
+    <div class="block">
+      <h2 class="sub-h">The road to the call</h2>
+      <ol class="road" id="road"></ol>
     </div>
   </section>
 
@@ -287,14 +352,9 @@ footer a{color:var(--muted)}
     </div>
     <div class="note" id="rec-hind"></div>
     <div class="block">
-      <p class="cap">The call, election by election</p>
+      <p class="cap">The call against the winner, election by election</p>
       <div class="scroll" tabindex="0" role="region" aria-label="The call, election by election"><table class="tt ink-c calls" id="t-calls"></table></div>
       <div class="notes" id="n-calls"></div>
-    </div>
-    <div class="block" id="box-others">
-      <p class="cap">Next to other early forecasts</p>
-      <div class="scroll" tabindex="0" role="region" aria-label="Next to other early forecasts"><table class="tt plain ink-c" id="t-others"></table></div>
-      <div class="notes" id="n-others"></div>
     </div>
   </section>
 
@@ -305,10 +365,12 @@ footer a{color:var(--muted)}
       <dd>Two published ideas, put together. Helmut Norpoth’s <a href="https://primarymodel.com/">Primary Model</a> reads how each party’s candidates did in the early primaries; two rules from William Bosshardt’s lesson for high-school economics classes, <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a> (Council for Economic Education), read the economy. The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Neither author joins the two: the combination was first tried on <a href="https://ka82205.github.io/the-margin/#research">The Margin’s Research tab</a> in 2026.</dd>
       <dt>One call, no odds</dt>
       <dd>The call names a party. The chances beside the two rules are about the economic figures, not about the election.</dd>
-      <dt><span class="bul mini pm-c" aria-hidden="true">P</span>Provisional until the Primary Model is in</dt>
+      <dt><span class="bul mini pm-c" aria-hidden="true">P</span>Until the Primary Model is in</dt>
       <dd>Norpoth publishes his 2028 call after the early primaries, and it is entered here by hand. Until then the call goes the way the economy points: a call for the challenger from the economy stands whatever he says, while a call for the party in power needs his pick of its nominee.</dd>
       <dt><span class="bul mini mi-c" aria-hidden="true">M</span><span class="bul mini gr-c" aria-hidden="true">G</span>The figures</dt>
       <dd>Consumer prices (all urban consumers, not seasonally adjusted) and the unemployment rate from the Bureau of Labor Statistics; real GDP per person and the population from the Bureau of Economic Analysis; all read through FRED, the Federal Reserve Bank of St. Louis. Each year’s inflation is the change in its average price level, and each figure is rounded to one decimal, as published, before it is compared. Until a year is over it is estimated from the official figures so far and the median forecasts of the Federal Reserve Bank of Philadelphia’s Survey of Professional Forecasters.</dd>
+      <dt>The official call</dt>
+      <dd>The call follows the latest figures until noon Eastern on Wednesday, November 1, 2028, a week before Election Day. The first update after that moment locks it as the official call, and it is never changed after. The Forecast tab has the countdown and the chance that the whole year’s figures turn it over.</dd>
       <dt>What to keep in mind</dt>
       <dd id="caveats"></dd>
       <dt>Data and code</dt>
@@ -324,7 +386,7 @@ footer a{color:var(--muted)}
 </main>
 
 <script>
-const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","day":"2026-12-09","version":"2026.12b","since":"2026-12-08","party_in_power":"R","status":"provisional","why":"economy","favors_party_in_power":false,"call":"D","pm":null,"both":0.381,"economy":{"status":"estimate","years":{"2027":{"inflation":3.2,"unemployment":4.2,"misery":7.4,"growth":2.2,"months":0,"quarters":0},"2028":{"inflation":2.3,"unemployment":4.2,"misery":6.5,"growth":1.9,"months":0,"quarters":0}},"lean":{"misery":true,"growth":false,"loss_rule":false},"chance":{"misery":0.738,"growth":0.551,"loss_rule":0.804},"final":{"misery":false,"growth":false},"change":{"misery":-0.91,"growth":-0.3},"point":{"d_misery":-0.9,"d_growth":-0.3,"sd_misery":1.42,"sd_growth":2.37},"combos":{"both":0.381,"misery_only":0.356,"growth_only":0.067,"neither":0.196},"misses":{"misery":1.42,"growth":2.37,"n":73,"years":43,"from":1981},"calibration":{"misery":{"said":0.749,"came_true":0.796,"n":411},"growth":{"said":0.762,"came_true":0.762,"n":411}},"through":{"prices":"2026-10","output":"2026-07"},"survey":"2026Q4","survey_page":"https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters","ahead":{"misery":26,"growth":27},"final_by":"2029-01","population":0.24},"rows":[{"year":1952,"party":"D","nominee":"Stevenson","other":"Eisenhower","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":1956,"party":"R","nominee":"Eisenhower","other":"Stevenson","won":true,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_call":false,"right":false,"favored":"D"},{"year":1960,"party":"R","nominee":"Nixon","other":"Kennedy","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":1964,"party":"D","nominee":"Johnson","other":"Goldwater","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"D"},{"year":1968,"party":"D","nominee":"Humphrey","other":"Nixon","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":1972,"party":"R","nominee":"Nixon","other":"McGovern","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":1976,"party":"R","nominee":"Ford","other":"Carter","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":1980,"party":"D","nominee":"Carter","other":"Reagan","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":1984,"party":"R","nominee":"Reagan","other":"Mondale","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":1988,"party":"R","nominee":"Bush","other":"Dukakis","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":1992,"party":"R","nominee":"Bush","other":"Clinton","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":1996,"party":"D","nominee":"Clinton","other":"Dole","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"D"},{"year":2000,"party":"D","nominee":"Gore","other":"Bush","won":false,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":2004,"party":"R","nominee":"Bush","other":"Kerry","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":2008,"party":"R","nominee":"McCain","other":"Obama","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":2012,"party":"D","nominee":"Obama","other":"Romney","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"D"},{"year":2016,"party":"D","nominee":"Clinton","other":"Trump","won":false,"most_votes":true,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":2020,"party":"R","nominee":"Trump","other":"Biden","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":2024,"party":"D","nominee":"Harris","other":"Trump","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_call":true,"right":true,"favored":"R"}],"record":{"n":19,"first":1952,"last":2024,"call":18,"pm":15,"rules":16,"pre_call":17,"missed":{"call":[1956],"pm":[1960,2000,2020,2024],"rules":[1956,1976,1992],"pre_call":[1956,2024]},"published":{"first":1996,"n":8,"call":8,"pm":5},"caught":{"by_rules":[1960,2000,2020,2024],"by_pm":[1976,1992]},"split":[2000,2016]},"lesson":{"from":1960,"to":2016,"n":15,"misery":13,"growth":12,"positive":9,"loss_rule":[1960,1980,2000,2008,2016],"title":"Economic Misery and Presidential Elections","author":"William Bosshardt","publisher":"Council for Economic Education","url":"https://econedlink.org/resources/economic-misery-and-presidential-elections/"},"through":{"prices":"2026-10","unemployment":"2026-11","output":"2026-07"},"never_published":["2025-10"],"rules":{"n":19,"misery":14,"growth":15,"misses":{"misery":[1952,1956,1976,1992,2024],"growth":[1956,1968,1976,1992],"positive":[1952,1960,1968,1976,1992,2000,2016,2024]},"pre":{"misery":14,"growth":14,"changed":{"misery":[],"growth":[2024]}}},"log":[{"date":"2026-12-08","year":2028,"status":"estimate","survey":"2026Q4","prices_through":"2026-10","output_through":"2026-07","misery_before":7.4,"misery":6.5,"growth_before":2.2,"growth":1.9,"misery_keeps":true,"misery_chance":0.738,"growth_keeps":false,"growth_chance":0.551,"loss_rule":false,"loss_rule_chance":0.804}]},"history":[{"made":"2026-12-09T03:40:46Z","file":"2026-12-09T034046Z.json","call":"D","call_status":"provisional","pm":null,"both":0.381,"call_changes":["The forecast is now the call of the Primary Model and the two rules about the economy."]}],"built":"2026-12-09T05:40:22Z","lich":{"office":{"right":17,"n":19,"misses":[2000,2024]},"office_since_1984":{"right":9,"n":11}},"pm":{"right":15,"n":19,"misses":[1960,2000,2020,2024],"in_advance":{"right":5,"n":8}}};
+const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","day":"2026-12-09","version":"2026.12b","since":"2026-12-08","party_in_power":"R","status":"provisional","why":"economy","favors_party_in_power":false,"call":"D","pm":null,"both":0.381,"economy":{"status":"estimate","years":{"2027":{"inflation":3.2,"unemployment":4.2,"misery":7.4,"growth":2.2,"months":0,"quarters":0},"2028":{"inflation":2.3,"unemployment":4.2,"misery":6.5,"growth":1.9,"months":0,"quarters":0}},"lean":{"misery":true,"growth":false,"loss_rule":false},"chance":{"misery":0.738,"growth":0.551,"loss_rule":0.804},"final":{"misery":false,"growth":false},"change":{"misery":-0.91,"growth":-0.3},"point":{"d_misery":-0.9,"d_growth":-0.3,"sd_misery":1.42,"sd_growth":2.37},"combos":{"both":0.381,"misery_only":0.356,"growth_only":0.067,"neither":0.196},"misses":{"misery":1.42,"growth":2.37,"n":73,"years":43,"from":1981},"calibration":{"misery":{"said":0.749,"came_true":0.796,"n":411},"growth":{"said":0.762,"came_true":0.762,"n":411}},"through":{"prices":"2026-10","output":"2026-07"},"survey":"2026Q4","survey_page":"https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters","ahead":{"misery":26,"growth":27},"final_by":"2029-01","population":0.24},"rows":[{"year":1952,"party":"D","nominee":"Stevenson","other":"Eisenhower","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":1956,"party":"R","nominee":"Eisenhower","other":"Stevenson","won":true,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_call":false,"right":false,"favored":"D"},{"year":1960,"party":"R","nominee":"Nixon","other":"Kennedy","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":1964,"party":"D","nominee":"Johnson","other":"Goldwater","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"D"},{"year":1968,"party":"D","nominee":"Humphrey","other":"Nixon","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":1972,"party":"R","nominee":"Nixon","other":"McGovern","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":1976,"party":"R","nominee":"Ford","other":"Carter","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":1980,"party":"D","nominee":"Carter","other":"Reagan","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":1984,"party":"R","nominee":"Reagan","other":"Mondale","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":1988,"party":"R","nominee":"Bush","other":"Dukakis","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":1992,"party":"R","nominee":"Bush","other":"Clinton","won":false,"most_votes":false,"pm":false,"rules":true,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":1996,"party":"D","nominee":"Clinton","other":"Dole","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"D"},{"year":2000,"party":"D","nominee":"Gore","other":"Bush","won":false,"most_votes":true,"pm":true,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":2004,"party":"R","nominee":"Bush","other":"Kerry","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"R"},{"year":2008,"party":"R","nominee":"McCain","other":"Obama","won":false,"most_votes":false,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":2012,"party":"D","nominee":"Obama","other":"Romney","won":true,"most_votes":true,"pm":true,"rules":true,"call":true,"pre_call":true,"right":true,"favored":"D"},{"year":2016,"party":"D","nominee":"Clinton","other":"Trump","won":false,"most_votes":true,"pm":false,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"R"},{"year":2020,"party":"R","nominee":"Trump","other":"Biden","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_call":false,"right":true,"favored":"D"},{"year":2024,"party":"D","nominee":"Harris","other":"Trump","won":false,"most_votes":false,"pm":true,"rules":false,"call":false,"pre_call":true,"right":true,"favored":"R"}],"record":{"n":19,"first":1952,"last":2024,"call":18,"pm":15,"rules":16,"pre_call":17,"missed":{"call":[1956],"pm":[1960,2000,2020,2024],"rules":[1956,1976,1992],"pre_call":[1956,2024]},"published":{"first":1996,"n":8,"call":8,"pm":5},"caught":{"by_rules":[1960,2000,2020,2024],"by_pm":[1976,1992]},"split":[2000,2016]},"lesson":{"from":1960,"to":2016,"n":15,"misery":13,"growth":12,"positive":9,"loss_rule":[1960,1980,2000,2008,2016],"title":"Economic Misery and Presidential Elections","author":"William Bosshardt","publisher":"Council for Economic Education","url":"https://econedlink.org/resources/economic-misery-and-presidential-elections/"},"through":{"prices":"2026-10","unemployment":"2026-11","output":"2026-07"},"never_published":["2025-10"],"rules":{"n":19,"misery":14,"growth":15,"misses":{"misery":[1952,1956,1976,1992,2024],"growth":[1956,1968,1976,1992],"positive":[1952,1960,1968,1976,1992,2000,2016,2024]},"pre":{"misery":14,"growth":14,"changed":{"misery":[],"growth":[2024]}}},"log":[{"date":"2026-12-08","year":2028,"status":"estimate","survey":"2026Q4","prices_through":"2026-10","output_through":"2026-07","misery_before":7.4,"misery":6.5,"growth_before":2.2,"growth":1.9,"misery_keeps":true,"misery_chance":0.738,"growth_keeps":false,"growth_chance":0.551,"loss_rule":false,"loss_rule_chance":0.804}],"official":{"at":"2028-11-01T16:00:00Z","election_day":"2028-11-07","horizon":3,"made":null,"flip":0.041,"flip_needs_pm":true,"at_call":{"misery":0.19,"growth":0.29,"n":90,"years":45},"past":{"n":19,"flipped":[2024]}}},"history":[{"made":"2026-12-09T03:40:46Z","file":"2026-12-09T034046Z.json","call":"D","call_status":"provisional","pm":null,"both":0.381,"official":null,"call_changes":["The forecast is now the call of the Primary Model and the two rules about the economy."]}],"built":"2026-12-09T06:02:43Z"};
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -339,7 +401,7 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","
   const inK = F.party_in_power, outK = inK === 'R' ? 'D' : 'R', inP = PN[inK], outP = PN[outK], Y = F.year;
   const Ec = F.economy || {}, ln = Ec.lean || {}, ch = Ec.chance || {}, fin = Ec.final || {}, th = Ec.through || {}, YRS = Ec.years || {};
   const ya = YRS[String(Y - 1)], yb = YRS[String(Y)], FR = F.record, RR = F.rules || {}, RM = RR.misses || {}, rows = F.rows || [];
-  const prov = F.status === 'provisional', asOf = F.as_of || '';
+  const asOf = F.as_of || '';
   const month = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, 15).toLocaleDateString('en-US', {month: 'long', year: 'numeric'}); };
   const quarter = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return 'the ' + ['first', 'second', 'third', 'fourth'][Math.floor((m - 1) / 3)] + ' quarter of ' + y; };
   const survey = w => w ? ['February', 'May', 'August', 'November'][+w.slice(-1) - 1] + ' ' + w.slice(0, 4) : '';
@@ -376,16 +438,16 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","
   // ---------------------------------------------------------------- the call
   const called = F.call ? PN[F.call] : null;
   $('headline').innerHTML = (F.call ? '<span class="disc ' + F.call.toLowerCase() + '" aria-hidden="true">' + F.call + '</span>' : '<span class="disc none" aria-hidden="true"></span>') +
-    '<span>' + (called ? called + ' favored for ' + Y : 'No call yet for ' + Y) + (prov ? '<span class="status">Provisional</span>' : F.status === 'waiting' ? '<span class="status">Waiting for figures</span>' : '') + '</span>';
+    '<span>' + (called ? called + ' favored for ' + Y : 'No call yet for ' + Y) + (F.status === 'waiting' ? '<span class="status">Waiting for figures</span>' : '') + '</span>';
   const against = [ln.misery === false ? 'the misery index' : '', ln.growth === false ? 'growth' : ''].filter(Boolean);
   const first = 'The ' + inP + ' hold the White House, so they are favored only if all three tests point their way. ';
   $('lede').textContent = first + (
     F.status === 'waiting' ? 'The figures the two economic rules need are not all in yet, so there is no call for now.' :
     F.pm === false ? 'The Primary Model picks the ' + outP + '’ nominee, so the ' + outP + ' are favored whatever the economy does.' :
     F.call === inK ? (F.pm ? 'All three do on the figures available ' + asOf + ', so the ' + inP + ' are favored' + (Ec.status !== 'final' ? ', though the two economic rules rest on estimates until all of ' + Y + '’s figures are in.' : '.') :
-      'Both economic rules do on the figures so far, so the ' + inP + ' are favored, provisionally until the Primary Model’s pick after the early ' + Y + ' primaries.') :
+      'Both economic rules do on the figures so far, so the ' + inP + ' are favored; the Primary Model’s pick of their nominee, due after the early ' + Y + ' primaries, can still change that.') :
     (F.pm ? 'The Primary Model picks their nominee, but ' : '') + (against.length ? (F.pm ? list(against) : cap(list(against))) + (against.length === 1 ? ' points' : ' point') + ' to the ' + outP + (Ec.status === 'final' ? '' : ' right now') : (F.pm ? 'the' : 'The') + ' chance that both economic rules end up favoring them is ' + pct(F.both) + ', less than even') +
-      ', so the ' + outP + ' are favored' + (prov ? ', provisionally until the Primary Model’s pick after the early ' + Y + ' primaries.' : '.'));
+      ', so the ' + outP + ' are favored.');
 
   // ---------------------------------------------------------------- the route map, drawn at the width it has
   function drawRoute() {
@@ -414,12 +476,12 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","
       : '<circle cx="' + cx + '" cy="' + cy + '" r="' + (RS - 6) + '" fill="var(--ground)" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="4 3.2"/>';
     const rx = cx - RS - 18;
     s += '<text x="' + rx + '" y="' + (cy + (narrow ? 0 : 2)) + '" text-anchor="end" font-size="' + (narrow ? 22 : 28) + '" font-weight="800">' + (called || 'No call yet') + '</text>' +
-      '<text x="' + rx + '" y="' + (cy + (narrow ? 21 : 26)) + '" text-anchor="end" font-size="' + (narrow ? 13.5 : 15) + '" font-weight="600" class="mute">' + (called ? 'the call' + (prov ? ', provisional' : '') : 'waiting for figures') + '</text>';
+      '<text x="' + rx + '" y="' + (cy + (narrow ? 21 : 26)) + '" text-anchor="end" font-size="' + (narrow ? 13.5 : 15) + '" font-weight="600" class="mute">' + (called ? ((F.official || {}).made ? 'the official call' : 'the call so far') : 'waiting for figures') + '</text>';
     box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + s + '</svg>';
     box.querySelectorAll('.ln').forEach(p => { const L = Math.ceil(p.getTotalLength()); p.style.setProperty('--len', L); p.style.strokeDasharray = L; });
     if (first) box.classList.add('go'); else box.classList.remove('go');
   }
-  $('route').setAttribute('aria-label', 'Route map. ' + TESTS.map(t => t.name + ': ' + t.say.charAt(0).toLowerCase() + t.say.slice(1) + (t.sub ? ', ' + t.sub : '')).join('. ') + '. The call: ' + (called ? 'the ' + called + (prov ? ', provisional' : '') : 'none yet') + '.');
+  $('route').setAttribute('aria-label', 'Route map. ' + TESTS.map(t => t.name + ': ' + t.say.charAt(0).toLowerCase() + t.say.slice(1) + (t.sub ? ', ' + t.sub : '')).join('. ') + '. The call so far: ' + (called ? 'the ' + called : 'none yet') + '.');
   const disc = (fill, dashed) => '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">' + (dashed ? '<circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 2.6"/>' : '<circle cx="9" cy="9" r="8" fill="' + fill + '"/>') + '</svg>';
   $('key').innerHTML = '<span>' + disc('var(--dem)') + disc('var(--rep)') + 'A stop shows the party a test favors now</span><span>' + disc('', true) + 'Not in yet</span><span>Percent: the chance an economic rule ends up on that side once the year’s figures are final</span>';
   let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(drawRoute, 120); });
@@ -433,9 +495,73 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","
   const H = (DATA.history || []).slice().reverse();
   $('t-revisions').innerHTML = H.length ? '<thead><tr><th scope="col">Run</th><th scope="col">The call</th><th scope="col" class="n">Both rules for the ' + inP + '</th><th scope="col">Primary Model</th><th scope="col">What changed</th></tr></thead><tbody>' +
     H.map(h => '<tr><td class="nw"><a href="archive/' + esc(h.file) + '">' + apDate(h.made) + '</a></td><td>' +
-      (h.call ? pc(h.call, PN[h.call]) : 'None') + '<small>' + esc(h.call_status || '') + '</small></td><td class="n">' + (has(h.both) ? pct(h.both) : '') + '</td><td>' + (!has(h.pm) ? 'not in' : 'picks the ' + PN[side(h.pm)]) + '</td><td>' + (h.call_changes || []).map(esc).join(' ') + '</td></tr>').join('') + '</tbody>' :
+      (h.call ? pc(h.call, PN[h.call]) : 'None') + (h.official ? '<small>the official call</small>' : '') + '</td><td class="n">' + (has(h.both) ? pct(h.both) : '') + '</td><td>' + (!has(h.pm) ? 'not in' : 'picks the ' + PN[side(h.pm)]) + '</td><td>' + (h.call_changes || []).map(esc).join(' ') + '</td></tr>').join('') + '</tbody>' :
     '<tbody><tr><td>No changes yet.</td></tr></tbody>';
-  $('n-revisions').innerHTML = '<p>Every change to the call is kept as it was published and never rewritten: a new call or status, the Primary Model’s pick, or a move of a point or more in the chance that both rules favor the ' + inP + '. Each date opens that run’s archived file.</p>';
+  $('n-revisions').innerHTML = '<p>Every change to the call is kept as it was published and never rewritten: a new call, the Primary Model’s pick, the official call, or a move of a point or more in the chance that both rules favor the ' + inP + '. Each date opens that run’s archived file.</p>';
+
+  $('tab-call-mark').innerHTML = F.call ? '<span class="pb ' + F.call.toLowerCase() + '">' + F.call + '</span>' : '';
+
+  // ---------------------------------------------------------------- the official call: the countdown, the chance of a flip, the road to it
+  const O = F.official || {}, made = O.made || null, callAt = O.at ? new Date(O.at) : null;
+  const etDay = (d, o) => d.toLocaleDateString('en-US', Object.assign({timeZone: 'America/New_York'}, o));
+  const longDay = d => etDay(d, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+  const shortDay = d => { const q = etDay(d, {month: 'numeric', day: 'numeric', year: 'numeric'}).split('/'); return AP[+q[0] - 1] + ' ' + q[1] + ', ' + q[2]; };
+  const eday = O.election_day ? new Date(O.election_day + 'T17:00:00Z') : null;
+  const clock = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.6V8l2.6 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (callAt) {
+    $('countlink').hidden = false;
+    if (made) {
+      $('fc-head').textContent = 'The official call: the ' + PN[made.call];
+      $('fc-lede').textContent = 'The call was locked as the official ' + Y + ' call on ' + longDay(new Date(made.made)) + '. It is never changed after; the figures that come in later only say whether the whole year bears it out.';
+      $('countlink').innerHTML = clock + '<span>The official call: the ' + PN[made.call] + '</span>';
+      $('fc-count').innerHTML = '<p class="countnote"><span class="disc ' + made.call.toLowerCase() + '" aria-hidden="true" style="width:36px;height:36px;font-size:17px;vertical-align:middle;margin-right:12px">' + made.call + '</span>Made ' + shortDay(new Date(made.made)) + (eday ? ', ' + word(Math.round((eday - new Date(made.made)) / 864e5)) + ' days before Election Day.' : '.') + '</p>';
+    } else {
+      $('fc-lede').textContent = 'The call on the first tab follows the latest figures and can still change. At noon Eastern on ' + longDay(callAt) + ', one week before Election Day, it is locked as the official ' + Y + ' call and never changed after.';
+      $('fc-count').innerHTML = '<div class="count" role="timer" aria-label="Time left until the official call"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>minutes</span></div><div><b id="cd-s">00</b><span>seconds</span></div></div>' +
+        '<p class="countnote">Until noon Eastern, ' + longDay(callAt) + (eday ? '. Election Day is ' + longDay(eday) + '.' : '.') + '</p>';
+      const pad = n => String(n).padStart(2, '0');
+      let timer = null, lastDay = null;
+      const tick = () => {
+        const left = callAt - Date.now();
+        if (left <= 0) {
+          $('fc-count').innerHTML = '<p class="countnote">The official call is made at the first update after noon Eastern today, and appears here within the hour.</p>';
+          $('countlink').innerHTML = clock + '<span>The official call is due today</span>'; if (timer) clearInterval(timer); return;
+        }
+        const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, sec = Math.floor(left / 1e3) % 60;
+        $('cd-d').textContent = d.toLocaleString('en-US'); $('cd-h').textContent = pad(h); $('cd-m').textContent = pad(m); $('cd-s').textContent = pad(sec);
+        if (d !== lastDay) { lastDay = d; $('countlink').innerHTML = clock + '<span>Official call ' + shortDay(callAt) + ': ' + d.toLocaleString('en-US') + ' day' + (d === 1 ? '' : 's') + ' to go</span>'; }
+      };
+      tick(); timer = setInterval(tick, 1000);
+    }
+  }
+  const flipText = x => !has(x) ? null : x === 0 ? '0%' : x < 0.01 ? 'Under 1%' : pct(x), fp = flipText(O.flip), past = O.past || {flipped: [], n: 0}, AC = O.at_call;
+  const paras = [];
+  if (made) {
+    if (Ec.status === 'final' && F.call) paras.push('The whole year’s figures are in, and they ' + (F.call === made.call ? 'bear the official call out.' : 'turn the official call over: the call on the whole year’s figures is the ' + PN[F.call] + '.'));
+    else paras.push('The official call is locked, but the whole year’s figures are not all in until ' + month(Ec.final_by) + '. This is the chance they end up on the other side of it, from the figures as they stand.');
+  } else {
+    paras.push('The official call is made a week before the vote, but the two rules compare all of ' + Y + ' with all of ' + (Y - 1) + '. October to December still have to come in after Election Day, and they can push a rule over its line, turning the call over once the votes are counted.');
+    if (past.flipped.includes(2024)) paras.push('That happened in 2024. Growth through September was 2.1%, against 1.9% the year before, so both rules favored Harris and the call on the figures out by Election Day named her; the whole year’s figures turned growth the other way, and the call to Trump, who won.');
+    if (fp && AC) paras.push(fp + ' is the chance that happens this time. It starts from today’s estimate, lets the months until ' + shortDay(callAt) + ' settle most of its uncertainty, and adds the miss still left at the call: since ' + ((Ec.misses || {}).from || 1981) +
+      ', estimates made three months before the end of the year have missed the change in the misery index by ' + AC.misery.toFixed(1) + ' points and the change in growth by ' + AC.growth.toFixed(1) + ' in a typical year.');
+    if (O.flip_needs_pm) paras.push('It counts only if the Primary Model picks the ' + inP + '’ nominee. If it picks the ' + outP + '’, the call goes to the ' + outP + ' whatever the economy does, and nothing can flip it.');
+    else if (F.pm === false) paras.push('The Primary Model picks the ' + outP + '’ nominee, so the call goes to them whatever the economy does: nothing can flip it.');
+    if (past.n) paras.push('In the record: ' + (past.flipped.length === 1 ? 'once' : word(past.flipped.length) + ' times') + ' in ' + word(past.n) + ' elections (' + yrs(past.flipped) + ').');
+  }
+  const settled = made && Ec.status === 'final' && F.call;
+  $('flip').innerHTML = '<div class="num">' + (settled ? (F.call === made.call ? 'Held' : 'Flipped') : fp || 'Not yet') + '<small>' + (settled ? 'the official call against the whole year’s figures' : made ? 'chance the whole year turns the official call over' : 'chance of a flip after the call') + '</small></div><div>' + paras.map(t => '<p>' + t + '</p>').join('') + '</div>';
+  $('fc-reads').innerHTML = [
+    ['pm-c', 'P', 'The Primary Model', has(F.pm) ? 'Norpoth’s pick: the ' + PN[side(F.pm)] + '’ nominee.' : 'Norpoth’s pick, due after the early ' + Y + ' primaries.'],
+    ['mi-c', 'M', 'The misery index', 'Prices and jobs through September ' + Y + ', and the forecasters’ survey for the last three months of the year.'],
+    ['gr-c', 'G', 'Growth', 'Output through the third quarter of ' + Y + ', first published in late October, and the survey for the fourth.']]
+    .map(r => '<li><span class="bul ' + r[0] + '" aria-hidden="true">' + r[1] + '</span><span><b>' + r[2] + '.</b> ' + r[3] + '</span></li>').join('');
+  $('fc-reads').insertAdjacentHTML('afterend', '<p class="notes">These are the figures the record’s Election Day row reads: on them the call named the winner in ' + FR.pre_call + ' of ' + FR.n + ' elections.</p>');
+  const stops = (made ? [] : [{cls: F.call ? F.call.toLowerCase() : '', when: 'Now', what: called ? 'The call so far: the ' + called + '.' : 'No call yet.'}]).concat([
+    {cls: has(F.pm) ? 'done' : '', when: 'Early ' + Y, what: 'Norpoth’s Primary Model pick, after the early primaries.' + (has(F.pm) ? ' In: the ' + PN[side(F.pm)] + '’ nominee.' : '')},
+    {cls: 'big' + (made ? ' done' : ''), when: callAt ? shortDay(callAt) + ', noon ET' : '', what: made ? 'The official call was made: the ' + PN[made.call] + '.' : 'The official call is made and locked.'},
+    {cls: '', when: eday ? shortDay(eday) : '', what: 'Election Day.'},
+    {cls: Ec.status === 'final' ? 'done' : '', when: month(Ec.final_by), what: 'The whole year’s figures are in: the official call holds or flips.'}]);
+  $('road').innerHTML = stops.map(t => '<li><span class="dot ' + t.cls + '" aria-hidden="true"></span><b>' + esc(t.when) + '</b><span>' + esc(t.what) + '</span></li>').join('');
 
   // ---------------------------------------------------------------- the economy
   $('ec-lede').innerHTML = 'Two rules from William Bosshardt’s lesson Economic Misery and Presidential Elections. The ' + inP + ' need both: the misery index, inflation plus unemployment, must not rise in ' + Y + ', and real GDP per person must grow faster than in ' + (Y - 1) + '.';
@@ -508,28 +634,24 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 9, 2026","
   $('rec-hind').innerHTML = '<p><b>How much of this is hindsight? Most of it.</b></p><p>The two rules come from a lesson that checks them on the elections from ' + F.lesson.from + ' to ' + F.lesson.to + ', the Primary Model’s picks before ' + FR.published.first +
     ' are its fit to the elections it was built on, and the way the two are put together was chosen in 2026, after all of these elections. The rules also use each year’s full figures, complete only after the vote and revised for years. On the figures published by each Election Day the record is ' + FR.pre_call + ' of ' + FR.n +
     (preMiss.includes(2024) ? ': in 2024 growth over the first three quarters was 2.1%, against 1.9% a year before, so both rules favored Harris' : '') + '. Expect more misses from here. The first election the call has not seen is ' + Y + '.</p>';
-  $('t-calls').innerHTML = '<thead><tr><th scope="col">Year</th><th scope="col">Primary Model</th><th scope="col">Both rules</th><th scope="col">The call</th><th scope="col">Winner</th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td>' + r.year + '</td><td>' + cand(r, r.pm) + '</td><td>' + cand(r, r.rules) + '</td><td' + (r.right ? '' : ' class="miss"') + '>' + cand(r, r.call) + (r.right ? '' : '<small>missed</small>') + '</td><td>' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td></tr>').join('') + '</tbody>';
-  $('n-calls').innerHTML = '<p>Each column names the candidate that piece favored, with the party’s letter. <sup>1</sup> Won the Electoral College and lost the national vote.</p>';
-  const L = DATA.lich, PMR = DATA.pm, of = x => x.right + ' of ' + x.n;
-  if (L && PMR) {
-    $('t-others').innerHTML = '<thead><tr><th scope="col"></th><th scope="col" class="n">Lichtman</th><th scope="col" class="n">Primary Model</th><th scope="col" class="n">Both rules</th><th scope="col" class="n">The call</th></tr></thead><tbody>' + [
-      ['Named the winner, ' + FR.first + '–' + String(FR.last).slice(2), of(L.office), of(PMR), FR.rules + ' of ' + FR.n, FR.call + ' of ' + FR.n],
-      ['Forecasts made in advance', of(L.office_since_1984) + '<small>since 1984</small>', of(PMR.in_advance) + '<small>since 1996</small>', 'none<small>read after the fact</small>', 'none yet<small>' + Y + ' is the first</small>']]
-      .map(r => '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(v => '<td class="n">' + v + '</td>').join('') + '</tr>').join('') + '</tbody>';
-    $('n-others').innerHTML = '<p>Lichtman’s ratings as listed on Wikipedia, read with his rule (six or more false keys and the party in office loses); scored on the Electoral College they miss ' + yrs(L.office.misses) +
-      '. The Primary Model as its own site scores it: in hindsight every election from 1952 to 1992 but 1960, and its forecasts since 1996 missed ' + yrs(PMR.misses.filter(y => y >= 1996)) + '. Sources: Wikipedia; primarymodel.com.</p>';
-  } else $('box-others').remove();
+  const hit = '<svg class="ok" width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Right"><circle cx="11" cy="11" r="11" fill="var(--ink)"/><path d="M6.2 11.4l3.3 3.3 6.4-7" fill="none" stroke="var(--ground)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('t-calls').innerHTML = '<thead><tr class="grp"><th scope="col" rowspan="2" class="yr">Year</th><th scope="colgroup" colspan="3" class="hl"><span class="lg">The call and the winner</span><span class="sm">Call and winner</span></th><th scope="colgroup" colspan="2" class="lo"><span class="lg">The pieces</span><span class="sm">Pieces</span></th></tr>' +
+    '<tr><th scope="col" class="hl"><span class="lg">The call</span><span class="sm">Call</span></th><th scope="col" class="hl">Winner</th><th scope="col" class="hl"><span class="sr">Right?</span></th><th scope="col" class="lo"><span class="lg">Primary Model</span><span class="sm">Model</span></th><th scope="col" class="lo"><span class="lg">Both rules</span><span class="sm">Rules</span></th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + r.year + '</td><td class="hl first">' + cand(r, r.call) + '</td><td class="hl">' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td><td class="hl last">' + (r.right ? hit : '<span class="missed">Missed</span>') +
+      '</td><td class="lo">' + cand(r, r.pm) + '</td><td class="lo">' + cand(r, r.rules) + '</td></tr>').join('') + '</tbody>';
+  $('n-calls').innerHTML = '<p>The call and the winner side by side: the same letter and color is a hit, marked with a check; a dashed ring is a miss. The pieces show the side the Primary Model and the two rules each favored. <sup>1</sup> Won the Electoral College and lost the national vote.</p>';
 
   // ---------------------------------------------------------------- method: what to keep in mind
   $('caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.call + ' of ' + FR.n + ' is a fit to the past, and it is ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. Its one miss, ' + yrs(FR.missed.call) +
     ', is an election Lichtman’s keys and the Primary Model both called right. ' + cap(word(FR.n)) + ' elections is a small record. The rules compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters’ survey.';
 
   // ---------------------------------------------------------------- tabs
-  const TABS = ['call', 'economy', 'primaries', 'record', 'method'];
+  const TABS = ['call', 'forecast', 'economy', 'primaries', 'record', 'method'];
   function show(id, focus) {
     TABS.forEach(t => { const on = t === id, b = $('tab-' + t); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; $('p-' + t).hidden = !on; });
     if (focus) $('tab-' + id).focus();
+    const bar = $('tabs'), b = $('tab-' + id);                       // on a narrow screen, keep the open tab in view
+    if (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = Math.max(0, b.offsetLeft - 16);
     const want = id === 'call' ? '' : '#' + id;
     if (location.hash !== want) history.replaceState(null, '', want || location.pathname + location.search);
     if (id === 'call') drawRoute();

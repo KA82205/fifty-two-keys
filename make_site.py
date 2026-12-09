@@ -22,13 +22,14 @@ def history(index):
     out, last = [], None
     for h in index:
         if not h.get('call') and not h.get('call_status'): continue
-        key = (h.get('call'), h.get('call_status'), h.get('pm'), None if h.get('both') is None else round(100 * h['both']))
+        key = (h.get('call'), h.get('call_status'), h.get('pm'), None if h.get('both') is None else round(100 * h['both']), h.get('official'))
         if key == last: continue
         last = key
         said = h.get('call_changes')
         if said is None:                                  # a run archived before the call's own sentences were kept apart
             said = [c.replace('; the keys say how sure to be of it.', '.') for c in h.get('changes') or [] if c.startswith(PREFIXES)]
-        out.append({'made': h['made'], 'file': h['file'], 'call': h.get('call'), 'call_status': h.get('call_status'), 'pm': h.get('pm'), 'both': h.get('both'), 'call_changes': said})
+        out.append({'made': h['made'], 'file': h['file'], 'call': h.get('call'), 'call_status': h.get('call_status'), 'pm': h.get('pm'), 'both': h.get('both'),
+                    'official': h.get('official'), 'call_changes': said})
     return out
 
 
@@ -51,9 +52,11 @@ def main(root=HERE, docs=None, built=None):
     assert r24['pre']['growth'] == [1.9, 2.1] and r24['pre']['calls']['growth'] and not r24['calls']['growth'], 'the page says 2024 growth read 2.1% against 1.9% on the figures out by Election Day'
     assert fc['lesson']['from'] == 1960 and fc['lesson']['to'] == 2016 and fc['lesson']['n'] == 15
     assert fc['since'] == SINCE
+    o = fc.get('official') or {}
+    assert o.get('at') == '2028-11-01T16:00:00Z' and o.get('election_day') == '2028-11-07', 'the page says the official call is made at noon Eastern on November 1, 2028, a week before Election Day'
+    assert 2024 in o.get('past', {}).get('flipped', []), 'the page gives 2024 as the year the call on Election Day figures was turned over'
 
-    payload = {'fc': fc, 'history': history(index), 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),     # the page's "updated" time
-               'lich': {'office': res['lichtman']['office'], 'office_since_1984': res['lichtman']['office_since_1984']}, 'pm': res['primary_model']}
+    payload = {'fc': fc, 'history': history(index), 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}     # the page's "updated" time
     b64 = lambda name: base64.b64encode(open(os.path.join(root, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(root, 'site.html')).read()
     for token, text in (('{{TITLE}}', SITE_NAME), ('{{FONT_SANS}}', b64('overpass-latin-wght-normal.woff2'))):     # Overpass, the open highway-signage face

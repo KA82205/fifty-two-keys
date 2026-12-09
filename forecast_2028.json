@@ -499,5 +499,25 @@
    "loss_rule": false,
    "loss_rule_chance": 0.804
   }
- ]
+ ],
+ "official": {
+  "at": "2028-11-01T16:00:00Z",
+  "election_day": "2028-11-07",
+  "horizon": 3,
+  "made": null,
+  "flip": 0.041,
+  "flip_needs_pm": true,
+  "at_call": {
+   "misery": 0.19,
+   "growth": 0.29,
+   "n": 90,
+   "years": 45
+  },
+  "past": {
+   "n": 19,
+   "flipped": [
+    2024
+   ]
+  }
+ }
 }
