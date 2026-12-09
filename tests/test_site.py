@@ -19,7 +19,7 @@ def test_the_page_is_written_and_has_no_keys():
     data = json.loads(re.search(r'const DATA = (\{.*?\});\n', html, re.S).group(1))
     assert set(data) == {'fc', 'history', 'lich', 'pm', 'built'} and data['fc']['call'] in ('D', 'R', None)
     assert re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', data['built']), 'the time the page was written, in UTC'
-    assert all(f'id="{i}"' in html for i in ('seal', 't-tests', 't-figures', 't-picks', 't-pieces', 't-calls', 't-revisions')), 'the seal and the tables are on the page'
+    assert all(f'id="{i}"' in html for i in ('mark', 'route', 'tabs', 'p-call', 'p-economy', 'p-primaries', 'p-record', 'p-method', 't-picks', 't-grid', 't-calls', 't-revisions')), 'the mark, the route map, the tabs and the tables are on the page'
     body = html[html.index('<body>'):html.index('<script>')]
     for gone in ('How sure', 'run ahead', 'Scenario lab', 'hanging', 'Every key, every election', 'The keys for 2028', 'keys agree'):
         assert gone not in body, gone

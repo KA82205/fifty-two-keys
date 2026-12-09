@@ -610,7 +610,7 @@ python make_page.py    # the keys' feed, docs/keys.json, and the archive's publi
 python make_site.py    # the site: docs/index.html, from site.html and forecast_2028.json
 ```
 
-The logo is `docs/logo.svg` (`logo.png`, `logo-lockup.png`, `favicon.svg`, `apple-touch-icon.png` and `og.png` are made from it): a ring of three arcs, one for each test, the primaries, the misery index and growth. On the page the ring shows where each test stands: solid when it favors the party in power, open when it is against, dashed while it is not in.
+The logo is `docs/logo.svg` (`logo.png`, `logo-lockup.png`, `favicon.svg`, `apple-touch-icon.png` and `og.png` are made from it): three lines, one for each test (the primaries in violet, the misery index in amber, growth in green), running into one station, the call. On the page the same route map is drawn large, with each test's stop in the color of the party it favors (blue for the Democrats, red for the Republicans, a dashed stop while it is not in) and the call's station in the favored party's color.
 
 `keys_table.csv` has one column for each key, then two columns that are not keys: two primary keys as they
 would be under a change that was tried and left out, which `test.py` uses to report it.
@@ -670,7 +670,7 @@ requests and can be put on any static host as it is.
   tables for 2020 and 2024.
 - `data/state_results_2024.json`: certified 2024 results by state.
 - Midterm results for 2026: Associated Press counts as reported on November 18, 2026.
-- `fonts/`: Libre Franklin and Tinos, both under the SIL Open Font License 1.1 (licenses alongside), from
-  the Fontsource packages. They are embedded in the page.
+- `fonts/`: Overpass, under the SIL Open Font License 1.1 (license alongside), from the Fontsource package.
+  It is embedded in the page.
 - State weighting: Enns, Colner, Kumar and Lagodny, "Understanding Biden's Exit and the 2024 Election: The
   State Presidential Approval/State Economy Model", PS: Political Science & Politics (2024).

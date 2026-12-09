@@ -11,263 +11,315 @@
 <meta property="og:description" content="Who wins the White House in 2028, called from the primaries and the economy.">
 <meta property="og:image" content="https://ka82205.github.io/fifty-two-keys/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#15191d">
+<meta name="theme-color" content="#14181f">
 <style>
-@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT_TEXT}}) format("woff2")}
-@font-face{font-family:"Tinos";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{FONT_SERIF}}) format("woff2")}
-@font-face{font-family:"Tinos";font-style:italic;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{FONT_SERIF_I}}) format("woff2")}
-@font-face{font-family:"Tinos";font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{FONT_SERIF_B}}) format("woff2")}
+@font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT_SANS}}) format("woff2")}
 :root{
-  --paper:#ffffff; --ink:#15191d; --ink-2:#343c44; --muted:#59626b; --rule:#15191d; --hair:#d3d9de; --tint:#f1f3f5;
-  --teal:#0a5a64; --teal-2:#0d7480; --select:#cde5e8; --strip:#15191d; --strip-ink:#ffffff;
-  --sans:"Libre Franklin","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;
-  --serif:"Tinos","Times New Roman",Times,serif;
-  --col:68ch; --wide:1000px;
+  --ground:#ffffff; --ink:#14181f; --ink-2:#3a414b; --muted:#5d6670; --hair:#dfe3e8; --soft:#f4f6f8; --rail:#14181f;
+  --dem:#1f5fd6; --rep:#d7372b; --pm:#9c27b0; --mi:#e89a00; --gr:#0b8263;
+  --on-dem:#ffffff; --on-rep:#ffffff; --on-pm:#ffffff; --on-mi:#14181f; --on-gr:#ffffff;
+  --dem-t:#e8effc; --rep-t:#fbe9e7;
+  --focus:#14181f; --select:#ffe19a;
+  --sans:"Overpass","Segoe UI",system-ui,-apple-system,sans-serif;
+  --col:68ch; --wide:1040px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --paper:#121518; --ink:#e7eaed; --ink-2:#c7cdd2; --muted:#9aa3ab; --rule:#e7eaed; --hair:#2e353b; --tint:#1a1f23;
-  --teal:#72c3cd; --teal-2:#97d6de; --select:#1f4b51; --strip:#07090a; --strip-ink:#e7eaed; color-scheme:dark}}
+  --ground:#111418; --ink:#e9ecef; --ink-2:#c5cbd2; --muted:#9aa3ac; --hair:#2a3138; --soft:#181c21; --rail:#e9ecef;
+  --dem:#3569d4; --rep:#c93c33; --pm:#a63bbd; --mi:#d08c00; --gr:#139073;
+  --on-dem:#ffffff; --on-rep:#ffffff; --on-pm:#ffffff; --on-mi:#111418; --on-gr:#111418;
+  --dem-t:#18233a; --rep-t:#2f1918;
+  --focus:#e9ecef; --select:#5c4a12; color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.56 var(--serif);font-kerning:normal;text-rendering:optimizeLegibility}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--sans);font-variant-numeric:lining-nums;text-rendering:optimizeLegibility}
 ::selection{background:var(--select);color:var(--ink)}
-a{color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--teal-2);text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:1px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2.5px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
 .wrap{max-width:var(--wide);margin:0 auto;padding:0 28px}
-b,strong{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
 
-/* the release strip, kept at the top of the window */
-.strip{position:sticky;top:0;z-index:5;background:var(--strip);color:var(--strip-ink);font:500 12.5px/1 var(--sans);letter-spacing:.03em;border-bottom:1px solid var(--strip)}
-@media (prefers-color-scheme:dark){.strip{border-bottom-color:var(--hair)}}
-.strip .wrap{display:flex;align-items:center;gap:20px;min-height:40px;padding-top:9px;padding-bottom:9px}
-.strip b{font-weight:800;text-transform:uppercase;letter-spacing:.13em;white-space:nowrap}
-.strip .when{opacity:.78;white-space:nowrap}
-.strip .short{display:none}
-.strip nav{display:flex;gap:20px;margin-left:auto;white-space:nowrap}
-.strip a{color:var(--strip-ink);text-decoration:none;opacity:.86;font-weight:600}
-.strip a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.strip a:focus-visible{outline-color:var(--strip-ink)}
-.strip .toc{display:none}
+/* masthead: the live mark and the name */
+.mast{display:flex;align-items:center;gap:14px;padding:18px 0 12px}
+.mast svg{width:46px;height:46px;flex:none}
+.name{font:800 22px/1.1 var(--sans);letter-spacing:-.01em;margin:0}
+.sub{font:500 13.5px/1.4 var(--sans);color:var(--muted);margin:3px 0 0}
+.sub .short{display:none}
+.when{margin-left:auto;font:600 13.5px/1.35 var(--sans);color:var(--muted);text-align:right}
 
-/* the head: the seal where an agency's seal sits, the agency line, the key */
-main{scroll-margin-top:40px}
-.head{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 22px;align-items:center;padding:26px 0 20px;border-bottom:2px solid var(--teal)}
-.seal{width:100px;height:100px;display:block;overflow:visible}
-.seal .arc{fill:none;stroke-linecap:butt}
-.seal .ring{stroke:var(--ink)}
-.seal .hole{stroke:var(--paper)}
-.seal .dash{stroke:var(--ink);stroke-dasharray:3.4 3.1}
-.seal text{font-family:var(--sans);fill:var(--ink)}
-.agency{font:800 15px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0}
-.agency-line{font:400 15px/1.45 var(--sans);color:var(--ink-2);margin:6px 0 0;max-width:56ch}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font:500 13px/1.35 var(--sans);color:var(--muted)}
+/* the tab rail, drawn as a line with stations */
+.railbar{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--hair)}
+.rail{position:relative;display:flex;justify-content:space-between;padding:10px 0 9px}
+.rail::before{content:"";position:absolute;left:30px;right:30px;top:17px;height:4px;border-radius:999px;background:var(--rail)}
+.rail button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0 2px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;font:600 15px/1.2 var(--sans);color:var(--muted);position:relative;min-width:60px;border-radius:8px}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-selected="true"]{color:var(--ink);font-weight:800}
+.stn{display:flex;align-items:center;justify-content:center;gap:3px;height:18px;min-width:18px;padding:0 3px;border-radius:999px;background:var(--ground);border:4px solid var(--c,var(--rail));transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.stn i{display:block;width:7px;height:7px;border-radius:50%;background:var(--d)}
+.rail button:hover .stn{transform:scale(1.12)}
+.rail button[aria-selected="true"] .stn{background:var(--c,var(--rail));transform:scale(1.28)}
+.rail button[aria-selected="true"] .stn i{box-shadow:0 0 0 1.5px var(--ground)}
+
+/* panels */
+.panel{padding:26px 0 0}
+.panel[hidden]{display:none}
+h1{font-family:var(--sans);font-weight:800;font-size:clamp(1.85rem,4.3vw,2.75rem);line-height:1.08;letter-spacing:-.018em;margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;text-wrap:balance}
+h1 .status{margin-left:10px;vertical-align:.35em}
+h2{font-family:var(--sans);font-weight:800;font-size:clamp(1.5rem,3vw,1.85rem);line-height:1.15;letter-spacing:-.012em;margin:0;display:flex;align-items:center;gap:10px}
+h3,h2.sub-h{font-family:var(--sans);font-weight:800;font-size:19px;line-height:1.25;letter-spacing:0;margin:0}
+.panel p{max-width:var(--col);margin:12px 0 0}
+.lede{font-size:19px;line-height:1.5}
+.block{margin:34px 0 0}
+.block > h3,.block > h2{margin-bottom:10px}
+.status{display:inline-flex;white-space:nowrap;align-items:center;font:800 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px 7px;border-radius:999px;border:2px dashed var(--muted);color:var(--ink-2)}
+.disc{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font:800 22px/1 var(--sans);box-shadow:0 0 0 4px var(--ground),0 0 0 7px var(--ink)}
+.disc.d{background:var(--dem);color:var(--on-dem)}.disc.r{background:var(--rep);color:var(--on-rep)}
+.disc.none{background:var(--ground);color:var(--muted);border:3px dashed var(--muted);box-shadow:none}
+
+/* line bullets and party marks */
+.bul{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--on);font:800 15px/1 var(--sans)}
+.pm-c{--c:var(--pm);--on:var(--on-pm)}.mi-c{--c:var(--mi);--on:var(--on-mi)}.gr-c{--c:var(--gr);--on:var(--on-gr)}
+.ink-c{--c:var(--ink);--on:var(--ground)}
+.pb{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;font:800 11px/1 var(--sans);margin-right:7px;vertical-align:-4px}
+.pb.d{background:var(--dem);color:var(--on-dem)}.pb.r{background:var(--rep);color:var(--on-rep)}
+.pc{display:inline-flex;align-items:center;padding:4px 12px 4px 4px;border-radius:999px;font:700 15px/1.2 var(--sans);white-space:nowrap}
+.pc .pb{margin-right:7px}.pc.d{background:var(--dem-t)}.pc.r{background:var(--rep-t)}
+.pc.open{background:transparent;border:2px dashed var(--muted);padding:3px 11px;color:var(--ink-2)}
+
+/* the route map */
+#route{margin:22px 0 0;min-height:300px}
+#route svg{display:block;overflow:visible}
+#route text{font-family:var(--sans);fill:var(--ink)}
+#route .mute{fill:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 13.5px/1.45 var(--sans);color:var(--muted);max-width:none}
 .key span{display:inline-flex;align-items:center;gap:7px}
-.mark{width:22px;height:10px;flex:none;display:inline-block;vertical-align:-1px;color:var(--ink)}
+.key svg{flex:none}
 
-h1{font-family:var(--sans);font-weight:800;font-size:clamp(2rem,4.4vw,3rem);line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;margin:26px 0 0;text-wrap:balance}
-.deck{font:700 clamp(1.3rem,2.6vw,1.65rem)/1.25 var(--sans);margin:10px 0 0;letter-spacing:-.005em}
-.lede{max-width:var(--col);margin:14px 0 0;font-size:19px;line-height:1.5}
+/* cards, set like timetables */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.card{border:2px solid var(--c);border-radius:16px;overflow:hidden;background:var(--ground)}
+.card > header{background:var(--c);color:var(--on);display:flex;gap:12px;align-items:center;padding:12px 16px}
+.card > header .bul{background:var(--ground);color:var(--ink)}
+.card > header h3{color:var(--on)}
+.card > header p{margin:1px 0 0;font:600 13.5px/1.3 var(--sans);color:var(--on);opacity:.92}
+.card .body{padding:6px 16px 16px}
+.stand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0}
+.stand small{font:600 13.5px/1.3 var(--sans);color:var(--muted)}
+.both{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--hair)}
+.both b{font-weight:800}
+.both > :nth-child(2){flex:1 1 280px;min-width:0}
+.mini{width:22px;height:22px;font-size:11px}
+.pair{display:inline-flex;gap:4px}
+.pair i{display:block;width:14px;height:14px;border-radius:50%}
 
-/* tables: lettered, ruled heads, tabular figures, notes and a source line */
-.tbl{margin:28px 0 0}
-.tests thead th:nth-child(1){width:22%}.tests thead th:nth-child(2){width:24%}.tests thead th:nth-child(3),.tests thead th:nth-child(4){width:8%}
-.cap{font:700 15px/1.35 var(--sans);margin:0 0 8px;max-width:var(--col)}
-.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
-table{border-collapse:collapse;width:100%;font:400 15px/1.4 var(--sans);font-variant-numeric:tabular-nums lining-nums}
-thead th{font:800 11.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);text-align:left;vertical-align:bottom;padding:9px 14px 8px 0;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}
-tbody td,tbody th{padding:10px 14px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top;text-align:left;font-weight:400}
-tbody th{font-weight:600}
-.n{text-align:right!important;white-space:nowrap}
-tbody tr:last-child td,tbody tr:last-child th{border-bottom:1px solid var(--rule)}
-tr.total td,tr.total th{background:var(--tint)}
-tr.call td,tr.call th{font-weight:800;border-top:2px solid var(--rule)}
-td small,th small{display:block;font:400 13px/1.35 var(--sans);color:var(--muted);margin-top:2px}
-td.yrs{color:var(--ink-2)}
+table{border-collapse:separate;border-spacing:0;width:100%;font:400 15px/1.4 var(--sans);font-variant-numeric:tabular-nums lining-nums}
+.tt thead th{background:var(--c,var(--ink));color:var(--on,var(--ground));font:800 11px/1.25 var(--sans);letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:10px 12px;white-space:nowrap}
+.tt thead th:first-child{border-top-left-radius:12px}.tt thead th:last-child{border-top-right-radius:12px}
+.tt tbody td,.tt tbody th{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle;font-weight:400}
+.tt tbody th{font-weight:700}
+.tt tbody tr:nth-child(even) > *{background:color-mix(in srgb,var(--c,var(--ink)) 6%,var(--ground))}
+.tt .n{text-align:right;white-space:nowrap}
+.tt tr.sum > *{font-weight:800;border-top:2px solid var(--c,var(--ink))}
+.tt small{display:block;font:500 13.5px/1.35 var(--sans);color:var(--muted);margin-top:2px}
+.tt .miss{font-weight:800}
+.tt.ink-c thead th{background:var(--soft);color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.cand{display:inline-flex;align-items:center;white-space:nowrap}.cand .pb{margin-right:7px}
+.plain thead th{background:transparent;color:var(--muted);border-bottom:2px solid var(--c,var(--ink));padding:8px 10px 6px 0;font-size:11px}
+.plain tbody td,.plain tbody th{padding:9px 10px 9px 0}
+.plain tbody tr:nth-child(even) > *{background:transparent}
 .nw{white-space:nowrap}
-td.miss{font-weight:700}
-.st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-sup{font-size:.7em;line-height:0;vertical-align:.45em}
-.notes{margin:10px 0 0;padding:0;list-style:none;font:400 13.5px/1.5 var(--sans);color:var(--muted);max-width:86ch}
-.notes li{margin:3px 0}
-.source{font:italic 400 14.5px/1.5 var(--serif);color:var(--muted);margin:6px 0 0;max-width:86ch}
+.cap{font:800 19px/1.25 var(--sans);margin:0 0 10px}
+.notes{font:500 13.5px/1.5 var(--sans);color:var(--muted);margin:10px 0 0;max-width:86ch}
+.notes p{margin:4px 0 0;max-width:none}
 
-.highlights{margin:32px 0 0;padding:14px 0 0;border-top:1px solid var(--hair);max-width:var(--col)}
-.highlights h2{border:0;padding:0;margin:0;font-size:15px;letter-spacing:.1em}
-.highlights ul{margin:8px 0 0;padding-left:1.15em}
-.highlights li{margin:6px 0}
-.contents{display:flex;flex-wrap:wrap;gap:6px 20px;margin:24px 0 0;padding:14px 0 0;scroll-margin-top:52px;border-top:1px solid var(--hair);font:600 14.5px/1.4 var(--sans)}
-.contents span{color:var(--muted);font-weight:500}
+/* the record, piece by piece */
+.dots th,.dots td{padding:7px 0;border-bottom:1px solid var(--hair);text-align:center}
+.dots thead th{font:700 11px/1 var(--sans);color:var(--muted);padding:0 0 8px;border-bottom:2px solid var(--ink)}
+.dots tbody th{text-align:left;font:700 15px/1.3 var(--sans);padding-right:14px;white-space:nowrap}
+.dots tbody th .bul{width:22px;height:22px;font-size:11px;margin-right:8px;vertical-align:-5px}
+.dots td.count{font:800 15px/1 var(--sans);text-align:right;padding-left:14px;white-space:nowrap}
+.dot{display:block;width:14px;height:14px;border-radius:50%;margin:auto;background:var(--c)}
+.dot.x{background:transparent;border:2.5px solid var(--muted)}
+.dots tr.call-row th,.dots tr.call-row td{background:var(--soft)}
 
-/* sections, headed as a release heads them */
-section{padding:56px 0 0;scroll-margin-top:44px}
-h2{font:800 22px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.015em;margin:0;padding-top:12px;border-top:3px solid var(--rule)}
-section > p{max-width:var(--col);margin:16px 0 0}
-section > p + p{margin-top:12px}
-.lead-in{font-size:19px}
-dl.tech{margin:6px 0 0;max-width:var(--col)}
-dl.tech dt{font:700 15.5px/1.3 var(--sans);margin:20px 0 4px}
-dl.tech dd{margin:0}
-footer{margin:72px 0 0;border-top:3px solid var(--rule);padding:18px 0 48px;font:400 14.5px/1.55 var(--sans);color:var(--ink-2)}
-.fhead{display:flex;align-items:center;gap:12px;font:800 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.fhead svg{width:34px;height:34px;flex:none}
-footer p{max-width:86ch;margin:10px 0 0}
+.note{margin:22px 0 0;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--hair);max-width:76ch}
+.note p{margin:6px 0 0}.note p:first-child{margin-top:0}
+.teaser{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:30px 0 0;padding:16px 18px;border-radius:16px;border:2px solid var(--ink)}
+.teaser b{font:800 22px/1.25 var(--sans)}
 
-/* the one moment: the seal's arcs are drawn as the page opens */
+details.more{border:1px solid var(--hair);border-radius:16px;margin:12px 0 0;background:var(--ground)}
+details.more > div p{max-width:var(--col)}
+details.more summary{cursor:pointer;list-style:none;padding:13px 16px;font:700 17px/1.3 var(--sans);display:flex;align-items:center;gap:12px;border-radius:16px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+details.more[open] summary::before{transform:rotate(45deg)}
+details.more summary:hover{background:var(--soft)}
+details.more > div{padding:0 16px 14px}
+details.more > div p{margin:8px 0 0}
+
+dl.method{margin:18px 0 0;max-width:var(--col)}
+dl.method dt{font:800 17px/1.3 var(--sans);margin:22px 0 4px;display:flex;align-items:center;gap:10px}
+dl.method dd{margin:0}
+footer{margin:60px 0 0;padding:18px 0 40px;border-top:1px solid var(--hair);font:400 13.5px/1.55 var(--sans);color:var(--muted)}
+footer p{margin:6px 0 0;max-width:90ch}
+footer a{color:var(--muted)}
+
+/* the one moment: the route's lines draw in as the page opens */
 @media (prefers-reduced-motion:no-preference){
-  .seal .draw{animation:draw 1.1s cubic-bezier(.16,1,.3,1) both}
-  .seal .d2{animation-delay:.12s}.seal .d3{animation-delay:.24s}
+  #route.go .ln{animation:draw 1.15s cubic-bezier(.16,1,.3,1) both}
+  #route.go .ln.l1{animation-delay:.1s}#route.go .ln.l2{animation-delay:.2s}
   @keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
 }
 
-/* phones: the same order; Table A's rows become blocks */
 @media (max-width:760px){
-  .strip nav .sec{display:none}
-  .strip nav .toc{display:inline}
+  .cards{grid-template-columns:1fr}
+  .when{display:none}
+  .sub .short{display:inline}
 }
 @media (max-width:640px){
-  body{font-size:17px}
+  body{font-size:16px}
   .wrap{padding:0 16px}
-  .strip .long{display:none}.strip .short{display:inline}
-  .head{grid-template-columns:72px minmax(0,1fr);gap:0 14px;padding:22px 0 16px;align-items:start}
-  .seal{width:72px;height:72px}
-  .agency{font-size:13px}
-  .agency-line{font-size:14px}
-  .key{font-size:12.5px;gap:4px 12px}
-  .key .clock{flex-basis:100%}
-  h1{margin-top:24px}
-  .lede,.lead-in{font-size:17.5px}
-  table{font-size:14px}
-  .tests{font-size:13.5px}
-  .tests th:nth-child(2),.tests td:nth-child(2){display:none}
-  .tests thead th:nth-child(1){width:33%}.tests thead th:nth-child(3),.tests thead th:nth-child(4){width:13%}
-  .tests thead th,.tests tbody td,.tests tbody th{padding-right:8px}
-  .tests .st{gap:6px;display:flex;align-items:baseline}.tests .mark{width:16px;flex:none}
-  section{padding-top:44px}
-  h2{font-size:19px}
+  .mast{padding:14px 0 10px;gap:12px}
+  .mast svg{width:40px;height:40px}
+  .name{font-size:19px}
+  .sub{font-size:12.5px}
+  .rail{padding:9px 0 8px}
+  .rail::before{left:26px;right:26px;top:16px}
+  .rail button{font-size:12.5px;min-width:0;gap:6px}
+  .panel{padding-top:20px}
+  .lede{font-size:17px}
+  .disc{width:36px;height:36px;font-size:17px;box-shadow:0 0 0 3px var(--ground),0 0 0 5.5px var(--ink)}
+  table{font-size:13.5px}
+  .tt thead th{padding:9px 9px;font-size:11px;white-space:normal;vertical-align:bottom}
+  .tt tbody td,.tt tbody th{padding:9px 9px}
+  .dots thead{display:none}
+  .tt thead th.n,.tt td.n small{white-space:normal}
+  .calls td,.calls th{padding-left:7px;padding-right:7px}
+  #t-others th,#t-others td{padding-right:6px}
+  .dots tbody th{white-space:normal;font-size:13.5px;min-width:112px}
+  .dots tbody th .bul{display:none}
+  .dot{width:10px;height:10px}.dot.x{border-width:2px}
+  .calls td:not(:last-child) .nm{display:none}.calls .cand .pb{margin-right:0}.calls td:last-child .cand .pb{margin-right:7px}
+  #t-revisions th:nth-child(3),#t-revisions td:nth-child(3),#t-revisions th:nth-child(4),#t-revisions td:nth-child(4),#t-log th:nth-child(4),#t-log td:nth-child(4){display:none}
+  .dots tbody th{min-width:104px}
+  h1{gap:12px}
+  h1 .status{margin:6px 0 0;display:flex;width:max-content}
+  .dots td.count{font-size:12.5px;padding-left:8px}
 }
-@media print{.strip{position:static}.strip nav{display:none}a{color:inherit}}
+@media print{.railbar{position:static}.panel[hidden]{display:block}}
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><b>News release</b><span class="when long" id="when"></span><span class="when short" id="when-short"></span>
-  <nav aria-label="Sections"><a class="toc" href="#contents">Contents</a><a class="sec" href="#top">The call</a><a class="sec" href="#economy">Economy</a><a class="sec" href="#primaries">Primaries</a><a class="sec" href="#record">Record</a><a class="sec" href="#revisions">Revisions</a><a class="sec" href="#technical">Technical note</a></nav></div></div>
-
-<main class="wrap" id="top">
-  <header class="head">
-    <svg class="seal" id="seal" viewBox="0 0 120 120" role="img" aria-labelledby="seal-t"><title id="seal-t">The three tests</title></svg>
-    <div>
-      <p class="agency">{{TITLE}}</p>
-      <p class="agency-line">A forecast of the 2028 presidential election, called from the primaries and the economy. Checked every hour.</p>
-      <p class="key" id="key"></p>
-    </div>
-  </header>
-
-  <h1 id="title">The 2028 call</h1>
-  <p class="deck" id="deck"></p>
-  <p class="lede" id="lede"></p>
-
-  <div class="tbl">
-    <p class="cap" id="cap-tests"></p>
-    <div class="scroll"><table class="tests" id="t-tests" aria-labelledby="cap-tests"></table></div>
-    <ol class="notes" id="n-tests"></ol>
-    <p class="source">Sources: Helmut Norpoth, primarymodel.com; Bureau of Labor Statistics and Bureau of Economic Analysis, through FRED; Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters.</p>
+<header class="wrap mast">
+  <svg id="mark" viewBox="0 0 48 48" aria-hidden="true"></svg>
+  <div>
+    <p class="name">{{TITLE}}</p>
+    <p class="sub">The 2028 presidential election, called from the primaries and the economy.<span class="short" id="when-short"></span></p>
   </div>
+  <p class="when" id="when"></p>
+</header>
 
-  <div class="highlights">
-    <h2>Highlights</h2>
-    <ul id="highlights"></ul>
+<div class="railbar"><nav class="wrap" aria-label="Sections">
+  <div class="rail" role="tablist" id="tabs">
+    <button role="tab" id="tab-call" data-tab="call" aria-controls="p-call" aria-selected="true" class="ink-c"><span class="stn" style="--c:var(--rail)"></span>The call</button>
+    <button role="tab" id="tab-economy" data-tab="economy" aria-controls="p-economy" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--rail)"><i style="--d:var(--mi)"></i><i style="--d:var(--gr)"></i></span>Economy</button>
+    <button role="tab" id="tab-primaries" data-tab="primaries" aria-controls="p-primaries" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--pm)"></span>Primaries</button>
+    <button role="tab" id="tab-record" data-tab="record" aria-controls="p-record" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--rail)"></span>Record</button>
+    <button role="tab" id="tab-method" data-tab="method" aria-controls="p-method" aria-selected="false" tabindex="-1"><span class="stn" style="--c:var(--rail)"></span>Method</button>
   </div>
+</nav></div>
 
-  <nav class="contents" id="contents" aria-label="Contents"><span>Contents</span><a href="#economy">The economy</a><a href="#primaries">The primaries</a><a href="#record">The record</a><a href="#revisions">Revisions to the call</a><a href="#technical">Technical note</a></nav>
-
-  <section id="economy" aria-labelledby="h-economy">
-    <h2 id="h-economy">The economy</h2>
-    <p class="lead-in" id="ec-lede"></p>
-    <div class="tbl" id="box-figures">
-      <p class="cap" id="cap-figures"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-figures"><table id="t-figures"></table></div>
-      <ol class="notes" id="n-figures"></ol>
-      <p class="source">Sources: Bureau of Labor Statistics and Bureau of Economic Analysis, through FRED; Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters.</p>
+<main class="wrap">
+  <section class="panel" role="tabpanel" id="p-call" aria-labelledby="tab-call" tabindex="0">
+    <h1 id="headline"></h1>
+    <p class="lede" id="lede"></p>
+    <div id="route" role="img" aria-label="Route map of the three tests"></div>
+    <p class="key" id="key"></p>
+    <div class="block">
+      <h2 class="sub-h">What could change it</h2>
+      <p id="moves"></p>
     </div>
-    <p id="ec-how"></p>
-    <p id="ec-sure"></p>
-    <div class="tbl" id="box-log">
-      <p class="cap" id="cap-log"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-log"><table id="t-log"></table></div>
-      <ol class="notes" id="n-log"></ol>
+    <div class="teaser" id="teaser"></div>
+    <div class="block">
+      <p class="cap">Changes to the call</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Changes to the call"><table class="tt ink-c" id="t-revisions"></table></div>
+      <div class="notes" id="n-revisions"></div>
     </div>
   </section>
 
-  <section id="primaries" aria-labelledby="h-primaries">
-    <h2 id="h-primaries">The primaries</h2>
-    <p class="lead-in" id="pm-lede"></p>
-    <p id="pm-now"></p>
-    <div class="tbl">
+  <section class="panel" role="tabpanel" id="p-economy" aria-labelledby="tab-economy" tabindex="0">
+    <h2><span class="bul mi-c" aria-hidden="true">M</span><span class="bul gr-c" aria-hidden="true">G</span>The economy</h2>
+    <p class="lede" id="ec-lede"></p>
+    <div class="cards" id="ec-cards"></div>
+    <div class="both" id="ec-both"></div>
+    <details class="more" id="ec-how-box"><summary>How the estimate is made</summary><div id="ec-how"></div></details>
+    <details class="more" id="ec-sure-box"><summary>Where the chances come from</summary><div id="ec-sure"></div></details>
+    <div class="block" id="box-log">
+      <p class="cap">How the estimate has moved</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="How the estimate has moved"><table class="tt ink-c" id="t-log"></table></div>
+      <div class="notes" id="n-log"></div>
+    </div>
+    <p class="notes">Sources: Bureau of Labor Statistics and Bureau of Economic Analysis, through FRED; Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters.</p>
+  </section>
+
+  <section class="panel" role="tabpanel" id="p-primaries" aria-labelledby="tab-primaries" tabindex="0">
+    <h2><span class="bul pm-c" aria-hidden="true">P</span>The primaries</h2>
+    <p class="lede" id="pm-lede"></p>
+    <div class="both" id="pm-now"></div>
+    <div class="block">
       <p class="cap" id="cap-picks"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-picks"><table id="t-picks"></table></div>
-      <ol class="notes" id="n-picks"></ol>
-      <p class="source">Source: Helmut Norpoth, primarymodel.com.</p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-picks"><table class="tt pm-c" id="t-picks"></table></div>
+      <div class="notes" id="n-picks"></div>
     </div>
   </section>
 
-  <section id="record" aria-labelledby="h-record">
-    <h2 id="h-record">The record</h2>
-    <p class="lead-in" id="rec-lede"></p>
-    <div class="tbl">
-      <p class="cap" id="cap-pieces"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-pieces"><table id="t-pieces"></table></div>
-      <ol class="notes" id="n-pieces"></ol>
+  <section class="panel" role="tabpanel" id="p-record" aria-labelledby="tab-record" tabindex="0">
+    <h2 id="rec-head"></h2>
+    <p class="lede" id="rec-lede"></p>
+    <div class="block">
+      <p class="cap" id="cap-grid"></p>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-grid"><table class="dots" id="t-grid"></table></div>
+      <p class="key" id="grid-key"></p>
+      <div class="notes" id="n-grid"></div>
     </div>
-    <p id="rec-why"></p>
-    <div class="tbl">
-      <p class="cap" id="cap-calls"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-calls"><table id="t-calls"></table></div>
-      <ol class="notes" id="n-calls"></ol>
+    <div class="note" id="rec-hind"></div>
+    <div class="block">
+      <p class="cap">The call, election by election</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="The call, election by election"><table class="tt ink-c calls" id="t-calls"></table></div>
+      <div class="notes" id="n-calls"></div>
     </div>
-    <div class="tbl" id="box-others">
-      <p class="cap" id="cap-others"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-others"><table id="t-others"></table></div>
-      <ol class="notes" id="n-others"></ol>
-      <p class="source">Sources: Wikipedia, for Allan Lichtman's ratings of the keys; Helmut Norpoth, primarymodel.com.</p>
-    </div>
-    <p id="rec-hind"></p>
-  </section>
-
-  <section id="revisions" aria-labelledby="h-revisions">
-    <h2 id="h-revisions">Revisions to the call</h2>
-    <p id="rev-lede"></p>
-    <div class="tbl">
-      <p class="cap" id="cap-revisions"></p>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="cap-revisions"><table id="t-revisions"></table></div>
-      <ol class="notes" id="n-revisions"></ol>
+    <div class="block" id="box-others">
+      <p class="cap">Next to other early forecasts</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Next to other early forecasts"><table class="tt plain ink-c" id="t-others"></table></div>
+      <div class="notes" id="n-others"></div>
     </div>
   </section>
 
-  <section id="technical" aria-labelledby="h-technical">
-    <h2 id="h-technical">Technical note</h2>
-    <dl class="tech">
-      <dt>The method</dt>
-      <dd>Two published ideas, put together. Helmut Norpoth's Primary Model reads how each party's candidates did in the early primaries; two rules from William Bosshardt's lesson for high-school economics classes, <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a> (Council for Economic Education), read the economy. The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Neither author joins the two: the combination was first tried on <a href="https://ka82205.github.io/the-margin/#research">The Margin's Research tab</a> in 2026.</dd>
+  <section class="panel" role="tabpanel" id="p-method" aria-labelledby="tab-method" tabindex="0">
+    <h2>Method</h2>
+    <dl class="method">
+      <dt><span class="bul mini pm-c" aria-hidden="true">P</span><span class="bul mini mi-c" aria-hidden="true">M</span><span class="bul mini gr-c" aria-hidden="true">G</span>How the call works</dt>
+      <dd>Two published ideas, put together. Helmut Norpoth’s <a href="https://primarymodel.com/">Primary Model</a> reads how each party’s candidates did in the early primaries; two rules from William Bosshardt’s lesson for high-school economics classes, <a href="https://econedlink.org/resources/economic-misery-and-presidential-elections/">Economic Misery and Presidential Elections</a> (Council for Economic Education), read the economy. The party in power is favored only when the Primary Model and both rules favor it; otherwise the challenger is. Neither author joins the two: the combination was first tried on <a href="https://ka82205.github.io/the-margin/#research">The Margin’s Research tab</a> in 2026.</dd>
       <dt>One call, no odds</dt>
       <dd>The call names a party. The chances beside the two rules are about the economic figures, not about the election.</dd>
-      <dt>Provisional until the Primary Model is in</dt>
+      <dt><span class="bul mini pm-c" aria-hidden="true">P</span>Provisional until the Primary Model is in</dt>
       <dd>Norpoth publishes his 2028 call after the early primaries, and it is entered here by hand. Until then the call goes the way the economy points: a call for the challenger from the economy stands whatever he says, while a call for the party in power needs his pick of its nominee.</dd>
-      <dt>The figures</dt>
-      <dd>Consumer prices (all urban consumers, not seasonally adjusted) and the unemployment rate from the Bureau of Labor Statistics; real GDP per person and the population from the Bureau of Economic Analysis; all read through FRED, the Federal Reserve Bank of St. Louis. Each year's inflation is the change in its average price level, and each figure is rounded to one decimal, as published, before it is compared. Until a year is over it is estimated from the official figures so far and the median forecasts of the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters.</dd>
+      <dt><span class="bul mini mi-c" aria-hidden="true">M</span><span class="bul mini gr-c" aria-hidden="true">G</span>The figures</dt>
+      <dd>Consumer prices (all urban consumers, not seasonally adjusted) and the unemployment rate from the Bureau of Labor Statistics; real GDP per person and the population from the Bureau of Economic Analysis; all read through FRED, the Federal Reserve Bank of St. Louis. Each year’s inflation is the change in its average price level, and each figure is rounded to one decimal, as published, before it is compared. Until a year is over it is estimated from the official figures so far and the median forecasts of the Federal Reserve Bank of Philadelphia’s Survey of Professional Forecasters.</dd>
       <dt>What to keep in mind</dt>
-      <dd id="tech-caveats"></dd>
-      <dt>Data</dt>
-      <dd><a href="data/forecast_2028.json">The forecast</a>, <a href="data/economy_rules.json">the two rules and their record</a>, <a href="data/economy_rules_log.csv">the estimate's log</a>, <a href="archive/index.json">the archive of every run</a>, and <a href="https://github.com/KA82205/fifty-two-keys">the code</a>.</dd>
+      <dd id="caveats"></dd>
+      <dt>Data and code</dt>
+      <dd><a href="data/forecast_2028.json">The forecast</a>, <a href="data/economy_rules.json">the two rules and their record</a>, <a href="data/economy_rules_log.csv">the estimate’s log</a>, <a href="archive/index.json">the archive of every run</a>, and <a href="https://github.com/KA82205/fifty-two-keys">the code</a>.</dd>
+      <dt>About</dt>
+      <dd>An independent, personal project, not affiliated with or endorsed by Helmut Norpoth, William Bosshardt or the Council for Economic Education. Until December 2026 this site was Fifty-Two Keys, a forecast from fifty-two yes-or-no keys; the runs it published then are kept in the archive as they were.</dd>
     </dl>
   </section>
 
   <footer>
-    <div class="fhead"><svg viewBox="0 0 120 120" aria-hidden="true" id="seal-foot"></svg><span>{{TITLE}}</span></div>
-    <p>An independent, personal project, not affiliated with or endorsed by Helmut Norpoth, William Bosshardt or the Council for Economic Education. Until December 2026 this site was Fifty-Two Keys, a forecast from fifty-two yes-or-no keys; the runs it published then are kept in the archive as they were.</p>
-    <p>Two sister sites: <a href="https://ka82205.github.io/the-margin/">The Margin</a>, a forecast of the 2028 election with chances for every state, and <a href="https://ka82205.github.io/tipping-point/">Tipping Point</a>, which runs two published academic models of the same election. Neither feeds the call here.</p>
+    <p>{{TITLE}}, an independent project. Sister sites: <a href="https://ka82205.github.io/the-margin/">The Margin</a>, a forecast with chances for every state, and <a href="https://ka82205.github.io/tipping-point/">Tipping Point</a>, which runs two published academic models. Neither feeds the call here.</p>
   </footer>
 </main>
 
@@ -281,178 +333,222 @@ const DATA = /*DATA*/null;
   const word = n => WORDS[n] || String(n), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const pct = x => Math.round(100 * x) + '%', yrs = a => a && a.length ? list(a.map(String)) : 'none';
   const has = v => v !== null && v !== undefined;
-  const F = DATA && DATA.fc, PN = {D: 'Democrats', R: 'Republicans'};
+  const F = DATA && DATA.fc;
   if (!F) return;
-  const inP = PN[F.party_in_power], outP = PN[F.party_in_power === 'R' ? 'D' : 'R'], Y = F.year;
+  const PN = {D: 'Democrats', R: 'Republicans'};
+  const inK = F.party_in_power, outK = inK === 'R' ? 'D' : 'R', inP = PN[inK], outP = PN[outK], Y = F.year;
   const Ec = F.economy || {}, ln = Ec.lean || {}, ch = Ec.chance || {}, fin = Ec.final || {}, th = Ec.through || {}, YRS = Ec.years || {};
   const ya = YRS[String(Y - 1)], yb = YRS[String(Y)], FR = F.record, RR = F.rules || {}, RM = RR.misses || {}, rows = F.rows || [];
-  const prov = F.status === 'provisional', called = F.call ? PN[F.call] : null, asOf = F.as_of || '';
+  const prov = F.status === 'provisional', asOf = F.as_of || '';
   const month = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, 15).toLocaleDateString('en-US', {month: 'long', year: 'numeric'}); };
   const quarter = ym => { if (!ym) return ''; const [y, m] = ym.split('-').map(Number); return 'the ' + ['first', 'second', 'third', 'fourth'][Math.floor((m - 1) / 3)] + ' quarter of ' + y; };
   const survey = w => w ? ['February', 'May', 'August', 'November'][+w.slice(-1) - 1] + ' ' + w.slice(0, 4) : '';
   const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
-  const state = v => !has(v) ? 'open' : v ? 'for' : 'against';
-  const SAY = {for: 'favors the ' + inP, against: 'against the ' + inP, open: 'not in yet'};
+  const side = v => !has(v) ? null : v ? inK : outK;                       // the party a test points to
+  const pb = k => '<span class="pb ' + k.toLowerCase() + '" aria-hidden="true">' + k + '</span>';
+  const pc = (k, text) => k ? '<span class="pc ' + k.toLowerCase() + '">' + pb(k) + esc(text) + '</span>' : '<span class="pc open">' + esc(text) + '</span>';
+  const favors = k => 'Favors the ' + PN[k];
+  const cand = (r, keeps) => { const k = keeps ? r.party : (r.party === 'R' ? 'D' : 'R'); return '<span class="cand">' + pb(k) + '<span class="sr">' + (k === 'D' ? 'Democrat ' : 'Republican ') + '</span><span class="nm">' + esc((keeps ? r.nominee : r.other) || '') + '</span></span>'; };
 
-  // ------------------------------------------------------------------ the seal: the three tests as a ring, each arc as it stands
-  const TESTS = [['the primaries', state(F.pm), -150, -30], ['the misery index', state(ln.misery), -30, 90], ['growth', state(ln.growth), 90, 210]];
-  const at = (r, a) => [60 + r * Math.cos(a * Math.PI / 180), 60 + r * Math.sin(a * Math.PI / 180)];
-  const arc = (r, a0, a1) => { const [sx, sy] = at(r, a0), [ex, ey] = at(r, a1); return 'M' + sx.toFixed(2) + ' ' + sy.toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + ex.toFixed(2) + ' ' + ey.toFixed(2); };
-  const R = 50, W = 12, INNER = 8.6, PAD = 6, TRIM = (W - INNER) / 2 / R * 180 / Math.PI;
-  const seal = (centre, animate, plain) => TESTS.map(([, live, a0, a1], i) => {
-    const st = plain ? 'for' : live;                // the footer's small mark is the plain ring: its states would not read at that size
-    const d = arc(R, a0 + PAD, a1 - PAD), len = (Math.PI * R * (a1 - a0 - 2 * PAD) / 180).toFixed(1);
-    const moving = animate ? ' draw d' + (i + 1) + '" style="--len:' + len + ';stroke-dasharray:' + len : '';
-    if (st === 'for') return '<path class="arc ring' + moving + '" d="' + d + '" stroke-width="' + W + '"/>';
-    if (st === 'against') return '<path class="arc ring' + moving + '" d="' + d + '" stroke-width="' + W + '"/><path class="arc hole" d="' + arc(R, a0 + PAD + TRIM, a1 - PAD - TRIM) + '" stroke-width="' + INNER + '"/>';
-    return '<path class="arc dash" d="' + d + '" stroke-width="2.4"/>';
-  }).join('') + centre;
-  $('seal').insertAdjacentHTML('beforeend', seal('<text x="60" y="66.6" text-anchor="middle" font-size="19" font-weight="800">' + Y + '</text>', true));
-  $('seal-t').textContent = 'The three tests for ' + Y + ', clockwise from the top: ' + TESTS.map(t => t[0] + ', ' + SAY[t[1]]).join('; ') + '.';
-  $('seal-foot').innerHTML = seal('', false, true);
-  const swatch = st => '<svg class="mark" viewBox="0 0 22 10" aria-hidden="true">' + (st === 'for' ? '<rect x="0" y="1" width="22" height="8" fill="currentColor"/>' :
-    st === 'against' ? '<rect x="0.8" y="1.8" width="20.4" height="6.4" fill="none" stroke="currentColor" stroke-width="1.6"/>' : '<line x1="0" y1="5" x2="22" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="3.4 3.1"/>') + '</svg>';
-  $('key').innerHTML = '<span>' + swatch('for') + 'Favors the ' + inP + '</span><span>' + swatch('against') + 'Against them</span><span>' + swatch('open') + 'Not in yet</span>' +
-    '<span class="clock">Clockwise from the top: primaries, misery index, growth</span>';
+  // ---------------------------------------------------------------- the three tests
+  const TESTS = [
+    {id: 'pm', name: 'Primary Model', short: 'Primaries', subShort: has(F.pm) ? 'Norpoth’s call' : 'after the early primaries', letter: 'P', cls: 'pm-c', color: 'var(--pm)', on: 'var(--on-pm)', k: side(F.pm),
+     say: has(F.pm) ? 'Picks the ' + PN[side(F.pm)] + '’ nominee' : 'Not in yet', sub: has(F.pm) ? 'Norpoth’s published call' : 'due after the early ' + Y + ' primaries'},
+    {id: 'mi', name: 'Misery index', short: 'Misery', letter: 'M', cls: 'mi-c', color: 'var(--mi)', on: 'var(--on-mi)', k: side(ln.misery),
+     say: has(ln.misery) ? favors(side(ln.misery)) : 'Not in yet', sub: has(ln.misery) ? (fin.misery ? 'final' : pct(ch.misery) + ' chance it holds') : ''},
+    {id: 'gr', name: 'Growth', short: 'Growth', letter: 'G', cls: 'gr-c', color: 'var(--gr)', on: 'var(--on-gr)', k: side(ln.growth),
+     say: has(ln.growth) ? favors(side(ln.growth)) : 'Not in yet', sub: has(ln.growth) ? (fin.growth ? 'final' : pct(ch.growth) + ' chance it holds') : ''}];
+  const PCOL = {D: 'var(--dem)', R: 'var(--rep)'}, PON = {D: 'var(--on-dem)', R: 'var(--on-rep)'};
 
-  // ------------------------------------------------------------------ the strip and the head
+  // the masthead's mark: the three lines into the call's station, in the call's color
+  $('mark').innerHTML = '<g fill="none" stroke-width="5.5" stroke-linecap="round"><path d="M4 9 L26 21" stroke="var(--pm)"/><path d="M4 24 H26" stroke="var(--mi)"/><path d="M4 39 L26 27" stroke="var(--gr)"/></g>' +
+    '<circle cx="35" cy="24" r="11.5" fill="var(--ink)"/><circle cx="35" cy="24" r="8.5" fill="var(--ground)"/><circle cx="35" cy="24" r="6" fill="' + (F.call ? PCOL[F.call] : 'var(--ground)') + '"/>';
+
+  // ---------------------------------------------------------------- the updated time
   if (DATA.built) {
     const t = new Date(DATA.built), tz = {timeZone: 'America/New_York'}, ampm = s => s.replace(/\s?AM$/, ' a.m.').replace(/\s?PM$/, ' p.m.');
     const time = ampm(t.toLocaleTimeString('en-US', Object.assign({hour: 'numeric', minute: '2-digit'}, tz)));
-    $('when').textContent = 'Updated ' + t.toLocaleDateString('en-US', Object.assign({month: 'long', day: 'numeric', year: 'numeric'}, tz)) + ', ' + time + ' ET';
     const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'], md = t.toLocaleDateString('en-US', Object.assign({month: 'numeric', day: 'numeric'}, tz)).split('/');
-    $('when-short').textContent = AP[+md[0] - 1] + ' ' + md[1] + ', ' + time + ' ET';
+    $('when').innerHTML = 'Updated ' + AP[+md[0] - 1] + ' ' + md[1] + ', ' + time + ' ET<br>Checked every hour';
+    $('when-short').textContent = ' Updated ' + AP[+md[0] - 1] + ' ' + md[1] + ', ' + time + ' ET.';
   }
-  $('title').textContent = 'The ' + Y + ' call' + (asOf ? ', ' + asOf.replace(/ \d+,/, '') : '');
+
+  // ---------------------------------------------------------------- the call
+  const called = F.call ? PN[F.call] : null;
+  $('headline').innerHTML = (F.call ? '<span class="disc ' + F.call.toLowerCase() + '" aria-hidden="true">' + F.call + '</span>' : '<span class="disc none" aria-hidden="true"></span>') +
+    '<span>' + (called ? called + ' favored for ' + Y : 'No call yet for ' + Y) + (prov ? '<span class="status">Provisional</span>' : F.status === 'waiting' ? '<span class="status">Waiting for figures</span>' : '') + '</span>';
   const against = [ln.misery === false ? 'the misery index' : '', ln.growth === false ? 'growth' : ''].filter(Boolean);
-  const stillEstimated = Ec.status !== 'final' && F.pm !== false ? ' The two rules rest on estimates until the official figures for ' + Y + ' are in, in ' + month(Ec.final_by) + '.' : '';
-  $('deck').textContent = F.status === 'waiting' ? 'No call yet' : called + ' favored' + (prov ? ', provisionally' : '');
-  const figs = 'on the figures available ' + esc(asOf);
-  const opening = 'The ' + inP + ', who hold the White House, are favored only if Helmut Norpoth\'s Primary Model and two rules about the economy all go their way';
-  const providing = ' The call stays provisional until the Primary Model\'s pick, after the early ' + Y + ' primaries.';
-  $('lede').innerHTML = opening + (
-    F.status === 'waiting' ? '. The figures the two rules need are not all in yet, so there is no call for now.' :
-    F.pm === false ? ', and the Primary Model picks the ' + outP + '\' nominee, so the ' + outP + ' are favored whatever the economy does.' :
-    F.call === F.party_in_power ? (F.pm ? '; the Primary Model picks their nominee and, ' + figs + ', both rules favor them, so the ' + inP + ' are favored.' + stillEstimated :
-      '; ' + figs + ', both rules favor them, so the ' + inP + ' are favored.' + providing) :
-    (F.pm ? '; the Primary Model picks their nominee, but ' : '; ') + figs + ', ' +
-      (against.length ? list(against) + (against.length === 1 ? ' goes' : ' go') + ' against them' : 'the chance that both rules end up favoring them is ' + pct(F.both) + ', less than even') + ', so the ' + outP + ' are favored.' +
-      (prov ? providing : stillEstimated));
+  const first = 'The ' + inP + ' hold the White House, so they are favored only if all three tests point their way. ';
+  $('lede').textContent = first + (
+    F.status === 'waiting' ? 'The figures the two economic rules need are not all in yet, so there is no call for now.' :
+    F.pm === false ? 'The Primary Model picks the ' + outP + '’ nominee, so the ' + outP + ' are favored whatever the economy does.' :
+    F.call === inK ? (F.pm ? 'All three do on the figures available ' + asOf + ', so the ' + inP + ' are favored' + (Ec.status !== 'final' ? ', though the two economic rules rest on estimates until all of ' + Y + '’s figures are in.' : '.') :
+      'Both economic rules do on the figures so far, so the ' + inP + ' are favored, provisionally until the Primary Model’s pick after the early ' + Y + ' primaries.') :
+    (F.pm ? 'The Primary Model picks their nominee, but ' : '') + (against.length ? (F.pm ? list(against) : cap(list(against))) + (against.length === 1 ? ' points' : ' point') + ' to the ' + outP + (Ec.status === 'final' ? '' : ' right now') : (F.pm ? 'the' : 'The') + ' chance that both economic rules end up favoring them is ' + pct(F.both) + ', less than even') +
+      ', so the ' + outP + ' are favored' + (prov ? ', provisionally until the Primary Model’s pick after the early ' + Y + ' primaries.' : '.'));
 
-  // ------------------------------------------------------------------ Table A: the three tests
-  const T = {};                                   // each table's letter, in the order the page shows them
-  ((ya && yb) ? 'tests figures log picks pieces calls others revisions' : 'tests log picks pieces calls others revisions').split(' ').forEach((k, i) => { T[k] = 'Table ' + 'ABCDEFGH'[i] + '.'; });
-  $('cap-tests').textContent = T.tests + ' The three tests, as of ' + asOf;
-  const est = y => y && !(y.months === 12 && y.quarters === 4) ? '<sup>1</sup>' : '';
+  // ---------------------------------------------------------------- the route map, drawn at the width it has
+  function drawRoute() {
+    const box = $('route'), W = Math.round(box.clientWidth);
+    if (!W || +box.dataset.w === W) return;
+    const first = !box.dataset.w; box.dataset.w = W;
+    const narrow = W < 600, RH = narrow ? 90 : 88, Y0 = 34, BX = 16, BR = 15, G = 15, RAD = 22, RS = narrow ? 30 : 38, SR = narrow ? 13 : 15, LW = 10;
+    const cx = W - RS - 8, vx = [cx + G, cx, cx - G], tx = vx.map(v => v - RAD), ys = [0, 1, 2].map(i => Y0 + i * RH);
+    const cy = ys[2] + RAD + (narrow ? 58 : 34) + RS, H = cy + RS + 12, sx = Math.round(BX + (tx[2] - BX) * (narrow ? 0.44 : 0.36));
+    let s = '';
+    TESTS.forEach((t, i) => {
+      s += '<path class="ln l' + i + '" d="M' + BX + ' ' + ys[i] + 'H' + tx[i] + 'A' + RAD + ' ' + RAD + ' 0 0 1 ' + vx[i] + ' ' + (ys[i] + RAD) + 'V' + cy + '" fill="none" stroke="' + t.color + '" stroke-width="' + LW + '" stroke-linecap="round"/>';
+    });
+    TESTS.forEach((t, i) => {
+      const y = ys[i];
+      s += '<circle cx="' + BX + '" cy="' + y + '" r="' + BR + '" fill="' + t.color + '"/><text x="' + BX + '" y="' + (y + 5.5) + '" text-anchor="middle" font-size="15" font-weight="800" style="fill:' + t.on + '">' + t.letter + '</text>';
+      s += '<text x="' + (BX + BR + 9) + '" y="' + (y - 15) + '" font-size="' + (narrow ? 15 : 17) + '" font-weight="800">' + esc(narrow ? t.short : t.name) + '</text>';
+      if (t.k) s += '<circle cx="' + sx + '" cy="' + y + '" r="' + (SR + 4) + '" fill="var(--ground)"/><circle cx="' + sx + '" cy="' + y + '" r="' + SR + '" fill="' + PCOL[t.k] + '"/><text x="' + sx + '" y="' + (y + 5) + '" text-anchor="middle" font-size="' + (narrow ? 13.5 : 15) + '" font-weight="800" style="fill:' + PON[t.k] + '">' + t.k + '</text>';
+      else s += '<circle cx="' + sx + '" cy="' + y + '" r="' + (SR + 4) + '" fill="var(--ground)"/><circle cx="' + sx + '" cy="' + y + '" r="' + (SR - 1) + '" fill="var(--ground)" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="4 3.2"/>';
+      const lx = sx - SR, l1 = y + (narrow ? 31 : 33);
+      if (narrow) s += '<text x="' + lx + '" y="' + l1 + '" font-size="13.5" font-weight="800">' + esc(t.say) + '</text>' + (t.sub ? '<text class="mute" x="' + lx + '" y="' + (l1 + 18) + '" font-size="13.5" font-weight="600">' + esc(t.subShort || t.sub) + '</text>' : '');
+      else s += '<text x="' + lx + '" y="' + l1 + '" font-size="15"><tspan font-weight="800">' + esc(t.say) + '</tspan>' + (t.sub ? '<tspan class="mute" font-weight="600" dx="8">' + esc(t.sub) + '</tspan>' : '') + '</text>';
+    });
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (RS + 5) + '" fill="var(--ink)"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (RS + 1) + '" fill="var(--ground)"/>';
+    s += F.call ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + (RS - 5) + '" fill="' + PCOL[F.call] + '"/><text x="' + cx + '" y="' + (cy + (narrow ? 8 : 9.5)) + '" text-anchor="middle" font-size="' + (narrow ? 22 : 28) + '" font-weight="800" style="fill:' + PON[F.call] + '">' + F.call + '</text>'
+      : '<circle cx="' + cx + '" cy="' + cy + '" r="' + (RS - 6) + '" fill="var(--ground)" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="4 3.2"/>';
+    const rx = cx - RS - 18;
+    s += '<text x="' + rx + '" y="' + (cy + (narrow ? 0 : 2)) + '" text-anchor="end" font-size="' + (narrow ? 22 : 28) + '" font-weight="800">' + (called || 'No call yet') + '</text>' +
+      '<text x="' + rx + '" y="' + (cy + (narrow ? 21 : 26)) + '" text-anchor="end" font-size="' + (narrow ? 13.5 : 15) + '" font-weight="600" class="mute">' + (called ? 'the call' + (prov ? ', provisional' : '') : 'waiting for figures') + '</text>';
+    box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + s + '</svg>';
+    box.querySelectorAll('.ln').forEach(p => { const L = Math.ceil(p.getTotalLength()); p.style.setProperty('--len', L); p.style.strokeDasharray = L; });
+    if (first) box.classList.add('go'); else box.classList.remove('go');
+  }
+  $('route').setAttribute('aria-label', 'Route map. ' + TESTS.map(t => t.name + ': ' + t.say.charAt(0).toLowerCase() + t.say.slice(1) + (t.sub ? ', ' + t.sub : '')).join('. ') + '. The call: ' + (called ? 'the ' + called + (prov ? ', provisional' : '') : 'none yet') + '.');
+  const disc = (fill, dashed) => '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">' + (dashed ? '<circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 2.6"/>' : '<circle cx="9" cy="9" r="8" fill="' + fill + '"/>') + '</svg>';
+  $('key').innerHTML = '<span>' + disc('var(--dem)') + disc('var(--rep)') + 'A stop shows the party a test favors now</span><span>' + disc('', true) + 'Not in yet</span><span>Percent: the chance an economic rule ends up on that side once the year’s figures are final</span>';
+  let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(drawRoute, 120); });
+
+  $('moves').innerHTML = 'New figures can move the two economic rules: prices and jobs each month, output and the forecasters’ survey every three months. The Primary Model’s pick, due after the early ' + Y + ' primaries, settles the third test. The figures are checked every hour, and every change is listed below.';
+  $('teaser').innerHTML = '<b>Right in ' + FR.call + ' of ' + FR.n + ' elections since ' + FR.first + '</b><span>' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. <a href="#record">See the record</a></span>';
+
+  // ---------------------------------------------------------------- changes to the call
+  const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  const apDate = iso => { const p = new Date(iso).toLocaleDateString('en-US', {year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'America/New_York'}).split('/'); return AP[+p[0] - 1] + ' ' + p[1] + ', ' + p[2]; };
+  const H = (DATA.history || []).slice().reverse();
+  $('t-revisions').innerHTML = H.length ? '<thead><tr><th scope="col">Run</th><th scope="col">The call</th><th scope="col" class="n">Both rules for the ' + inP + '</th><th scope="col">Primary Model</th><th scope="col">What changed</th></tr></thead><tbody>' +
+    H.map(h => '<tr><td class="nw"><a href="archive/' + esc(h.file) + '">' + apDate(h.made) + '</a></td><td>' +
+      (h.call ? pc(h.call, PN[h.call]) : 'None') + '<small>' + esc(h.call_status || '') + '</small></td><td class="n">' + (has(h.both) ? pct(h.both) : '') + '</td><td>' + (!has(h.pm) ? 'not in' : 'picks the ' + PN[side(h.pm)]) + '</td><td>' + (h.call_changes || []).map(esc).join(' ') + '</td></tr>').join('') + '</tbody>' :
+    '<tbody><tr><td>No changes yet.</td></tr></tbody>';
+  $('n-revisions').innerHTML = '<p>Every change to the call is kept as it was published and never rewritten: a new call or status, the Primary Model’s pick, or a move of a point or more in the chance that both rules favor the ' + inP + '. Each date opens that run’s archived file.</p>';
+
+  // ---------------------------------------------------------------- the economy
+  $('ec-lede').innerHTML = 'Two rules from William Bosshardt’s lesson Economic Misery and Presidential Elections. The ' + inP + ' need both: the misery index, inflation plus unemployment, must not rise in ' + Y + ', and real GDP per person must grow faster than in ' + (Y - 1) + '.';
+  const est = y => y && !(y.months === 12 && y.quarters === 4) ? '<sup>*</sup>' : '';
   const fig = (y, k, unit) => y && has(y[k]) ? y[k].toFixed(1) + unit + est(y) : '';
-  const stand = (st, sub) => '<span class="st">' + swatch(st) + cap(SAY[st]) + '</span>' + (sub ? '<small>' + sub + '</small>' : '');
-  const chance = k => fin[k] ? 'final' : pct(ch[k]) + ' chance<sup>2</sup>';
-  $('t-tests').innerHTML = '<thead><tr><th scope="col">Test</th><th scope="col">The ' + inP + ' need</th><th scope="col" class="n">' + (Y - 1) + '</th><th scope="col" class="n">' + Y + '</th><th scope="col">Where it stands</th></tr></thead><tbody>' +
-    '<tr><th scope="row">The Primary Model</th><td data-l="Needs:">its pick of their nominee</td><td class="n" data-l="' + (Y - 1) + ':"></td><td class="n" data-l="' + Y + ':"></td><td>' +
-      (has(F.pm) ? stand(state(F.pm), 'Norpoth\'s published call') : stand('open', 'Norpoth calls it after the early ' + Y + ' primaries')) + '</td></tr>' +
-    '<tr><th scope="row">The misery index<small>inflation plus unemployment</small></th><td data-l="Needs:">no rise from ' + (Y - 1) + '</td><td class="n" data-l="' + (Y - 1) + ':">' + fig(ya, 'misery', '') + '</td><td class="n" data-l="' + Y + ':">' + fig(yb, 'misery', '') + '</td><td>' + (has(ln.misery) ? stand(state(ln.misery), chance('misery')) : stand('open')) + '</td></tr>' +
-    '<tr><th scope="row">Growth<small>of real GDP per person</small></th><td data-l="Needs:">faster than ' + (Y - 1) + '</td><td class="n" data-l="' + (Y - 1) + ':">' + fig(ya, 'growth', '%') + '</td><td class="n" data-l="' + Y + ':">' + fig(yb, 'growth', '%') + '</td><td>' + (has(ln.growth) ? stand(state(ln.growth), chance('growth')) : stand('open')) + '</td></tr>' +
-    (has(F.both) && Ec.status !== 'final' ? '<tr class="total"><th scope="row">Both rules</th><td data-l="Needs:">both of the above</td><td class="n"></td><td class="n"></td><td>' + pct(F.both) + ' chance that both end up favoring them<sup>2</sup></td></tr>' : '') +
-    '<tr class="call"><th scope="row">The call</th><td data-l="Needs:">all three</td><td class="n"></td><td class="n"></td><td>' + (called ? 'The ' + called + (prov ? ', provisional' : '') : 'None yet') + '</td></tr></tbody>';
-  $('n-tests').innerHTML = (Ec.status === 'final' ? '' : '<li><sup>1</sup> Estimated from the official figures so far, through ' + month(th.prices) + ' for prices and unemployment and through ' + quarter(th.output) +
-      ' for output, and the median forecasts of the Survey of Professional Forecasters of ' + survey(Ec.survey) + ' for the rest. Final once all of ' + Y + '\'s official figures are in, in ' + month(Ec.final_by) + '.</li>' +
-      '<li><sup>2</sup> The chance that the rule ends up on that side once the figures are final, from how far estimates made this far ahead have missed. It is not a chance of winning the election.</li>');
-
-  // ------------------------------------------------------------------ highlights
-  $('highlights').innerHTML = [
-    F.status === 'waiting' ? 'No call yet: the figures the two rules need are not all in.' : 'The call: the ' + called + (prov ? ', provisional until the Primary Model\'s pick after the early ' + Y + ' primaries.' : '.'),
-    'Since ' + FR.first + ' the call names the winner in ' + FR.call + ' of ' + FR.n + ' elections, and in ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. <a href="#record">The record</a>',
-    'It moves when a new economic figure or forecasters\' survey shifts a rule, or when the Primary Model\'s call is entered. Every change is listed under <a href="#revisions">revisions</a>.'
-  ].map(t => '<li>' + t + '</li>').join('');
-
-  // ------------------------------------------------------------------ the economy
-  $('ec-lede').innerHTML = 'The ' + inP + ' are favored only if both of Bosshardt\'s rules go their way in ' + Y + ': the misery index, inflation plus unemployment, must not rise from ' + (Y - 1) +
-    ', and real GDP per person must grow faster than in ' + (Y - 1) + '. If either goes against them, the call goes to the ' + outP + ', whatever the primaries say.';
+  const sign = x => (Math.abs(x) < 0.05 ? '' : x > 0 ? '+' : '−') + Math.abs(x).toFixed(1);
+  const chg = k => ya && yb && has(ya[k]) && has(yb[k]) ? sign(Math.round(10 * yb[k]) / 10 - Math.round(10 * ya[k]) / 10) : '';
+  const row = (label, k, unit, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + '</th><td class="n">' + fig(ya, k, unit) + '</td><td class="n">' + fig(yb, k, unit) + '</td><td class="n">' + chg(k) + '</td></tr>';
+  const head = '<thead><tr><th scope="col"></th><th scope="col" class="n">' + (Y - 1) + '</th><th scope="col" class="n">' + Y + '</th><th scope="col" class="n">Change</th></tr></thead>';
+  const standing = t => '<p class="stand">' + (t.k ? pc(t.k, t.say) : pc(null, t.say)) + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</p>';
   if (ya && yb) {
-    $('cap-figures').textContent = T.figures + ' The two rules, figure by figure';
-    const sign = x => (Math.abs(x) < 0.05 ? '' : x > 0 ? '+' : '−') + Math.abs(x).toFixed(1);
-    const row = (label, sub, k, unit, rule) => '<tr><th scope="row">' + label + (sub ? '<small>' + sub + '</small>' : '') + '</th><td class="n">' + fig(ya, k, unit) + '</td><td class="n">' + fig(yb, k, unit) +
-      '</td><td class="n">' + sign(Math.round(10 * yb[k]) / 10 - Math.round(10 * ya[k]) / 10) + '</td><td>' + (rule || '') + '</td></tr>';
-    $('t-figures').innerHTML = '<thead><tr><th scope="col">Measure</th><th scope="col" class="n">' + (Y - 1) + '</th><th scope="col" class="n">' + Y + '</th><th scope="col" class="n">Change</th><th scope="col">The rule</th></tr></thead><tbody>' +
-      row('Inflation', 'consumer prices, year average', 'inflation', '%') + row('Unemployment', 'year average', 'unemployment', '%') +
-      row('Misery index', 'inflation plus unemployment', 'misery', '', 'Must not rise: ' + SAY[state(ln.misery)] + (fin.misery ? '' : ', ' + pct(ch.misery) + ' chance')) +
-      row('Growth', 'of real GDP per person', 'growth', '%', 'Must be faster: ' + SAY[state(ln.growth)] + (fin.growth ? '' : ', ' + pct(ch.growth) + ' chance')) + '</tbody>';
-    $('n-figures').innerHTML = (Ec.status === 'final' ? '' : '<li><sup>1</sup> Estimated, as described below.</li>') + '<li>The rules compare figures rounded to one decimal, as published. Change is in percentage points.</li>';
-  } else $('box-figures').remove();
-  $('ec-how').innerHTML = Ec.status === 'final' || !ya ? '' : '<b>How the estimate is made.</b> Each year is official as far as its figures go, prices and unemployment through ' + month(th.prices) + ' and output through ' + quarter(th.output) +
+    $('ec-cards').innerHTML =
+      '<article class="card mi-c"><header><span class="bul" aria-hidden="true">M</span><div><h3>Misery index</h3><p>Must not rise in ' + Y + '</p></div></header><div class="body"><table class="tt plain mi-c">' + head + '<tbody>' +
+        row('Inflation', 'inflation', '%') + row('Unemployment', 'unemployment', '%') + row('Misery index', 'misery', '', 'sum') + '</tbody></table>' + standing(TESTS[1]) + '</div></article>' +
+      '<article class="card gr-c"><header><span class="bul" aria-hidden="true">G</span><div><h3>Growth</h3><p>Real GDP per person must grow faster than in ' + (Y - 1) + '</p></div></header><div class="body"><table class="tt plain gr-c">' + head + '<tbody>' +
+        row('Growth of real GDP per person', 'growth', '%', 'sum') + '</tbody></table>' + standing(TESTS[2]) + '</div></article>';
+  } else $('ec-cards').remove();
+  $('ec-both').innerHTML = has(F.both) ? '<span class="pair" aria-hidden="true"><i style="background:var(--mi)"></i><i style="background:var(--gr)"></i></span><span><b>Both rules together:</b> ' +
+    (Ec.status === 'final' ? (F.both >= 0.5 ? 'both favor the ' + inP + '.' : 'they do not both favor the ' + inP + ', so the economy points to the ' + outP + '.') : pct(F.both) + ' chance that both end up favoring the ' + inP + '. The ' + inP + ' need both.') + '</span>' +
+    (Ec.status === 'final' ? '' : '<span class="notes" style="margin:0;flex-basis:100%"><sup>*</sup> Estimated: the official figures so far and the forecasters’ survey. Final once all of ' + Y + '’s figures are in, in ' + month(Ec.final_by) + '.</span>') : '';
+  if (!has(F.both)) $('ec-both').remove();
+  $('ec-how').innerHTML = Ec.status === 'final' || !ya ? '' : '<p>Each year is official as far as its figures go, prices and unemployment through ' + month(th.prices) + ' and output through ' + quarter(th.output) +
     ', and for the rest takes the median forecast of the <a href="' + esc(Ec.survey_page || 'https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters') + '">Survey of Professional Forecasters</a>, which the Federal Reserve Bank of Philadelphia takes every three months; this one uses the survey of ' + survey(Ec.survey) +
-    '. Real GDP per person grows at the forecasters\' rate for the whole economy less the population\'s growth over the latest four quarters (' + (has(Ec.population) ? Ec.population.toFixed(1) + '%' : 'not read') + '). It is redone whenever a figure or a survey comes out.';
+    '.</p><p>Real GDP per person grows at the forecasters’ rate for the whole economy less the population’s growth over the latest four quarters (' + (has(Ec.population) ? Ec.population.toFixed(1) + '%' : 'not read') + '). The rules compare figures rounded to one decimal, as published. The estimate is redone whenever a figure or a survey comes out.</p>';
   const M = Ec.misses, CAL = Ec.calibration, AH = Ec.ahead || {};
-  $('ec-sure').innerHTML = Ec.status === 'final' || !M ? '' : '<b>Where the chances come from.</b> Estimates made the same way from every survey since ' + M.from + ', about as far ahead as this one (' + AH.misery + ' months before the end of ' + Y +
-    '), missed the change in the misery index by ' + M.misery.toFixed(1) + ' points in a typical year and the change in growth by ' + M.growth.toFixed(1) + '. Each rule\'s chance is how often an estimate that far off would still land on the same side.' +
-    (CAL ? ' Tried on those past estimates, the chances averaged ' + pct(CAL.misery.said) + ' for the misery rule and came true ' + pct(CAL.misery.came_true) + ' of the time, and averaged ' + pct(CAL.growth.said) + ' for growth and came true ' + pct(CAL.growth.came_true) + '.' : '');
-  ['ec-how', 'ec-sure'].forEach(id => { if (!$(id).innerHTML) $(id).remove(); });
+  $('ec-sure').innerHTML = Ec.status === 'final' || !M ? '' : '<p>Estimates made the same way from every survey since ' + M.from + ', about as far ahead as this one (' + AH.misery + ' months before the end of ' + Y +
+    '), missed the change in the misery index by ' + M.misery.toFixed(1) + ' points in a typical year and the change in growth by ' + M.growth.toFixed(1) + '. Each rule’s chance is how often an estimate that far off would still land on the same side.</p>' +
+    (CAL ? '<p>Tried on those past estimates, the chances averaged ' + pct(CAL.misery.said) + ' for the misery rule and came true ' + pct(CAL.misery.came_true) + ' of the time, and averaged ' + pct(CAL.growth.said) + ' for growth and came true ' + pct(CAL.growth.came_true) + '.</p>' : '');
+  if (!$('ec-how').innerHTML) $('ec-how-box').remove();
+  if (!$('ec-sure').innerHTML) $('ec-sure-box').remove();
   const LOG = (F.log || []).slice().reverse();
   if (LOG.length) {
-    $('cap-log').textContent = T.log + ' How the estimate has moved';
+    const lean = (keeps, c) => pb(keeps ? inK : outK) + pct(c);
     $('t-log').innerHTML = '<thead><tr><th scope="col">Day</th><th scope="col" class="n">Misery index, ' + (Y - 1) + ' to ' + Y + '</th><th scope="col" class="n">Growth, ' + (Y - 1) + ' to ' + Y + '</th><th scope="col">Read from</th></tr></thead><tbody>' +
-      LOG.map(r => '<tr><td class="nw">' + day(r.date) + '</td><td class="n">' + r.misery_before.toFixed(1) + ' to ' + r.misery.toFixed(1) + '<small>' + (r.misery_keeps ? 'favors' : 'against') + ', ' + pct(r.misery_chance) + '</small></td><td class="n">' +
-        r.growth_before.toFixed(1) + '% to ' + r.growth.toFixed(1) + '%<small>' + (r.growth_keeps ? 'favors' : 'against') + ', ' + pct(r.growth_chance) + '</small></td><td class="yrs">prices to ' + month(r.prices_through) + ', output to ' + quarter(r.output_through) + (r.survey ? ', the survey of ' + survey(r.survey) : '') + '</td></tr>').join('') + '</tbody>';
-    $('n-log').innerHTML = '<li>A line is added each day the estimate moves: a new figure, a revision or a new survey. ' + (LOG.length === 1 ? 'The first was recorded on ' + day(LOG[0].date) + '.' : 'The newest is first.') + ' Favors and against are for the ' + inP + ', with the chance of that.</li>';
+      LOG.map(r => '<tr><td class="nw">' + day(r.date) + '</td><td class="n">' + r.misery_before.toFixed(1) + ' to ' + r.misery.toFixed(1) + '<small>' + lean(r.misery_keeps, r.misery_chance) + '</small></td><td class="n">' +
+        r.growth_before.toFixed(1) + '% to ' + r.growth.toFixed(1) + '%<small>' + lean(r.growth_keeps, r.growth_chance) + '</small></td><td>prices to ' + month(r.prices_through) + ', output to ' + quarter(r.output_through) + (r.survey ? ', the survey of ' + survey(r.survey) : '') + '</td></tr>').join('') + '</tbody>';
+    $('n-log').innerHTML = '<p>A line is added each day the estimate moves. ' + (LOG.length === 1 ? 'The first was recorded on ' + day(LOG[0].date) + '.' : 'The newest is first.') + ' The letter is the party each rule pointed to, with the chance it holds.</p>';
   } else $('box-log').remove();
 
-  // ------------------------------------------------------------------ the primaries
-  const nm = (r, keeps) => esc((keeps ? r.nominee : r.other) || (keeps ? 'the party in power' : 'the challenger'));
-  $('pm-lede').innerHTML = 'Helmut Norpoth\'s <a href="https://primarymodel.com/">Primary Model</a> reads how the candidates did in the early primaries and picks a winner months before November. The ' + inP + ' are favored only if it picks their nominee; if it picks the ' + outP +
-    '\' nominee, the call goes to the ' + outP + ' whatever the economy does. Since ' + FR.first + ' its picks name the winner in ' + FR.pm + ' of ' + FR.n + ' elections, and the forecasts Norpoth published before each election since ' + FR.published.first + ' in ' + FR.published.pm + ' of ' + FR.published.n + '.';
-  $('pm-now').innerHTML = !has(F.pm) ? '<b>Where ' + Y + ' stands: no call yet.</b> Norpoth publishes his forecast once the early primaries are in, in the first months of ' + Y + '. When it is out it is entered here by hand and the call is redone.' :
-    '<b>Where ' + Y + ' stands: it picks the ' + (F.pm ? inP : outP) + '\' nominee.</b> ' + (F.pm ? 'So the call for the ' + inP + ' rests on the economy: both rules have to go their way.' : 'So the call goes to the ' + outP + ' whatever the economy does.');
-  $('cap-picks').textContent = T.picks + ' The Primary Model\'s picks, ' + FR.first + ' to ' + FR.last;
-  $('t-picks').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Its pick</th><th scope="col">Winner</th><th scope="col">Right</th></tr></thead><tbody>' +
-    rows.map(r => { const ok = r.pm === r.won; return '<tr><td>' + r.year + (r.year < FR.published.first ? '<sup>1</sup>' : '') + '</td><td' + (ok ? '' : ' class="miss"') + '>' + nm(r, r.pm) + '</td><td>' + nm(r, r.won) + (r.won !== r.most_votes ? '<sup>2</sup>' : '') +
-      '</td><td>' + (ok ? 'Yes' : 'No<small>' + (r.right ? 'the rules caught it' : 'the call missed too') + '</small>') + '</td></tr>'; }).join('') + '</tbody>';
-  $('n-picks').innerHTML = '<li><sup>1</sup> Before ' + FR.published.first + ', the model\'s fit to the elections it was built on, as Norpoth reports it; from ' + FR.published.first + ', the forecasts he published before each election.</li>' +
-    '<li><sup>2</sup> Won the Electoral College and lost the national vote.</li><li>A pick that missed is set in bold.</li>';
+  // ---------------------------------------------------------------- the primaries
+  $('pm-lede').innerHTML = 'Helmut Norpoth’s <a href="https://primarymodel.com/">Primary Model</a> reads how the candidates did in the early primaries and picks a winner months before November. The ' + inP + ' need it to pick their nominee; if it picks the ' + outP +
+    '’ nominee, the call goes to the ' + outP + ' whatever the economy does.';
+  $('pm-now').innerHTML = '<span class="bul pm-c" aria-hidden="true">P</span><span><b>' + Y + ': ' + (has(F.pm) ? 'it picks the ' + PN[side(F.pm)] + '’ nominee.' : 'not in yet.') + '</b> ' +
+    (has(F.pm) ? (F.pm ? 'So the call for the ' + inP + ' rests on the economy: both rules have to go their way.' : 'So the call goes to the ' + outP + ' whatever the economy does.') :
+      'Norpoth publishes his pick once the early primaries are in, in the first months of ' + Y + '. It is entered here by hand and the call is redone.') + '</span>';
+  $('cap-picks').textContent = 'Its picks, ' + FR.first + ' to ' + FR.last + ': ' + FR.pm + ' of ' + FR.n + ' right';
+  $('t-picks').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Its pick</th><th scope="col">Winner</th><th scope="col">Right?</th></tr></thead><tbody>' +
+    rows.map(r => { const ok = r.pm === r.won; return '<tr><td>' + r.year + (r.year < FR.published.first ? '<sup>1</sup>' : '') + '</td><td' + (ok ? '' : ' class="miss"') + '>' + cand(r, r.pm) + '</td><td>' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>2</sup>' : '') +
+      '</td><td>' + (ok ? 'Yes' : '<b>No</b><small>' + (r.right ? 'the rules caught it' : 'the call missed too') + '</small>') + '</td></tr>'; }).join('') + '</tbody>';
+  $('n-picks').innerHTML = '<p><sup>1</sup> Before ' + FR.published.first + ', the model’s fit to the elections it was built on, as Norpoth reports it; from ' + FR.published.first + ', the forecasts he published before each election (' + FR.published.pm + ' of ' + FR.published.n + ' right).</p>' +
+    '<p><sup>2</sup> Won the Electoral College and lost the national vote. Source: Helmut Norpoth, primarymodel.com.</p>';
 
-  // ------------------------------------------------------------------ the record
-  $('rec-lede').innerHTML = 'The call names one party per election. On the ' + word(FR.n) + ' elections from ' + FR.first + ' to ' + FR.last + ' it names the winner ' + word(FR.call) + ' times, and all ' + word(FR.published.n) + ' since ' + FR.published.first + ', when Norpoth began publishing his forecasts. ' + T.pieces.replace('.', '') + ' shows what each piece gets right on its own.';
-  $('cap-pieces').textContent = T.pieces + ' How the pieces add up, ' + FR.first + ' to ' + FR.last;
-  $('t-pieces').innerHTML = '<thead><tr><th scope="col">Forecast</th><th scope="col" class="n">Called the winner</th><th scope="col">Missed</th></tr></thead><tbody>' + [
-    ['The misery rule alone', RR.misery, RM.misery], ['The growth rule alone', RR.growth, RM.growth], ['Both rules, without the Primary Model', FR.rules, FR.missed.rules],
-    ['The Primary Model alone', FR.pm, FR.missed.pm], ['The call: the Primary Model and both rules', FR.call, FR.missed.call, ' class="call"'], ['The call, on the figures out by each Election Day', FR.pre_call, FR.missed.pre_call]]
-    .filter(r => has(r[1])).map(r => '<tr' + (r[3] || '') + '><th scope="row">' + r[0] + '</th><td class="n">' + r[1] + ' of ' + FR.n + '</td><td class="yrs">' + yrs(r[2]) + '</td></tr>').join('') + '</tbody>';
-  $('n-pieces').innerHTML = '<li>Scored on who won the Electoral College. The figures are today\'s revised ones; the last line uses only January to September and the first three quarters of each election year. Bosshardt\'s lesson itself checks the rules on the ' + word(F.lesson.n) + ' elections from ' + F.lesson.from + ' to ' + F.lesson.to + '.</li>';
+  // ---------------------------------------------------------------- the record
+  $('rec-head').textContent = 'Right in ' + FR.call + ' of ' + FR.n + ' elections';
   const by = {}; rows.forEach(r => { by[r.year] = r; });
   const left = FR.missed.call.filter(y => by[y] && by[y].pm && !by[y].rules);
-  $('rec-why').innerHTML = 'The two halves miss different elections, which is why the call does better than either. The Primary Model catches the rules\' misses in ' + yrs(FR.caught.by_pm) + ', and the rules catch the Primary Model\'s in ' + yrs(FR.caught.by_rules) + '.' +
-    (left.length ? ' The miss left, ' + yrs(left) + ', is ' + (left.length === 1 ? 'a year' : 'years') + ' the Primary Model got right and the rules did not: a call for the party in power needs both.' : '');
-  $('cap-calls').textContent = T.calls + ' The call, election by election';
-  $('t-calls').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Primary Model</th><th scope="col">The two rules</th><th scope="col">The call</th><th scope="col">Winner</th></tr></thead><tbody>' +
-    rows.map(r => '<tr><td>' + r.year + '</td><td>' + nm(r, r.pm) + '</td><td>' + nm(r, r.rules) + '</td><td' + (r.right ? '' : ' class="miss"') + '>' + nm(r, r.call) + '</td><td>' + nm(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td></tr>').join('') + '</tbody>';
-  $('n-calls').innerHTML = '<li><sup>1</sup> Won the Electoral College and lost the national vote.</li><li>Each column names the candidate that piece favored. A call that missed is set in bold.</li>';
+  $('rec-lede').innerHTML = 'From ' + FR.first + ' to ' + FR.last + ' the call names the winner ' + word(FR.call) + ' times in ' + word(FR.n) + ', and all ' + word(FR.published.n) + ' times since ' + FR.published.first + ', when Norpoth began publishing. The pieces miss different elections: the Primary Model catches the rules’ misses in ' + yrs(FR.caught.by_pm) +
+    ', and the rules catch the Primary Model’s in ' + yrs(FR.caught.by_rules) + '.' + (left.length ? ' The one miss left, ' + yrs(left) + ', is a year the Primary Model got right and the rules did not.' : '');
+  $('cap-grid').textContent = 'Each piece, election by election';
+  const years = rows.map(r => r.year);
+  const missed = {mi: RM.misery || [], gr: RM.growth || [], both: FR.missed.rules, pm: FR.missed.pm, call: FR.missed.call, pre: FR.missed.pre_call};
+  const PIECES = [['mi', 'Misery rule alone', 'mi-c', 'M', RR.misery], ['gr', 'Growth rule alone', 'gr-c', 'G', RR.growth], ['both', 'Both rules', 'ink-c', '', FR.rules],
+    ['pm', 'Primary Model alone', 'pm-c', 'P', FR.pm], ['call', 'The call', 'ink-c', '', FR.call], ['pre', 'The call on Election Day figures', 'ink-c', '', FR.pre_call]].filter(p => has(p[4]));
+  $('t-grid').innerHTML = '<thead><tr><th scope="col"><span class="sr">Piece</span></th>' + years.map(y => '<th scope="col">’' + String(y).slice(2) + '</th>').join('') + '<th scope="col"><span class="sr">Right</span></th></tr></thead><tbody>' +
+    PIECES.map(p => '<tr class="' + p[2] + (p[0] === 'call' ? ' call-row' : '') + '"><th scope="row">' + (p[3] ? '<span class="bul" aria-hidden="true">' + p[3] + '</span>' : '') + p[1] + '</th>' +
+      years.map(y => { const x = missed[p[0]].includes(y); return '<td><span class="dot' + (x ? ' x' : '') + '"></span><span class="sr">' + y + (x ? ' missed' : ' right') + '</span></td>'; }).join('') + '<td class="count">' + p[4] + ' of ' + FR.n + '</td></tr>').join('') + '</tbody>';
+  $('grid-key').innerHTML = '<span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="var(--ink)"/></svg>Named the winner</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--muted)" stroke-width="2.5"/></svg>Missed</span><span>Columns run from ' + FR.first + ' to ' + FR.last + '</span>';
+  $('n-grid').innerHTML = '<p>Scored on who won the Electoral College. The figures are today’s revised ones; the last row uses only the figures out by each Election Day (January to September, and the first three quarters). Bosshardt’s lesson itself checks the rules on the ' + word(F.lesson.n) + ' elections from ' + F.lesson.from + ' to ' + F.lesson.to + '.</p>';
+  const preMiss = FR.missed.pre_call.filter(y => !FR.missed.call.includes(y));
+  $('rec-hind').innerHTML = '<p><b>How much of this is hindsight? Most of it.</b></p><p>The two rules come from a lesson that checks them on the elections from ' + F.lesson.from + ' to ' + F.lesson.to + ', the Primary Model’s picks before ' + FR.published.first +
+    ' are its fit to the elections it was built on, and the way the two are put together was chosen in 2026, after all of these elections. The rules also use each year’s full figures, complete only after the vote and revised for years. On the figures published by each Election Day the record is ' + FR.pre_call + ' of ' + FR.n +
+    (preMiss.includes(2024) ? ': in 2024 growth over the first three quarters was 2.1%, against 1.9% a year before, so both rules favored Harris' : '') + '. Expect more misses from here. The first election the call has not seen is ' + Y + '.</p>';
+  $('t-calls').innerHTML = '<thead><tr><th scope="col">Year</th><th scope="col">Primary Model</th><th scope="col">Both rules</th><th scope="col">The call</th><th scope="col">Winner</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + r.year + '</td><td>' + cand(r, r.pm) + '</td><td>' + cand(r, r.rules) + '</td><td' + (r.right ? '' : ' class="miss"') + '>' + cand(r, r.call) + (r.right ? '' : '<small>missed</small>') + '</td><td>' + cand(r, r.won) + (r.won !== r.most_votes ? '<sup>1</sup>' : '') + '</td></tr>').join('') + '</tbody>';
+  $('n-calls').innerHTML = '<p>Each column names the candidate that piece favored, with the party’s letter. <sup>1</sup> Won the Electoral College and lost the national vote.</p>';
   const L = DATA.lich, PMR = DATA.pm, of = x => x.right + ' of ' + x.n;
   if (L && PMR) {
-    $('cap-others').textContent = T.others + ' Next to other early forecasts';
-    $('t-others').innerHTML = '<thead><tr><th scope="col"></th><th scope="col" class="n">Lichtman\'s 13 Keys</th><th scope="col" class="n">Primary Model alone</th><th scope="col" class="n">Both rules alone</th><th scope="col" class="n">The call</th></tr></thead><tbody>' + [
-      ['Called the winner, ' + FR.first + ' to ' + FR.last, of(L.office), of(PMR), FR.rules + ' of ' + FR.n, FR.call + ' of ' + FR.n],
-      ['Forecasts made before the election', of(L.office_since_1984) + '<small>since 1984</small>', of(PMR.in_advance) + '<small>since 1996</small>', 'none<small>read after the fact</small>', 'none yet<small>' + Y + ' is the first</small>']]
+    $('t-others').innerHTML = '<thead><tr><th scope="col"></th><th scope="col" class="n">Lichtman</th><th scope="col" class="n">Primary Model</th><th scope="col" class="n">Both rules</th><th scope="col" class="n">The call</th></tr></thead><tbody>' + [
+      ['Named the winner, ' + FR.first + '–' + String(FR.last).slice(2), of(L.office), of(PMR), FR.rules + ' of ' + FR.n, FR.call + ' of ' + FR.n],
+      ['Forecasts made in advance', of(L.office_since_1984) + '<small>since 1984</small>', of(PMR.in_advance) + '<small>since 1996</small>', 'none<small>read after the fact</small>', 'none yet<small>' + Y + ' is the first</small>']]
       .map(r => '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(v => '<td class="n">' + v + '</td>').join('') + '</tr>').join('') + '</tbody>';
-    $('n-others').innerHTML = '<li>Lichtman\'s ratings as listed on Wikipedia, read with his rule: six or more false keys and the party in office loses. Scored on the Electoral College they miss ' + yrs(L.office.misses) +
-      '. The Primary Model as its own site scores it: in hindsight every election from 1952 to 1992 but 1960, and its forecasts since 1996 missed ' + yrs(PMR.misses.filter(y => y >= 1996)) + '.</li>';
+    $('n-others').innerHTML = '<p>Lichtman’s ratings as listed on Wikipedia, read with his rule (six or more false keys and the party in office loses); scored on the Electoral College they miss ' + yrs(L.office.misses) +
+      '. The Primary Model as its own site scores it: in hindsight every election from 1952 to 1992 but 1960, and its forecasts since 1996 missed ' + yrs(PMR.misses.filter(y => y >= 1996)) + '. Sources: Wikipedia; primarymodel.com.</p>';
   } else $('box-others').remove();
-  const preMiss = FR.missed.pre_call.filter(y => !FR.missed.call.includes(y));
-  $('rec-hind').innerHTML = '<b>How much of this is hindsight?</b> Most of it. The two rules come from a lesson that checks them on the elections from ' + F.lesson.from + ' to ' + F.lesson.to + ', the Primary Model\'s picks before ' + FR.published.first +
-    ' are its fit to the elections it was built on, and the way the two are put together was chosen in 2026, after all of these elections. The rules also use each year\'s full figures, complete only after the vote and revised for years. On the figures published by each Election Day the record is ' + FR.pre_call + ' of ' + FR.n +
-    (preMiss.includes(2024) ? ': in 2024 growth over the first three quarters was 2.1%, against 1.9% a year before, so both rules favored Harris' : '') + '. Expect more misses from here. The first election the call has not seen is ' + Y + '.';
 
-  // ------------------------------------------------------------------ revisions: each change to the call, as published
-  const H = (DATA.history || []).slice().reverse();
-  $('rev-lede').innerHTML = 'Every change to the call is kept as it was published, with the figures behind it, and nothing in the archive is rewritten. A revision is a new call, a new status, the Primary Model\'s call, or a move of a point or more in the chance that both rules favor the ' + inP + '.';
-  $('cap-revisions').textContent = T.revisions + ' Revisions to the call';
-  $('t-revisions').innerHTML = H.length ? '<thead><tr><th scope="col">Run</th><th scope="col">The call</th><th scope="col" class="n">Both rules for the ' + inP + '</th><th scope="col">Primary Model</th><th scope="col">What changed</th></tr></thead><tbody>' +
-    H.map(h => '<tr><td class="nw"><a href="archive/' + esc(h.file) + '">' + new Date(h.made).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York'}) + '</a></td><td>' + (h.call ? 'The ' + PN[h.call] : 'None') +
-      '<small>' + esc(h.call_status || '') + '</small></td><td class="n">' + (has(h.both) ? pct(h.both) : '') + '</td><td>' + (!has(h.pm) ? 'not in' : h.pm ? 'for the ' + inP : 'against the ' + inP) + '</td><td>' + (h.call_changes || []).map(esc).join(' ') + '</td></tr>').join('') + '</tbody>' :
-    '<tbody><tr><td>No revisions yet.</td></tr></tbody>';
-  $('n-revisions').innerHTML = '<li>Each date opens that run\'s archived file. Before December 8, 2026 this site was Fifty-Two Keys and published a count of keys; those runs are listed in <a href="archive/index.json">the archive</a> too.</li>';
+  // ---------------------------------------------------------------- method: what to keep in mind
+  $('caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.call + ' of ' + FR.n + ' is a fit to the past, and it is ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. Its one miss, ' + yrs(FR.missed.call) +
+    ', is an election Lichtman’s keys and the Primary Model both called right. ' + cap(word(FR.n)) + ' elections is a small record. The rules compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters’ survey.';
 
-  // ------------------------------------------------------------------ technical note: what to keep in mind
-  $('tech-caveats').innerHTML = 'It is a back-test put together in 2026: its ' + FR.call + ' of ' + FR.n + ' is a fit to the past, and it is ' + FR.pre_call + ' of ' + FR.n + ' on the figures out by each Election Day. Its one miss, ' + yrs(FR.missed.call) +
-    ', is an election Lichtman\'s keys and the Primary Model both called right. ' + cap(word(FR.n)) + ' elections is a small record. The rules compare all of ' + Y + ' with all of ' + (Y - 1) + ', and the official figures for the whole year come out after the vote, so the call on Election Day rests partly on the forecasters\' survey.';
+  // ---------------------------------------------------------------- tabs
+  const TABS = ['call', 'economy', 'primaries', 'record', 'method'];
+  function show(id, focus) {
+    TABS.forEach(t => { const on = t === id, b = $('tab-' + t); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; $('p-' + t).hidden = !on; });
+    if (focus) $('tab-' + id).focus();
+    const want = id === 'call' ? '' : '#' + id;
+    if (location.hash !== want) history.replaceState(null, '', want || location.pathname + location.search);
+    if (id === 'call') drawRoute();
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[role="tab"]'); if (b) show(b.dataset.tab); });
+  $('tabs').addEventListener('keydown', e => {
+    const i = TABS.indexOf((document.activeElement || {}).dataset ? document.activeElement.dataset.tab : ''); if (i < 0) return;
+    const j = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
+    if (j >= 0) { e.preventDefault(); show(TABS[j], true); }
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    if (TABS.includes(id)) { e.preventDefault(); show(id); scrollTo({top: 0}); }
+  });
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (TABS.includes(id)) show(id); });
+  const start = location.hash.slice(1);
+  show(TABS.includes(start) ? start : 'call');
+  drawRoute();
 })();
 </script>
 </body>

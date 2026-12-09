@@ -56,9 +56,7 @@ def main(root=HERE, docs=None, built=None):
                'lich': {'office': res['lichtman']['office'], 'office_since_1984': res['lichtman']['office_since_1984']}, 'pm': res['primary_model']}
     b64 = lambda name: base64.b64encode(open(os.path.join(root, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(root, 'site.html')).read()
-    for token, text in (('{{TITLE}}', SITE_NAME), ('{{FONT_TEXT}}', b64('libre-franklin-latin-wght-normal.woff2')),            # Libre Franklin: heads, tables, labels
-                        ('{{FONT_SERIF}}', b64('tinos-latin-400-normal.woff2')), ('{{FONT_SERIF_I}}', b64('tinos-latin-400-italic.woff2')),   # Tinos: the reading text
-                        ('{{FONT_SERIF_B}}', b64('tinos-latin-700-normal.woff2'))):
+    for token, text in (('{{TITLE}}', SITE_NAME), ('{{FONT_SANS}}', b64('overpass-latin-wght-normal.woff2'))):     # Overpass, the open highway-signage face
         assert token in html, token
         html = html.replace(token, text)
     assert '{{' not in html and '/*DATA*/null' in html
