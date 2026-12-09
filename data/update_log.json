@@ -23,11 +23,7 @@
   "the two rules",
   "approval polls"
  ],
- "new": [
-  {
-   "series": "polls naming a third candidate"
-  }
- ],
+ "new": [],
  "held": [],
  "failed": [],
  "confirmed": [],
@@ -49,8 +45,8 @@
   "state": "same",
   "said": "the nomination keys: E04 not yet, E05 not yet, E07 not yet, E06 not yet"
  },
- "made": "2026-12-09T05:11:46Z",
- "economy_read": "2026-12-09T05:11:46Z",
+ "made": "2026-12-09T05:39:25Z",
+ "economy_read": "2026-12-09T05:39:25Z",
  "read_on": {
   "economy": "2026-12-09",
   "polls": "2026-12-09"
