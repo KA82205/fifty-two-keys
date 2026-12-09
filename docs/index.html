@@ -608,6 +608,7 @@ footer a{color:var(--board-ink)}
 .em-key{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin:6px 0 0;font-size:.8rem;color:var(--board-muted)}
 .em-key i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .cmp-note{max-width:900px}
+.cmp tr.us td.v{font-weight:800}
 @media (max-width:900px){.emblem-box{display:none}}
 .steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.steps.three{grid-template-columns:1fr}}
@@ -687,6 +688,12 @@ footer a{color:var(--board-ink)}
     <p>The call names one party per election. This is how it would have done in the <span id="n-el"></span> elections from 1952 to 2024.</p>
   </div>
   <div class="figs" id="headline"></div>
+  <div class="sub">
+    <h3>How the pieces add up</h3>
+    <p>Each part of the call on its own, and the call that joins them, scored on who won the White House.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="cmp" id="pieces"></table></div>
+    <p class="body-p" style="margin-top:14px" id="pieces-p"></p>
+  </div>
   <div class="sub">
     <h3>The call, election by election</h3>
     <p>The Primary Model's pick, the side the two rules favored, the call that joins them, and who won.</p>
@@ -841,7 +848,7 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 8, 2026","
     const RR = F.rules || {}, FR = F.record, mis = RR.misses || {};
     if (RR.n) {
       $('ec-figs').innerHTML = [[RR.misery + ' of ' + RR.n, 'The misery rule alone', 'misses ' + (mis.misery || []).join(', '), ' lead'], [RR.growth + ' of ' + RR.n, 'The growth rule alone', 'misses ' + (mis.growth || []).join(', '), ''],
-        [FR.rules + ' of ' + FR.n, 'Both rules, as the call reads them', 'the party in power favored only when both are; misses ' + FR.missed.rules.join(', '), '']]
+        [FR.rules + ' of ' + FR.n, 'Both rules, without the Primary Model', 'the party in power favored only when both are; misses ' + FR.missed.rules.join(', '), '']]
         .map(f => '<div class="fig' + f[3] + '"><strong>' + f[0] + '</strong><b>' + f[1] + '</b><span>' + f[2] + '</span></div>').join('');
       $('ec-rec').innerHTML = 'Scored on who won the White House. The lesson itself checks the rules on the ' + word(F.lesson.n) + ' elections from ' + F.lesson.from + ' to ' + F.lesson.to + '. Of the elections the two rules miss together, the Primary Model catches ' +
         list(FR.caught.by_pm.map(String)) + '; of the ones it misses, the rules catch ' + list(FR.caught.by_rules.map(String)) + '. Read on only the figures out by each Election Day (January to September and the first three quarters), the growth rule changes ' +
@@ -890,6 +897,15 @@ const DATA = {"fc":{"year":2028,"date":"2028-11-07","as_of":"December 8, 2026","
       [FR.pre_call + ' of ' + FR.n, 'On Election Day figures', 'only the economic figures out by the vote' + (preMiss.length ? '; ' + list(preMiss.map(String)) + ' becomes a miss' : ''), ''],
       [miss.length === 1 ? String(miss[0]) : word(miss.length) + ' misses', miss.length === 1 ? 'The one miss' : 'The misses', miss.length === 1 ? why1(miss[0]) : list(miss.map(String)), '']
     ].map(f => '<div class="fig' + f[3] + '"><strong>' + f[0] + '</strong><b>' + f[1] + '</b><span>' + f[2] + '</span></div>').join('');
+    const RR = F.rules || {}, RM = RR.misses || {}, yrs = a => a && a.length ? list(a.map(String)) : 'none';
+    $('pieces').innerHTML = '<thead><tr><th scope="col"></th><th scope="col" class="v">Called the winner</th><th scope="col">Missed</th></tr></thead><tbody>' + [
+      ['The misery rule alone', RR.misery, RM.misery], ['The growth rule alone', RR.growth, RM.growth], ['Both rules, without the Primary Model', FR.rules, FR.missed.rules],
+      ['The Primary Model alone', FR.pm, FR.missed.pm], ['The call: the Primary Model and both rules', FR.call, FR.missed.call, ' class="us"'],
+      ['The call, on the figures out by each Election Day', FR.pre_call, FR.missed.pre_call]]
+      .filter(r => r[1] !== undefined && r[1] !== null).map(r => '<tr' + (r[3] || '') + '><td>' + r[0] + '</td><td class="v">' + r[1] + ' of ' + FR.n + '</td><td class="yrs">' + yrs(r[2]) + '</td></tr>').join('') + '</tbody>';
+    const left = FR.missed.call.filter(y => by[y] && by[y].pm && !by[y].rules);
+    $('pieces-p').innerHTML = 'The two halves miss different elections, which is why the call does better than either. The Primary Model catches the rules\' misses in ' + yrs(FR.caught.by_pm) + ', and the rules catch the Primary Model\'s in ' + yrs(FR.caught.by_rules) + '.' +
+      (left.length ? ' The miss left, ' + yrs(left) + ', is ' + (left.length === 1 ? 'a year' : 'years') + ' the Primary Model got right and the rules did not: a call for the party in power needs both.' : '');
     $('fc-t').innerHTML = '<thead><tr><th scope="col">Election</th><th scope="col">Primary Model</th><th scope="col">The two rules</th><th scope="col">The call</th><th scope="col">Winner</th></tr></thead><tbody>' +
       rows.map(r => '<tr><td>' + r.year + '</td><td>' + nm(r, r.pm) + '</td><td>' + nm(r, r.rules) + '</td><td>' + (r.right ? '' : '<b>') + nm(r, r.call) + (r.right ? '' : '</b>') + '</td><td>' + nm(r, r.won) +
         (r.won !== r.most_votes ? '*' : '') + '</td></tr>').join('') + '</tbody>';
