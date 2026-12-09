@@ -62,7 +62,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
-AGENT = {'User-Agent': 'Mozilla/5.0 (compatible; fifty-two-keys/1.0; +https://github.com/KA82205/fifty-two-keys)'}
+AGENT = {'User-Agent': 'Mozilla/5.0 (compatible; misery-and-momentum/1.0; +https://github.com/KA82205/misery-and-momentum)'}
 WIKI = 'https://en.wikipedia.org/w/api.php'
 GREEN = 'https://www.thegreenpapers.com/P{yy}/{page}'
 NH_HOME = 'https://www.sos.nh.gov'

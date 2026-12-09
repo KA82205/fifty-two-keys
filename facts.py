@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
 MEMBERS = 'https://raw.githubusercontent.com/unitedstates/congress-legislators/gh-pages/legislators-current.json'
 POLLS = 'https://api.pollresults.org/v1.0/politics/results/president'
-AGENT = {'User-Agent': 'fifty-two-keys/1.0 (facts)'}
+AGENT = {'User-Agent': 'misery-and-momentum/1.0 (facts)'}
 STATES = set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split())
 NOT_A_CANDIDATE = ('someone else', 'somebody else', 'another candidate', 'other', 'others', "don't know", 'dont know', 'not sure', 'undecided', 'unsure', 'would not vote', "wouldn't vote", 'will not vote',
                    'none', 'neither', 'refused', 'no opinion', 'third party', 'third-party candidate', 'independent candidate', 'generic')

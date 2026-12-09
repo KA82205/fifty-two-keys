@@ -51,7 +51,7 @@ ARCHIVE = os.path.join(HERE, 'archive')
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
 FRED_API = 'https://api.stlouisfed.org/fred/series/observations'
 VOTEHUB = 'https://api.votehub.com/polls?poll_type=approval&subject=donald-trump'
-AGENT = {'User-Agent': 'fifty-two-keys/1.0 (update)'}
+AGENT = {'User-Agent': 'misery-and-momentum/1.0 (update)'}
 FIRST = '2025-12-01'                                   # the first month kept in data/latest_monthly.csv
 ET = ZoneInfo('America/New_York')
 # When the economic series are read. The statistical agencies publish at 8:30 and 10:00 in the morning, Eastern time, on

@@ -1,5 +1,7 @@
 # Misery and Momentum
 
+https://ka82205.github.io/misery-and-momentum/
+
 A forecast of who wins the White House, called from two things known before the election: how the primaries went and
 how the economy is doing. Misery for the economy's misery index, momentum for what the primaries show. The site is one
 page, written by `make_site.py` from `site.html` and the forecast (`forecast_2028.json`).

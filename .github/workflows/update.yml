@@ -112,7 +112,7 @@ jobs:
           stamp='import json,sys; k=json.load(sys.stdin); f=k.get("forecast") or {}; print(k.get("date"), k.get("as_of"), k.get("engine"), (k.get("likely") or {}).get("index"), f.get("call"), f.get("both_rules"), f.get("status"))'
           git fetch -q origin main 2>/dev/null || true
           here=$(git show origin/main:docs/keys.json 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
-          there=$(curl -fsS --max-time 30 "https://ka82205.github.io/fifty-two-keys/keys.json?check=$(date +%s)" 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
+          there=$(curl -fsS --max-time 30 "https://ka82205.github.io/${GITHUB_REPOSITORY#*/}/keys.json?check=$(date +%s)" 2>/dev/null | python3 -c "$stamp" 2>/dev/null || true)
           if [ -z "$here" ] || [ -z "$there" ]; then echo "The site or the repository's keys.json could not be read; nothing to compare this time."; exit 0; fi
           if [ "$here" = "$there" ]; then echo "The site shows what the repository holds."; exit 0; fi
           age=$(( $(date +%s) - $(git log -1 --format=%ct origin/main -- docs/keys.json 2>/dev/null || date +%s) ))

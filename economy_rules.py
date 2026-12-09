@@ -46,7 +46,7 @@ ROOT = os.path.join(HERE, 'data', 'economy')
 OUT = os.path.join(HERE, 'data', 'economy_rules.json')
 HISTORY = os.path.join(HERE, 'data', 'economy_rules_log.csv')
 FRED = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
-AGENT = {'User-Agent': 'fifty-two-keys/1.0 (update)'}
+AGENT = {'User-Agent': 'misery-and-momentum/1.0 (update)'}
 # series: (how often, the first period it must reach back to, the lowest and highest believable value, the largest
 # believable step from one period to the next in a NEW figure, and the largest believable revision to a figure already
 # held). Steps are fractions of the level, but points for the unemployment rate. Revisions are a percent of the level for
