@@ -157,7 +157,8 @@ def compare(cfg, sv):
 
 
 def fetch(url=URL, timeout=40):
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; misery-and-momentum update; +https://ka82205.github.io/misery-and-momentum/)', 'Accept': '*/*'})
+    from site_address import SITE
+    req = urllib.request.Request(url, headers={'User-Agent': f'Mozilla/5.0 (compatible; misery-and-momentum update; +{SITE})', 'Accept': '*/*'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 

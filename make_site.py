@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import site_address as A                                                    # noqa: E402  the address, by the repository's name now
 
 SITE_NAME = 'Misery and Momentum'           # the site's name since December 2026
 SINCE = '2026-12-08'                        # the first archived run with a call
@@ -63,13 +64,16 @@ def main(root=HERE, docs=None, built=None):
     payload = {'fc': fc, 'history': history(index), 'turned': turned, 'built': built or datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}     # the page's "updated" time
     b64 = lambda name: base64.b64encode(open(os.path.join(root, 'fonts', name), 'rb').read()).decode()
     html = open(os.path.join(root, 'site.html')).read()
-    for token, text in (('{{TITLE}}', SITE_NAME), ('{{FONT_SANS}}', b64('overpass-latin-wght-normal.woff2'))):     # Overpass, the open highway-signage face
+    for token, text in (('{{TITLE}}', SITE_NAME), ('{{SITE}}', A.SITE), ('{{CODE}}', A.CODE),
+                        ('{{FONT_SANS}}', b64('overpass-latin-wght-normal.woff2'))):     # Overpass, the open highway-signage face
         assert token in html, token
         html = html.replace(token, text)
     assert '{{' not in html and '/*DATA*/null' in html
     html = html.replace('/*DATA*/null', json.dumps(payload, separators=(',', ':')))
     os.makedirs(os.path.join(docs, 'data'), exist_ok=True)
     open(os.path.join(docs, 'index.html'), 'w').write(html)
+    og = os.path.join(root, 'brand', f'og-{A.REPO}.png')             # the share image, printed with the address it is served at
+    if os.path.exists(og): shutil.copyfile(og, os.path.join(docs, 'og.png'))
     # the forecast and the figures behind it, to download
     shutil.copyfile(os.path.join(root, 'forecast_2028.json'), os.path.join(docs, 'data', 'forecast_2028.json'))
     for name in ('economy_rules.json', 'economy_rules_log.csv'):

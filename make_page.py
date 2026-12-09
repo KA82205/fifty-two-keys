@@ -8,9 +8,9 @@ sys.path.insert(0, HERE)
 from build import GROUPS, GROUP_NAMES, ALL, build     # noqa: E402
 import states as S                                    # noqa: E402
 from test import TOOK_OFFICE                          # noqa: E402
+from site_address import RAW, SITE                    # noqa: E402  the site and the repository's files, by the repository's name now
 
-RAW = 'https://raw.githubusercontent.com/KA82205/misery-and-momentum/main/'      # the repository's own files, for the feed's pointers
-SITE_NAME = 'Misery and Momentum'                   # the site's name since December 2026 (it was Fifty-Two Keys; the address is unchanged)
+SITE_NAME = 'Misery and Momentum'                   # the site's name since December 2026 (it was Fifty-Two Keys)
 WORD = {50: 'fifty', 51: 'fifty-one', 52: 'fifty-two', 53: 'fifty-three', 54: 'fifty-four', 55: 'fifty-five', 56: 'fifty-six',
         57: 'fifty-seven', 58: 'fifty-eight', 59: 'fifty-nine', 60: 'sixty'}[len(ALL)]
 STATE_NAME = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas', 'CA': 'California', 'CO': 'Colorado', 'CT': 'Connecticut',
@@ -94,7 +94,6 @@ S2028 = {k: (v['value'], v['why']) for k, v in json.load(open(os.path.join(HERE,
 WHEN = {'A': 'Scored in June 2028', 'B': 'Scored in June 2028', 'C': 'Scored in June 2028', 'E03': 'Scored in June 2028',
         'E04': 'Settled by the convention', 'E05': 'Settled once the nominees are known', 'E06': 'Settled once the nominees are known',
         'E07': 'Settled once the nominees are known'}
-SITE = 'https://ka82205.github.io/misery-and-momentum/'
 # where each key's figures come from
 _S = {'gdp': 'Bureau of Economic Analysis, real GDP (FRED series A191RL1Q225SBEA and A939RX0Q048SBEA)', 'ip': 'Federal Reserve, industrial production (FRED INDPRO)',
       'pce': 'Bureau of Economic Analysis, real consumer spending (FRED DPCERA3M086SBEA) and population', 'u': 'Bureau of Labor Statistics, unemployment rate (FRED UNRATE)',

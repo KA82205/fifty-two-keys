@@ -1,10 +1,10 @@
 # Misery and Momentum
 
-https://ka82205.github.io/misery-and-momentum/
-
 A forecast of who wins the White House, called from two things known before the election: how the primaries went and
 how the economy is doing. Misery for the economy's misery index, momentum for what the primaries show. The site is one
-page, written by `make_site.py` from `site.html` and the forecast (`forecast_2028.json`).
+page, written by `make_site.py` from `site.html` and the forecast (`forecast_2028.json`). GitHub Pages serves it from
+`docs/` at ka82205.github.io/ followed by the repository's name; `site_address.py` reads that name, so the page, the
+feed's pointers and the share image (`brand/og-<name>.png`) follow it.
 
 ## The forecast
 

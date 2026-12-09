@@ -3,7 +3,7 @@ what it says checked first; the history lists each change to the call; nothing f
 
     python tests/test_site.py
 """
-import json, os, re, shutil, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, HERE)
@@ -42,6 +42,20 @@ def test_the_history_lists_each_change_to_the_call():
     assert H[2]['call_changes'][0].startswith("The Primary Model's call is in") and H[2]['pm'] is True
 
 
+def test_the_address_follows_the_repository_name():
+    """GitHub Pages serves the site at ka82205.github.io/ and the repository's name, which changes from fifty-two-keys to
+    misery-and-momentum: the share image, its address and the link to the code follow the name the run has."""
+    for name in ('fifty-two-keys', 'misery-and-momentum'):
+        docs = tempfile.mkdtemp()
+        out = subprocess.run([sys.executable, '-c', f'import make_site as MS; MS.main(docs={docs!r})'], cwd=HERE, capture_output=True, text=True,
+                             env=dict(os.environ, GITHUB_REPOSITORY='KA82205/' + name))
+        assert out.returncode == 0, out.stderr[-500:]
+        html = open(os.path.join(docs, 'index.html')).read()
+        assert f'content="https://ka82205.github.io/{name}/og.png"' in html and f'href="https://github.com/KA82205/{name}"' in html, name
+        assert open(os.path.join(docs, 'og.png'), 'rb').read() == open(os.path.join(HERE, 'brand', f'og-{name}.png'), 'rb').read(), 'the share image prints the address it is at'
+        shutil.rmtree(docs)
+
+
 if __name__ == '__main__':
-    test_the_page_is_written_and_has_no_keys(); test_the_history_lists_each_change_to_the_call()
-    print('ok (the site: the page is written from the forecast with nothing from the keys, and the history lists each change to the call)')
+    test_the_page_is_written_and_has_no_keys(); test_the_history_lists_each_change_to_the_call(); test_the_address_follows_the_repository_name()
+    print('ok (the site: the page is written from the forecast with nothing from the keys, the history lists each change to the call, and the address follows the repository\'s name)')

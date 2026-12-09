@@ -62,7 +62,8 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, 'data')
-AGENT = {'User-Agent': 'Mozilla/5.0 (compatible; misery-and-momentum/1.0; +https://github.com/KA82205/misery-and-momentum)'}
+from site_address import CODE                                       # noqa: E402  the repository, by its name now
+AGENT = {'User-Agent': f'Mozilla/5.0 (compatible; misery-and-momentum/1.0; +{CODE})'}
 WIKI = 'https://en.wikipedia.org/w/api.php'
 GREEN = 'https://www.thegreenpapers.com/P{yy}/{page}'
 NH_HOME = 'https://www.sos.nh.gov'
