@@ -22,7 +22,7 @@
  "data/economy/CPIAUCSL.csv": "645576513d47f16c",
  "data/economy/B230RC0Q173SBEA.csv": "6d92396659fbc422",
  "data/economy/spf.csv": "74877988faa2854a",
- "economy_rules.py": "4a549001ee5c32a0",
+ "economy_rules.py": "b4b71f788d02391b",
  "forecast.py": "bce2e5b15034b215",
  "site.html": "1d61aeaa220ecdb1",
  "make_site.py": "4e47877b7111aedf"

@@ -11,7 +11,7 @@
  "favors_party_in_power": false,
  "call": "D",
  "pm": null,
- "both": 0.362,
+ "both": 0.361,
  "economy": {
   "status": "estimate",
   "years": {
@@ -57,7 +57,7 @@
    "sd_growth": 2.37
   },
   "combos": {
-   "both": 0.362,
+   "both": 0.361,
    "misery_only": 0.301,
    "growth_only": 0.087,
    "neither": 0.251

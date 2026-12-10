@@ -1,51 +1,13 @@
 {
  "read": [
-  "UNRATE",
-  "PAYEMS",
-  "MANEMP",
-  "CPIAUCSL",
-  "INDPRO",
-  "DPCERA3M086SBEA",
-  "CES0600000008",
-  "HOUST",
-  "UMCSENT",
-  "MCOILWTICO",
-  "SP500",
-  "ICSA",
-  "A191RL1Q225SBEA",
-  "A067RL1Q156SBEA",
-  "B230RC0Q173SBEA",
-  "A939RX0Q048SBEA",
-  "A229RX0Q048SBEA",
-  "SP500",
-  "DCOILWTICO",
-  "state indexes",
-  "the two rules",
   "approval polls"
  ],
- "new": [
-  {
-   "series": "CPIAUCSL",
-   "through": "2026-11",
-   "was": "2026-10"
-  },
-  {
-   "series": "the figures for the two rules about the economy",
-   "what": [
-    "CPIAUCNS",
-    "CPIAUCSL"
-   ]
-  }
- ],
+ "new": [],
  "held": [],
  "failed": [],
  "confirmed": [],
  "trusted": [],
- "outlook": {
-  "state": "same",
-  "said": "the survey of 2026 Q4 is the one the outlook already holds; read by rule it would give jobs_a_month [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51] (entered: [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 50, 50, 50, 50, 50, 50])"
- },
- "made": "2026-12-10T14:24:24Z",
+ "made": "2026-12-10T17:28:24Z",
  "economy_read": "2026-12-10T14:24:24Z",
  "read_on": {
   "economy": "2026-12-10",

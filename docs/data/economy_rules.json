@@ -1011,7 +1011,7 @@
   "final_by": "2029-01",
   "population": 0.24,
   "combos": {
-   "both": 0.362,
+   "both": 0.361,
    "misery_only": 0.301,
    "growth_only": 0.087,
    "neither": 0.251
@@ -1438,7 +1438,7 @@
    "party": "R",
    "pm": null,
    "status": "estimate",
-   "rules": 0.362,
+   "rules": 0.361,
    "lean": {
     "misery": true,
     "growth": false,
