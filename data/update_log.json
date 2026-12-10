@@ -23,7 +23,11 @@
   "the two rules",
   "approval polls"
  ],
- "new": [],
+ "new": [
+  {
+   "series": "polls naming a third candidate"
+  }
+ ],
  "held": [],
  "failed": [],
  "confirmed": [],
@@ -32,11 +36,20 @@
   "state": "same",
   "said": "the survey of 2026 Q4 is the one the outlook already holds; read by rule it would give jobs_a_month [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51] (entered: [90, 90, 65, 65, 65, 49, 49, 49, 51, 51, 51, 51, 51, 51, 50, 50, 50, 50, 50, 50])"
  },
- "made": "2026-12-09T19:24:16Z",
- "economy_read": "2026-12-09T19:24:16Z",
+ "second_source": [
+  "UNRATE: the Bureau of Labor Statistics gives the same 12 figures",
+  "UMCSENT: the University of Michigan gives the same 12 figures",
+  "MCOILWTICO: the Energy Information Administration gives the same 12 figures",
+  "ICSA: the Department of Labor gives 202000 for 2026-11, not 194000",
+  "SP500: Yahoo Finance (a second copy of the closes) gives the same 12 figures",
+  "HOUST: the Census Bureau gives the same 11 figures",
+  "INDPRO: the Federal Reserve Board gives the same 11 figures"
+ ],
+ "made": "2026-12-10T05:24:00Z",
+ "economy_read": "2026-12-10T05:24:00Z",
  "read_on": {
-  "economy": "2026-12-09",
-  "polls": "2026-12-09"
+  "economy": "2026-12-10",
+  "polls": "2026-12-10"
  },
  "held_names": [],
  "keys_held": []
