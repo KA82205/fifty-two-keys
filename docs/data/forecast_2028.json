@@ -11,14 +11,14 @@
  "favors_party_in_power": false,
  "call": "D",
  "pm": null,
- "both": 0.381,
+ "both": 0.362,
  "economy": {
   "status": "estimate",
   "years": {
    "2027": {
-    "inflation": 3.2,
+    "inflation": 2.9,
     "unemployment": 4.2,
-    "misery": 7.4,
+    "misery": 7.1,
     "growth": 2.2,
     "months": 0,
     "quarters": 0
@@ -38,34 +38,34 @@
    "loss_rule": false
   },
   "chance": {
-   "misery": 0.738,
+   "misery": 0.663,
    "growth": 0.551,
-   "loss_rule": 0.804
+   "loss_rule": 0.749
   },
   "final": {
    "misery": false,
    "growth": false
   },
   "change": {
-   "misery": -0.91,
+   "misery": -0.56,
    "growth": -0.3
   },
   "point": {
-   "d_misery": -0.9,
+   "d_misery": -0.6,
    "d_growth": -0.3,
-   "sd_misery": 1.42,
+   "sd_misery": 1.32,
    "sd_growth": 2.37
   },
   "combos": {
-   "both": 0.381,
-   "misery_only": 0.356,
-   "growth_only": 0.067,
-   "neither": 0.196
+   "both": 0.362,
+   "misery_only": 0.301,
+   "growth_only": 0.087,
+   "neither": 0.251
   },
   "misses": {
-   "misery": 1.42,
+   "misery": 1.32,
    "growth": 2.37,
-   "n": 73,
+   "n": 101,
    "years": 43,
    "from": 1981
   },
@@ -82,13 +82,13 @@
    }
   },
   "through": {
-   "prices": "2026-10",
+   "prices": "2026-11",
    "output": "2026-07"
   },
   "survey": "2026Q4",
   "survey_page": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
   "ahead": {
-   "misery": 26,
+   "misery": 25,
    "growth": 27
   },
   "final_by": "2029-01",
@@ -453,7 +453,7 @@
   "url": "https://econedlink.org/resources/economic-misery-and-presidential-elections/"
  },
  "through": {
-  "prices": "2026-10",
+  "prices": "2026-11",
   "unemployment": "2026-11",
   "output": "2026-07"
  },
@@ -518,6 +518,24 @@
    "growth_chance": 0.551,
    "loss_rule": false,
    "loss_rule_chance": 0.804
+  },
+  {
+   "date": "2026-12-10",
+   "year": 2028,
+   "status": "estimate",
+   "survey": "2026Q4",
+   "prices_through": "2026-11",
+   "output_through": "2026-07",
+   "misery_before": 7.1,
+   "misery": 6.5,
+   "growth_before": 2.2,
+   "growth": 1.9,
+   "misery_keeps": true,
+   "misery_chance": 0.663,
+   "growth_keeps": false,
+   "growth_chance": 0.551,
+   "loss_rule": false,
+   "loss_rule_chance": 0.749
   }
  ],
  "official": {
