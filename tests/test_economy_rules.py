@@ -186,6 +186,9 @@ def test_chances_and_the_final_call():
     assert abs(sum(combos.values()) - 1) < 1e-9 and abs(combos['neither'] - pl) < 1e-9 and abs(combos['both'] + combos['misery_only'] - pm) < 1e-3, combos
     assert MI.chances(0.3, 0.2, 0.0, 0.0, 0.0, combos=True)[3] == {'both': 0.0, 'misery_only': 0.0, 'growth_only': 1.0, 'neither': 0.0}, 'final figures: one combination for certain'
     assert MI.chances(0.2, -0.1, 0.0, 0.0, 0.0) == (0.0, 0.0, 1.0), 'final figures: no chance about it'
+    C = MI.shares({'both': 0.3624, 'misery_only': 0.3014, 'growth_only': 0.0866, 'neither': 0.2496})
+    assert C == {'both': 0.362, 'misery_only': 0.301, 'growth_only': 0.087, 'neither': 0.25} and abs(sum(C.values()) - 1) < 1e-9, 'rounded, and still adding to 1'
+    assert MI.shares({'both': 1.0, 'misery_only': 0.0, 'growth_only': 0.0, 'neither': 0.0}) == {'both': 1.0, 'misery_only': 0.0, 'growth_only': 0.0, 'neither': 0.0}
     assert MI.chances(-0.2, 0.1, 0.0, 0.0, 0.0) == (1.0, 1.0, 0.0)
     rows = [{'year': 2000 + i % 9, 'h': 24, 'em': (-1) ** i * 1.0, 'eg': (-1) ** (i // 2) * 2.0} for i in range(40)]
     sp = MI.spread(rows, 26); assert abs(sp['misery'] - 1.0) < 1e-9 and abs(sp['growth'] - 2.0) < 1e-9 and sp['n'] == 40 and sp['years'] == 9

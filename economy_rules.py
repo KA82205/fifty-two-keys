@@ -252,6 +252,17 @@ def r1(x):
     return None if x is None else float(decimal.Decimal(repr(round(float(x), 9))).quantize(decimal.Decimal('0.1'), rounding=decimal.ROUND_HALF_UP))
 
 
+def shares(d, places=3):
+    """Chances that together make 1, each rounded to `places` decimals so that the rounded figures still add to 1: the
+    figures rounded down the most get the units left over."""
+    unit = 10 ** places
+    raw = {k: float(v) * unit for k, v in d.items()}
+    down = {k: math.floor(x) for k, x in raw.items()}
+    for k in sorted(raw, key=lambda k: down[k] - raw[k])[:max(0, round(sum(raw.values())) - sum(down.values()))]:
+        down[k] += 1
+    return {k: down[k] / unit for k in d}
+
+
 def day(year, p, freq):
     return pd.Timestamp(int(year), p if freq == 'M' else 3 * p - 2, 1)
 
@@ -500,7 +511,7 @@ def standing(S, spf, year, party):
     if final['growth']: dg = b['growth'] - a['growth']
     pm, pg, pl, combos = chances(dm, dg, sm, sg, rho, combos=True)
     lean = {'misery': pm >= 0.5, 'growth': pg > 0.5, 'loss_rule': pl > 0.5}
-    out['combos'] = {k: round(v, 3) for k, v in combos.items()}
+    out['combos'] = shares(combos)                                      # rounded, and still adding to 1
     out['point'] = {'d_misery': r1(b['misery'] - a['misery']), 'd_growth': r1(b['growth'] - a['growth']), 'sd_misery': round(sm, 2), 'sd_growth': round(sg, 2)}
     out.update(status='final' if all(final.values()) else 'estimate', years=shown, final=final, lean=lean,
                change={'misery': round(dm, 2), 'growth': round(dg, 2)},
